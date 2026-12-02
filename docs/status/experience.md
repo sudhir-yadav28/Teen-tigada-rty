@@ -7,3 +7,4 @@
 [17:18] round 6 layout: big frame, side column (steps + scene cards), header figures; awaiting H2
 [17:23] round 7: Overview landing (what the product is, before/after cards, run facts), Cardboard-style first screen; awaiting H2
 [17:33] PIVOT to Reelsmith: wizard in dashboard/reelsmith.html; helper agents writing dashboard/reel/gates.js and render.js; old replay kept as Evidence
+[17:39] Reelsmith wizard works end to end on fixtures-free data: gates live, repair loop, beat snap, MP4 export; vendored mp4-muxer, music-tempo, colorthief (MIT)
