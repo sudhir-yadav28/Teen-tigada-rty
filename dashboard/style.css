@@ -303,3 +303,34 @@ body:not(.details) #card .brief small.tech { display: none; }
 .tr.compact .tr-h .where span:first-child { display: none; }
 .tr.compact .tr-h .where { white-space: nowrap; }
 .tr.compact .tr-h .stamp { margin-left: auto; }
+
+/* overview: what the product is, before any detail (the Cardboard first screen) */
+#home { top: 88px; height: 912px; z-index: var(--z-base); }
+#home .mid { position: absolute; left: 50%; transform: translateX(-50%); top: 56px; width: 800px; display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); text-align: center; }
+#home h1 { font-family: var(--font-display); font-weight: 300; font-size: 3.6rem; line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 14ch; color: var(--color-ink); }
+.lead2 { font-size: var(--text-lg); line-height: 1.45; color: var(--color-ink-2); max-width: 44ch; }
+.promptbox { width: 100%; text-align: left; background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); box-shadow: 0 0 0 1px var(--edge), var(--shadow-card); }
+.pl2 { font-size: var(--text-sm); color: var(--color-muted); }
+.pt { font-size: var(--text-lg); line-height: 1.35; color: var(--color-ink); margin-top: var(--space-2xs); min-height: 56px; }
+.prow { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-md); }
+.pmeta { font-size: var(--text-sm); color: var(--color-muted); }
+.cta { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; font-size: var(--text-md); transition: background-color var(--dur-micro) var(--ease-out); }
+.cta:hover { background: var(--color-accent-2); }
+.steps { display: flex; gap: var(--space-xs); flex-wrap: wrap; justify-content: center; }
+.step { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink-2); }
+.facts { display: flex; gap: var(--space-xl); margin-top: var(--space-sm); }
+.fct .fn { font-size: var(--text-2xl); font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.fct .fk { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.inj { font-size: var(--text-sm); color: var(--color-muted); max-width: 52ch; }
+.link { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.2em; background: none; }
+.link:hover { color: var(--color-ink); }
+.float { position: absolute; border-radius: var(--radius-card); overflow: clip; box-shadow: 0 0 0 1px var(--edge), var(--shadow-card); transform: rotate(var(--tilt, 0deg)); }
+.float img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.float .ft { position: absolute; left: var(--space-sm); top: var(--space-sm); display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); background: var(--color-paper); color: var(--color-ink); padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-pill); }
+.f1 { width: 380px; left: 72px; top: 130px; --tilt: -6deg; } .f2 { width: 380px; right: 72px; top: 190px; --tilt: 5deg; }
+.f3 { width: 280px; left: 200px; top: 470px; --tilt: 4deg; } .f4 { width: 280px; right: 200px; top: 520px; --tilt: -4deg; }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.record) .float { animation: drift 8s ease-in-out infinite; }
+  body:not(.record) .f2 { animation-duration: 9s; animation-delay: -2s; } body:not(.record) .f3 { animation-duration: 7s; animation-delay: -3s; } body:not(.record) .f4 { animation-duration: 10s; animation-delay: -5s; }
+}
+.cta svg { width: 18px; height: 18px; }

@@ -109,7 +109,7 @@
 
     if (R.fixture) { $('ribbon').hidden = false; }
     document.title = 'Reshoot: ' + R.manifest.brief;
-    if (P) $('tab-proof').hidden = false; else $('tabs').hidden = true;
+    if (P) $('tab-proof').hidden = false;
 
     /* ---- data helpers ---- */
     function roundBy(n) { for (var i = 0; i < rounds.length; i++) if (rounds[i].n === n) return rounds[i]; return rounds[Math.max(0, Math.min(n - 1, rounds.length - 1))]; }
@@ -450,22 +450,65 @@
     });
 
     /* tabs */
-    function showTab(name) {
-      var isProof = name === 'proof' && !!P;
-      $('run').hidden = isProof; $('proof').hidden = !isProof; $('card').hidden = isProof;
-      $('tab-run').setAttribute('aria-selected', String(!isProof)); $('tab-proof').setAttribute('aria-selected', String(isProof));
-      $('bar').style.visibility = (isProof && !RECORD) ? 'hidden' : '';
-      hideTip();
-      try { var u = new URL(location.href); if (isProof) u.searchParams.set('tab', 'proof'); else u.searchParams.delete('tab'); history.replaceState(null, '', u); } catch (ignored) { /* file:// may refuse */ }
+    function buildHome() {
+      var hm = $('home'); clear(hm);
+      var m = R.manifest;
+      var found = rounds[0].defects.length;
+      var kept = 0, reverted = 0, accepted = 0, escalated = 0, injected = 0;
+      traces.forEach(function (t) { if (t.outcome === 'committed') kept++; else if (t.outcome === 'rolled_back') reverted++; else if (t.outcome === 'accepted') accepted++; else if (t.outcome === 'escalated') escalated++; if (t.injected) injected++; });
+      /* floating before and after frames from this run: first scene that was repaired and kept */
+      var hero = null; traces.forEach(function (t) { if (!hero && t.outcome === 'committed') hero = t; });
+      function card(cls, src, label, kind) {
+        if (!src) return null;
+        var c = el('div', { 'class': 'float ' + cls, 'aria-hidden': 'true' }, [el('img', { src: img(src), alt: '' })]);
+        var tag = el('span', { 'class': 'ft' }, [el('span', { text: label })]); if (kind) tag.appendChild(stamp(kind)); c.appendChild(tag);
+        return c;
+      }
+      if (hero) {
+        var fr = framesFor(hero.scene, hero.round);
+        [card('f1', fr.a, 'Before', 'fail'), card('f2', fr.b, 'After', 'pass')].forEach(function (c) { if (c) hm.appendChild(c); });
+        var other = scenes.filter(function (sc) { return sc.id !== hero.scene && sc.thumb; });
+        var o1 = other[0] && card('f3', other[0].thumb, other[0].id, null), o2 = other[1] && card('f4', other[1].thumb, other[1].id, null);
+        [o1, o2].forEach(function (c) { if (c) hm.appendChild(c); });
+      } else {
+        scenes.slice(0, 4).forEach(function (sc, i) { var c = card('f' + (i + 1), sc.thumb, sc.id, null); if (c) hm.appendChild(c); });
+      }
+      var mid = el('div', { 'class': 'mid' });
+      mid.appendChild(el('h1', { text: 'Reshoot checks and fixes your video.' }));
+      mid.appendChild(el('p', { 'class': 'lead2', text: 'It measures every scene, repairs only what is broken, and keeps a fix only if everything else still passes.' }));
+      var box = el('div', { 'class': 'promptbox' }, [el('div', { 'class': 'pl2', text: 'This run' }), el('div', { 'class': 'pt', text: m.brief })]);
+      var go1 = el('button', { 'class': 'cta', id: 'b-watch' }, [icon('i-play', 'ic'), document.createTextNode('Watch it work')]);
+      var row = el('div', { 'class': 'prow' }, [el('span', { 'class': 'pmeta', text: 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') }), go1]);
+      box.appendChild(row); mid.appendChild(box);
+      mid.appendChild(el('div', { 'class': 'steps' }, ['1 Look at every scene', '2 Decide what to do', '3 Fix one thing', '4 Check everything again'].map(function (x) { return el('span', { 'class': 'step', text: x }); })));
+      var facts = [['Problems found', found], ['Fixes kept', kept], ['Fixes reverted', reverted], ['Left as is', accepted]];
+      if (escalated) facts.push(['Needs a person', escalated]);
+      mid.appendChild(el('div', { 'class': 'facts' }, facts.map(function (f2) { return el('div', { 'class': 'fct' }, [el('div', { 'class': 'fn', text: String(f2[1]) }), el('div', { 'class': 'fk', text: f2[0] })]); })));
+      if (injected) mid.appendChild(el('p', { 'class': 'inj', text: injected + ' of these steps are labelled injected test cases, built on purpose to exercise the safety check.' }));
+      if (P) { var pl = el('button', { 'class': 'link', id: 'b-proofgo', text: 'See the proof across many runs' }); mid.appendChild(pl); }
+      hm.appendChild(mid);
+      go1.addEventListener('click', function () { showTab('run'); go(0, true); if (ANIM && !RECORD) togglePlay(); });
+      if (P) $('b-proofgo').addEventListener('click', function () { showTab('proof'); });
     }
+    function showTab(name) {
+      var isProof = name === 'proof' && !!P, isHome = name === 'home';
+      $('home').hidden = !isHome; $('run').hidden = isHome || isProof; $('proof').hidden = !isProof; $('card').hidden = isHome || isProof;
+      $('tab-home').setAttribute('aria-selected', String(isHome)); $('tab-run').setAttribute('aria-selected', String(!isHome && !isProof)); $('tab-proof').setAttribute('aria-selected', String(isProof));
+      $('bar').style.visibility = ((isProof || isHome) && !RECORD) ? 'hidden' : '';
+      hideTip();
+      if (isHome) stopPlay();
+      try { var u = new URL(location.href); if (isProof) u.searchParams.set('tab', 'proof'); else if (isHome) u.searchParams.delete('tab'); else u.searchParams.set('tab', 'run'); history.replaceState(null, '', u); } catch (ignored) { /* file:// may refuse */ }
+    }
+    $('tab-home').addEventListener('click', function () { showTab('home'); });
     $('tab-run').addEventListener('click', function () { showTab('run'); });
     $('tab-proof').addEventListener('click', function () { showTab('proof'); });
 
     document.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var tag = (e.target && e.target.tagName) || '';
-      if (e.key === '1') { showTab('run'); return; }
-      if (e.key === '2') { showTab('proof'); return; }
+      if (e.key === '1') { showTab('home'); return; }
+      if (e.key === '2') { showTab('run'); return; }
+      if (e.key === '3') { showTab('proof'); return; }
       if (e.key === 'd' || e.key === 'D') { setDetails(!DETAILS); return; }
       if ($('run').hidden) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stopPlay(); go(pos + 1); }
@@ -479,10 +522,12 @@
     setSplit(100);
     go(0, true);
     if (Q.get('step')) go(parseInt(Q.get('step'), 10) || 0, true);
-    if (Q.get('tab') === 'proof') showTab('proof');
+    buildHome();
+    var wantTab = Q.get('tab') || ((RECORD || Q.get('step')) ? 'run' : 'home');
+    showTab(wantTab);
     window.__reshoot = { go: go, N: N };
     /* live: the story replays itself on open, unless recording, reduced motion, a fixed step, or play=0 */
-    if (!RECORD && ANIM && Q.get('play') !== '0' && !Q.get('step') && Q.get('tab') !== 'proof' && N > 0) { setTimeout(function () { if (pos === 0 && !playTimer) togglePlay(); }, 1200); }
+    if (!RECORD && ANIM && Q.get('play') === '1' && wantTab === 'run' && N > 0) { setTimeout(function () { if (pos === 0 && !playTimer) togglePlay(); }, 1200); }
   }
 
   /* =====================================================================
