@@ -5,6 +5,7 @@
   var RECORD = Q.get('record') === '1';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !RECORD;
   var ANIM = !REDUCED;
+  var DETAILS = Q.get('details') === '1';
   var CS = getComputedStyle(document.documentElement);
   function ms(n) { return parseFloat(CS.getPropertyValue(n)) || 0; }
   var TM = { micro: ms('--dur-micro'), short: ms('--dur-short'), long: ms('--dur-long'), ease: CS.getPropertyValue('--ease-out').trim() || 'ease-out' };
@@ -134,7 +135,7 @@
       var route = 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') + (m.ablate && m.ablate.length ? ', ablated: ' + m.ablate.join(' ') : '') + (m.mode && m.mode !== 'full' ? ', mode ' + m.mode : '');
       var scoreV = el('span', {}, [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow', 'ic ar'), document.createTextNode(fmt(lastRound.score, 2))]);
       c.appendChild(el('div', { 'class': 'pills' }, [
-        el('span', { 'class': 'pill' }, [el('span', { 'class': 'pv', text: route })]),
+        el('span', { 'class': 'pill tech' }, [el('span', { 'class': 'pv', text: route })]),
         pill('Score', scoreV),
         pill('Defects shipped', document.createTextNode(String(sh)), f.accepted ? el('span', { 'class': 'pl', text: f.accepted + ' accepted' }) : null),
         pill('Cost', document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' in ' + Math.round(m.runtime_s) + ' s' : '')))
@@ -206,12 +207,23 @@
       return 'All scenes re-checked. Target ' + (v.target_improved ? 'improved' : 'not improved') + ', new defects: ' + nd + sc;
     }
     function decideText(t) { var d = t.decide; return d.decision + (d.rung ? ' ' + d.rung : '') + '. ' + d.reason; }
+    var RUNG_PLAIN = { set_scrim: 'add a dark backing behind the text', flip_color: 'flip the text colour', shift_caption: 'move the caption inward', shrink_caption: 'make the caption smaller', trim_caption: 'shorten the caption', trim_segment: 'trim the bad section', reflow_caption: 'reflow the caption' };
+    var DEFECT_PLAIN = { LOW_CONTRAST: 'The caption is hard to read against the footage.', MARGIN_CLIP: 'The caption sits too close to the edge.', TEXT_TOO_LONG: 'The caption is too long to read in time.', DEAD_FRAME: 'The footage looks frozen or black.' };
+    function plainLines(t) {
+      var d = t.decide, nd = (t.verify && t.verify.new_defects) || [];
+      var look = DEFECT_PLAIN[t.defect] || ('Found a problem: ' + readable(t.defect) + '.');
+      var plan = d.decision === 'accept' ? 'Leave it. The problem is marginal and a fix could hurt the shot.' : d.decision === 'escalate' ? 'Stop and ask a person.' : d.decision === 'reroll' ? 'Shoot this scene again.' : 'Plan: ' + (RUNG_PLAIN[d.rung] || (d.rung || 'repair').replace(/_/g, ' ')) + '.';
+      var fix = d.decision === 'accept' ? 'Nothing changed.' : d.decision === 'escalate' ? 'Nothing tried.' : 'Done.';
+      var check = t.outcome === 'accepted' ? 'Counts as shipped.' : t.outcome === 'escalated' ? 'Needs human review.' : t.outcome === 'rolled_back' ? 'Re-checked every scene. It broke something else' + (nd.length ? ' (' + nd.join(', ') + ')' : '') + '.' : 'Re-checked every scene. Nothing else broke.';
+      return [['Look', look], ['Plan', plan], ['Fix', fix], ['Check', check]];
+    }
     function lineTexts(t) {
+      if (!DETAILS) return plainLines(t);
       var d = defectFor(t);
       return [['observe', observeText(t, d)], ['decide', decideText(t)], ['act', actText(t)], ['verify', verifyText(t)]];
     }
     function outcomeNote(t) {
-      if (t.outcome === 'rolled_back') return 'Reverted: ' + (t.decide.rung || 'the repair').replace(/_/g, ' ') + ' caused ' + ((t.verify && t.verify.new_defects || []).join(', ') || 'a new defect') + '.';
+      if (t.outcome === 'rolled_back') return 'Reverted: ' + (RUNG_PLAIN[t.decide.rung] || (t.decide.rung || 'the repair').replace(/_/g, ' ')) + ' caused ' + ((t.verify && t.verify.new_defects || []).map(function (x) { var q = String(x).split('@'); return readable(q[0]) + (q[1] ? ' in ' + q[1] : ''); }).join(', ') || 'a new problem') + '.';
       if (t.outcome === 'committed') return 'Kept. Every scene was re-audited.';
       if (t.outcome === 'accepted') return 'Accepted. It counts as shipped.';
       if (t.outcome === 'escalated') return t.decide.reason;
@@ -223,8 +235,8 @@
     function renderTrace(animateLast) {
       var body = $('trace-body'); clear(body);
       if (typeTimer) { cancelAnimationFrame(typeTimer); typeTimer = null; }
-      $('trace-sub').textContent = traces.length + ' repair attempts, ' + (R.manifest.ablate && R.manifest.ablate.length ? 'ablated: ' + R.manifest.ablate.join(', ') : 'full harness');
-      if (pos === 0) { body.appendChild(el('p', { 'class': 'idle', text: 'Press the right arrow to start. Each press adds one line: observe, decide, act, verify.' })); return; }
+      $('trace-sub').textContent = DETAILS ? traces.length + ' repair attempts, ' + (R.manifest.ablate && R.manifest.ablate.length ? 'ablated: ' + R.manifest.ablate.join(', ') : 'full harness') : 'What the harness looked at, decided and checked.';
+      if (pos === 0) { body.appendChild(el('p', { 'class': 'idle', text: 'Press Next line to start. Each press shows one step.' })); return; }
       var typedEl = null, typedText = '';
       traces.forEach(function (t, i) {
         var n = lines(i); if (n === 0) return;
@@ -425,6 +437,12 @@
     $('b-next').addEventListener('click', function () { stopPlay(); go(pos + 1); });
     $('b-back').addEventListener('click', function () { stopPlay(); go(pos - 1); });
     $('b-play').addEventListener('click', togglePlay);
+    function setDetails(v) {
+      DETAILS = v; document.body.classList.toggle('details', v); $('b-detail').setAttribute('aria-pressed', String(v)); render(false);
+      try { var u = new URL(location.href); if (v) u.searchParams.set('details', '1'); else u.searchParams.delete('details'); history.replaceState(null, '', u); } catch (ignored) { /* file:// may refuse */ }
+    }
+    $('b-detail').addEventListener('click', function () { setDetails(!DETAILS); });
+    if (DETAILS) { document.body.classList.add('details'); $('b-detail').setAttribute('aria-pressed', 'true'); }
 
     /* split dragging and keyboard on the slider */
     var drag = false;
@@ -454,6 +472,7 @@
       var tag = (e.target && e.target.tagName) || '';
       if (e.key === '1') { showTab('run'); return; }
       if (e.key === '2') { showTab('proof'); return; }
+      if (e.key === 'd' || e.key === 'D') { setDetails(!DETAILS); return; }
       if ($('run').hidden) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stopPlay(); go(pos + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stopPlay(); go(pos - 1); }
@@ -478,6 +497,8 @@
     var left = el('div', { 'class': 'left' }), right = el('div', { 'class': 'col charts' });
     root.appendChild(left); root.appendChild(right);
 
+    var c1h = (P.arms || []).filter(function (a) { return a.arm === 'C1'; })[0], c2h = (P.arms || []).filter(function (a) { return a.arm === 'C2'; })[0];
+    if (c1h && c2h) left.appendChild(el('p', { 'class': 'headline', text: 'Checking each repair before keeping it: ' + c1h.shipped_defects + ' defects shipped without the check, ' + c2h.shipped_defects + ' with it.' }));
     function panel(title, sub, onToggle) {
       var p = el('section', { 'class': 'panel' });
       var h = el('div', { 'class': 'ph' }, [el('div', {}, [el('h3', { text: title }), el('p', { 'class': 'sub', text: sub })])]);
@@ -518,14 +539,14 @@
         var k = OUTCOME_KIND[c.outcome] || 'fail';
         cs.body.appendChild(el('div', { 'class': 'case' }, [el('span', { 'class': 'kind', text: c.kind.replace(/_/g, ' ') }), el('span', { 'class': 'tag', text: 'injected' }), stamp(k), el('span', { 'class': 'sub', style: 'margin:0', text: c.outcome.replace(/_/g, ' ') })]));
       });
-      left.appendChild(cs.p);
+      cs.p.classList.add('tech'); left.appendChild(cs.p);
     }
     if (P.survey) {
       var sv0 = panel('Who is hurt', P.survey.n_replied + ' of ' + P.survey.n_asked + ' people asked replied.');
       (P.survey.quotes || []).slice(0, 2).forEach(function (q) { sv0.body.appendChild(el('p', { 'class': 'quote', text: '"' + q.text + '" (' + q.who + ')' })); });
-      left.appendChild(sv0.p);
+      sv0.p.classList.add('tech'); left.appendChild(sv0.p);
     }
-    left.appendChild(el('p', { 'class': 'note', text: (P.fixture ? 'Placeholder numbers, not results. ' : '') + P.source.engine + ' engine, ' + P.source.n_clips.dev + ' dev and ' + P.source.n_clips.test + ' test clips' + (P.thresholds_frozen ? ', thresholds frozen.' : ', thresholds not frozen.') }));
+    left.appendChild(el('p', { 'class': 'note tech', text: (P.fixture ? 'Placeholder numbers, not results. ' : '') + P.source.engine + ' engine, ' + P.source.n_clips.dev + ' dev and ' + P.source.n_clips.test + ' test clips' + (P.thresholds_frozen ? ', thresholds frozen.' : ', thresholds not frozen.') }));
 
     /* severity chart */
     var dets = []; (P.severity || []).forEach(function (r) { if (dets.indexOf(r.detector) < 0) dets.push(r.detector); });
