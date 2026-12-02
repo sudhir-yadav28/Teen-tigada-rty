@@ -129,16 +129,14 @@
     /* ---- report card ---- */
     (function card() {
       var m = R.manifest, f = R.final, c = $('card'); clear(c);
-      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief })]));
-      function pill(label, value, extra) { var p = el('span', { 'class': 'pill' }, [el('span', { 'class': 'pl', text: label }), el('span', { 'class': 'pv' }, [value])]); if (extra) p.appendChild(extra); return p; }
       var sh = f.shipped_defects != null ? f.shipped_defects : lastRound.defects.length;
       var route = 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') + (m.ablate && m.ablate.length ? ', ablated: ' + m.ablate.join(' ') : '') + (m.mode && m.mode !== 'full' ? ', mode ' + m.mode : '');
-      var scoreV = el('span', {}, [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow', 'ic ar'), document.createTextNode(fmt(lastRound.score, 2))]);
-      c.appendChild(el('div', { 'class': 'pills' }, [
-        el('span', { 'class': 'pill tech' }, [el('span', { 'class': 'pv', text: route })]),
-        pill('Score', scoreV),
-        pill('Defects shipped', document.createTextNode(String(sh)), f.accepted ? el('span', { 'class': 'pl', text: f.accepted + ' accepted' }) : null),
-        pill('Cost', document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' in ' + Math.round(m.runtime_s) + ' s' : '')))
+      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief }), el('small', { 'class': 'tech', text: route })]));
+      function fig(label, valueNodes, note) { return el('div', { 'class': 'fig' }, [el('div', { 'class': 'fv' }, valueNodes), el('div', { 'class': 'fl', text: label + (note ? ', ' + note : '') })]); }
+      c.appendChild(el('div', { 'class': 'figs' }, [
+        fig('Score', [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow', 'ic ar'), document.createTextNode(fmt(lastRound.score, 2))]),
+        fig('Defects shipped', [document.createTextNode(String(sh))], f.accepted ? f.accepted + ' accepted' : ''),
+        fig('Cost', [document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2))], m.runtime_s ? Math.round(m.runtime_s) + ' s' : '')
       ]));
       var kind = f.status === 'all_pass' ? 'pass' : f.status === 'accepted_marginal' ? 'accept' : 'escalate';
       var word = { all_pass: 'All checks pass', accepted_marginal: 'Shipped with accepted defects', escalated: 'Needs human review', cap_reached: 'Cap reached, needs human review' }[f.status] || f.status;
@@ -234,13 +232,13 @@
       var typedEl = null, typedText = '';
       traces.forEach(function (t, i) {
         var n = lines(i); if (n === 0) return;
-        if (!DETAILS && i !== activeTrace()) return;
         var chipCls = 'chip' + (t.decide.decision === 'accept' ? ' d-accept' : t.decide.decision === 'escalate' ? ' d-escalate' : '');
         var head = el('div', { 'class': 'tr-h' }, [
           el('span', { 'class': 'where' }, [el('span', { text: DETAILS ? 'Round ' + t.round : 'Step ' + (i + 1) + ' of ' + traces.length }), el('b', { text: t.scene }), el('span', { text: cap(readable(t.defect)) })]),
           el('span', { 'class': chipCls, text: t.decide.decision })
         ]);
         if (t.injected) head.appendChild(el('span', { 'class': 'tag', text: 'injected' }));
+        if (i < activeTrace() && n === 4 && OUTCOME_KIND[t.outcome]) head.appendChild(stamp(OUTCOME_KIND[t.outcome]));
         var compact = i < activeTrace() && n === 4;
         var blk = el('div', { 'class': 'tr' + (compact ? ' compact' : '') }, [head]);
         if (compact) { blk.setAttribute('tabindex', '0'); blk.setAttribute('role', 'button'); blk.setAttribute('aria-label', 'Show round ' + t.round + ' ' + t.scene + ' ' + t.defect); (function (ti2) { function jump() { stopPlay(); go(ti2 * 4 + 4, true); } blk.addEventListener('click', jump); blk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } }); })(i); }
