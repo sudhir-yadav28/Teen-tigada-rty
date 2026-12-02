@@ -12,3 +12,4 @@
 [17:53] frontend now on branch vinamra-reelsmith in site/ (static, no build): 8-stage wizard, live gates, repair loop, beat snap, assistant harness, MP4 export. Live link path: /site/. 8 tests pass.
 [18:01] site polish by six element agents (nav rail contrast fix, hero, forms, scenes, checks, assistant + a11y); 8 tests pass, full flow + MP4 export verified
 [18:05] demo video guide written at video/GUIDE.md (plan only, nothing built): story, 90s storyboard, ElevenLabs and Remotion notes, capture plan, decisions needed
+[18:08] guide part 2: psychology toolkit (honest, sourced), virtual camera plan, easing rules, SVG/evolvePath, Canva scope

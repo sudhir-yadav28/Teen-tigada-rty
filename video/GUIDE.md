@@ -112,3 +112,96 @@ Visuals are screen captures of the real site plus simple Remotion title and numb
 - Remotion: [skills](https://www.remotion.dev/skills), [license FAQ](https://www.remotion.dev/docs/license/faq)
 - ElevenLabs: [publishing generated content](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), [terms](https://elevenlabs.io/terms-of-use), [API pricing](https://elevenlabs.io/pricing/api)
 - Reference video: https://www.youtube.com/watch?v=YJcy9zRJBRk (title and first frames only; not fully reviewed)
+
+---
+
+# Part 2: camera, motion, vector work, Canva and psychology
+
+Added after review. Evidence labels: **[sourced]** means a source below says it. **[inference]** means my own design decision based on those sources. **[unverified]** means I could not confirm it.
+
+## 11. The psychology toolkit, and how each idea lands in our film
+
+Rule that overrides all of them: persuasion must never deceive. No invented testimonials, no fake user counts, no fake scarcity, no staged failures. Our proof is measured numbers from real runs.
+
+| Idea | What it says | Where we use it | Evidence |
+|---|---|---|---|
+| **Hook in the first 3 seconds** | If the opening is not intriguing, people leave | 0:00 to 0:08: an unreadable caption with a ring and a measured ratio | [sourced: PlayPlay] |
+| **Curiosity gap** | Showing partial information the video resolves later pulls people forward. Curiosity follows an inverted U: a little is enough, too much satisfies it | Open with the question "Is your caption readable?" and answer it at the fix moment around 0:50 | [sourced: HubSpot, citing Loewenstein] |
+| **Cognitive fluency and simplicity** | Easy-to-process things feel more true and more valuable. Show only the features that matter | One idea per beat, one focal point per frame, plain words, about 4 words of on-screen text at a time | [sourced: XO3D summary] [inference for our rules] |
+| **Peak-end rule** | People judge an experience mostly by its most intense moment and its ending, not its length | Make the **fix moment** the peak (ratio jumps from about 1.5 to above 4.5, every scene flips to VERIFIED). Make the **ending** the real MP4 landing plus one clear action | [sourced: Kahneman's 1993 studies, NN/g, Laws of UX]. Evidence that it raises ad effectiveness is [unverified] |
+| **Reduce uncertainty by showing the real thing** | A clear demo replaces doubt with concrete proof | The film uses the real product and real numbers, never mock-ups | [sourced: Shopify] |
+| **Mini-story structure** | Hook, reveal, proof, call to action | Our storyboard in section 4 | [sourced: Shopify, Product Hunt] |
+| **One clear call to action** | Many demos have none | Last 6 seconds: live link, repo, one sentence | [sourced: Motion study] |
+| **Social proof** | People trust what others use | **We have none, so we do not fake it.** If Sudhir collects real, consented quotes later, add them. Until then the "proof" is our measured results | [sourced: Cialdini via HubSpot] |
+| **Zeigarnik, loss aversion, scarcity** | Common in sales advice | **Not researched. Not used.** Scarcity tactics would be dishonest here | [unverified] |
+
+## 12. Camera and motion language
+
+### 12.1 How good screen demos get their "camera"
+- Tools like Screen Studio zoom toward where the click happens, follow the cursor when there are no clicks, enlarge the cursor, and ease the cursor with a light spring so it glides instead of jumping. [sourced: Screen Studio guide, reviews]
+- Camtasia exposes the same idea as three knobs: travel duration, a pause before and after a click, and easing that slows near the target. [sourced: TechSmith]
+- Some tools add a slight tilt during zooms for a more cinematic feel. [sourced: Product Hunt listing] We will skip the tilt: it can look gimmicky.
+
+### 12.2 Our plan: a virtual camera in Remotion [inference]
+We do not need a screen-recording app. We drive the browser ourselves, so we **know every click and cursor position**.
+1. The Playwright capture script writes an `events.json`: time, x, y, what was clicked, and which panel matters.
+2. We record the screen at **2560x1440** (or device scale 2) so a 1.6x zoom into a 1920x1080 frame stays sharp.
+3. In Remotion, a `Camera` wrapper scales and translates the recording using keyframes made from `events.json`: ease toward the click target, hold, ease back out. The cursor is drawn as a vector arrow on top, smoothed through the recorded points, with a soft click ring.
+4. Camera moves: 600 to 900 ms, ease in and out. Hold 300 to 500 ms before the action happens (anticipation) so the viewer's eye arrives first.
+
+### 12.3 Timing and easing rules [sourced + inference]
+- UI-scale motion (cards, labels, chips): **200 to 500 ms, ease-out**. Bounce or elastic curves need 800 to 1200 ms. Avoid ease-in on things the viewer is waiting for. [sourced: web.dev, NN/g]
+- Exits are faster than entrances, about 75% of the entrance time. [sourced: motion-design guidance]
+- Disney's principles that matter here: **anticipation** (a small pre-move), **slow in and slow out** (easing), **follow-through** (a slight settle after a stop), **staging** (guide the eye to one place). [sourced: Adobe, Creative Bloq, Creative Boom] How exactly to apply them to product films is [inference].
+- Our own rules [inference]: one focal point per beat; dim or blur everything else; a number counts up with a tiny overshoot and settles; no more than two things move at once; cuts land on a beat if we use music.
+- Never animate for decoration. Every move must show cause and effect (check, fail, fix, verify).
+
+### 12.4 Vector and SVG work in Remotion
+- **`evolvePath()`** (from `@remotion/paths`) takes a progress from 0 to 1 and an SVG path and returns the dash values that draw the path on. [sourced: remotion.dev] Use it for: the grease-pencil ring that draws around the failing caption, the tick that draws on VERIFIED, the beat grid lines, the wordmark loop.
+- **`interpolatePath()`**, `getLength()`, `getPointAtLength()` exist in the same package. [sourced] `getPointAtLength` is how the cursor can glide along a drawn path.
+- **`@remotion/shapes`** has rect, circle, triangle, star and more as components. [sourced: remotion.dev standalone list] Fine for dividers and sprocket holes.
+- **`spring()`**, **`interpolate()` with `Easing`**, and **`@remotion/transitions` (`springTiming`, `linearTiming`)** cover easing and scene transitions. [sourced: Remotion docs mirrors; confirm on remotion.dev]
+- **Lottie and motion blur:** I could not confirm the packages' current APIs. [unverified] We do not need Lottie: our shapes are simple and are better drawn as SVG paths we control. Motion blur is optional polish only if render time allows.
+
+### 12.5 Camera and motion per storyboard row
+| Row | Camera and motion |
+|---|---|
+| 0:00 to 0:08, the unreadable caption | Start wide, push in 1.4x to the caption over 700 ms, hold. The ring draws with `evolvePath` over 600 ms. The ratio counts up from 0. |
+| 0:08 to 0:16, first screen | Wordmark loop draws on, then settles. The floating frames drift in with slow ease-out. |
+| 0:16 to 0:30, story and hook gate | Zoom to the hook field. The red check row shakes once, then turns green when the fix is typed. |
+| 0:30 to 0:42, look stage | Slow lateral glide across the grade thumbnails (like a dolly). Stop on the flagged one. |
+| 0:42 to 1:00, scenes | **The peak.** Pull back to show all five frames red, then one click: they flip one after another with a 120 ms stagger and a settle. The ratio numbers swap. |
+| 1:00 to 1:12, sound | Zoom to the timeline. Off-beat cuts turn red, then slide to the beat lines. |
+| 1:12 to 1:30, export and end | Quiet moment. The MP4 lands. The camera pulls back. End card with a slow fade. |
+
+## 13. Will we make frames in Canva?
+
+**Yes, for the things that are not the product. No, for the product itself.**
+- **Good uses:** the title card, the end card, background plates and textures, and small vector icons exported as SVG or PNG. Canva's tools can generate and export these. [inference]
+- **Not allowed:** a Canva "mock" of our interface, or fake before/after frames. The film must show the real product. A fake UI would mislead viewers and break our honesty rule.
+- **Keep it consistent:** use the site's tokens (near-black ground, Newsreader Light titles over Geist, one white accent) so Canva frames look like part of the product.
+- **Practical limit:** Canva output is static. Any motion (the draw-on, the zoom, the counters) is done in Remotion on top of it.
+
+## 14. "So good that anyone would want to buy it": what that really takes
+
+- **Clarity beats flash.** The viewer must be able to say, after one watch: "It checks my reel's captions and fixes them, and I can see the proof." If a flourish blurs that, cut it.
+- **A visible problem and a visible win.** The unreadable caption and the verified fix are the two images people will remember (peak-end). Spend most of the polish budget on those two moments.
+- **Honest numbers read as confidence.** A measured "1.5 to 4.7" on screen is more persuasive than a claim, and it is checkable.
+- **Premium feel comes from restraint:** consistent spacing, one typeface pair, one accent, slow confident easing, clean audio, captions that never fight the picture.
+- **Honest limit:** nobody can promise a video will make people buy. We can make it clear, true and well made.
+
+## 15. Updated production checklist (adds to section 8)
+1. Add `events.json` output to the capture script (time, x, y, target).
+2. Capture at 2560x1440.
+3. Build `Camera`, `Cursor`, `Ratio`, `DrawOn` (evolvePath) and `Caption` components in `video/remotion-demo/`.
+4. Generate the voice lines and measure their lengths; set row lengths from them.
+5. Render a 20 second slice of the peak (rows 0:42 to 1:00) first and review it before building the rest.
+6. Export, run ffprobe, check every number against `facts.json`.
+
+## Sources (Part 2)
+- Psychology: [HubSpot, psychology hacks for engaging videos](https://blog.hubspot.com/marketing/psychology-hacks-for-making-engaging-videos), [PlayPlay, engaging videos](https://playplay.com/blog/engaging-videos/), [XO3D, psychology tips for demo videos](https://xo3d.co.uk/blog/successful-product-demo-videos-8-psychology-tips-behind/), [Shopify, product demos](https://www.shopify.com/blog/product-demos), [Mailchimp, product demo](https://mailchimp.com/resources/product-demo/)
+- Peak-end rule: [Nielsen Norman Group](https://www.nngroup.com/articles/peak-end-rule/), [Laws of UX](https://lawsofux.com/peak-end-rule/), [Smashing Magazine](https://www.smashingmagazine.com/2016/08/user-memory-design-how-to-design-for-experiences-that-last/), [Unruly on ads](https://unruly.co/?p=38498) (headline only, effect sizes not verified)
+- Camera and cursor: [Screen Studio guide](https://www.screen.studio/help), [Screen Studio animations](https://www.screen.studio/guide/animations-motion), [TechSmith cursor smoothing](https://www.techsmith.com/learn/tutorials/camtasia/cursor-smoothing/)
+- Remotion: [evolvePath](https://remotion.dev/docs/paths/evolve-path), [paths package](https://remotion.dev/docs/paths/), [easing](https://www.remotion.dev/docs/easing), [transitions](https://www.remotion.dev/docs/transitions), [springTiming](https://www.remotion.dev/docs/transitions/timings/springtiming)
+- Easing and duration: [web.dev, choosing the right easing](https://web.dev/articles/choosing-the-right-easing), [NN/g, animation duration](https://nngroup.com/articles/animation-duration)
+- Animation principles: [Adobe, principles of animation](https://www.adobe.com/creativecloud/animation/discover/principles-of-animation), [Creative Bloq](https://www.creativebloq.com/advice/understand-the-12-principles-of-animation), [Creative Boom](https://www.creativeboom.com/tips/learn-to-animate-like-disney/)
