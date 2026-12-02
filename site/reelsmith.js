@@ -322,7 +322,7 @@
     var a = $('ai'); if (a.hidden) return; clear(a);
     var connected = Reel.ai && Reel.ai.hasKey();
     a.appendChild(el('div', { 'class': 'ai-head' }, [el('h2', { text: 'Assistant' }), el('button', { 'class': 'pillbtn', text: 'Close', on: { click: function () { AI.open = false; a.hidden = true; $('b-ai').setAttribute('aria-expanded', 'false'); } } })]));
-    a.appendChild(el('p', { 'class': 'note', text: connected ? 'Claude is connected in this browser. Every answer is checked by the same gates before you see it.' : 'No key connected: built-in helpers only. They never send anything anywhere.' }));
+    a.appendChild(el('p', { 'class': 'note', text: connected ? (Reel.ai.status().up && Reel.ai.status().llm ? 'AI is connected through the local coach (Groq). ' : 'Claude is connected in this browser. ') + 'Every answer is checked by the same gates before you see it.' : 'No key connected: built-in helpers only. They never send anything anywhere.' }));
     var acts = { 1: [['ideas', 'Suggest story ideas'], ['hook', 'Tighten my hook']], 4: [['queries', 'Write search queries']], 5: [['caption', 'Shorten this scene\u2019s caption']], 7: [['post', 'Write post copy']] }[S.stage] || [];
     var box = el('div', { 'class': 'ai-acts' }); acts.forEach(function (x) { box.appendChild(el('button', { 'class': 'pillbtn', text: x[1], on: { click: function () { runAction(x[0]); } } })); });
     if (!acts.length) box.appendChild(el('p', { 'class': 'note', text: 'Tip: ' + TIPS[S.stage % TIPS.length] }));
@@ -330,7 +330,7 @@
     var log = el('div', { 'class': 'ai-log', 'aria-live': 'polite' });
     AI.msgs.slice().reverse().forEach(function (m) {
       var card = el('div', { 'class': 'ai-card' }), r = m.r;
-      if (r.source === 'wait') { card.appendChild(el('p', { 'class': 'note', text: 'Asking Claude, then checking the answer...' })); }
+      if (r.source === 'wait') { card.appendChild(el('p', { 'class': 'note', text: 'Asking the AI, then checking the answer...' })); }
       else {
         card.appendChild(el('div', { 'class': 'row' }, [el('b', { text: m.label }), el('span', { 'class': 'stamp ' + (r.ok ? 's-pass' : 's-fail') }, [svgUse(r.ok ? 'i-pass' : 'i-fail'), document.createTextNode(r.source === 'ai' ? (r.ok ? 'VERIFIED' : 'FAIL') : (r.ok ? 'BUILT-IN' : 'FAIL'))])]));
         if (r.note) card.appendChild(el('p', { 'class': 'note', text: r.note }));
@@ -353,10 +353,65 @@
   $('b-ai').addEventListener('click', function () { AI.open = !AI.open; $('ai').hidden = !AI.open; $('b-ai').setAttribute('aria-expanded', String(AI.open)); drawAssistant(); if (AI.open) { var fb = $('ai').querySelector('button'); if (fb) fb.focus(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && AI.open) { AI.open = false; $('ai').hidden = true; $('b-ai').setAttribute('aria-expanded', 'false'); $('b-ai').focus(); } });
 
+  /* ---------- AI coach: a tip and one-click fixes on EVERY step (Groq via the local coach server; built-in rules if it is off) ---------- */
+  var COACH = { key: '', reply: null, failed: false, timer: 0, seq: 0, node: null };
+  function coachDefects() {
+    var out = [];
+    try {
+      if (S.stage === 3 && S.grade) { var sc0 = S.scenes[0], cl = sc0 && G.gradeClip(plateOf(sc0)); if (cl && (cl.defect || cl.crushed_share > CFG.grade_clip_share || cl.blown_share > CFG.grade_clip_share)) out.push({ scene: 'grade', type: 'GRADE_CLIP', measured: Math.max(cl.crushed_share || 0, cl.blown_share || 0), threshold: CFG.grade_clip_share }); }
+      if (S.stage === 5 || S.stage === 7 || S.stage === 8) { auditNow().defects.forEach(function (d) { out.push({ scene: d.scene, type: d.type, measured: d.measured, threshold: d.threshold }); }); }
+      if (S.stage === 6 || S.stage === 8) { G.beatDrift(S.cuts_t, G.beatGrid(S.bpm, totalLen() + 1, S.offset), CFG.beat_tolerance_ms).defects.forEach(function (d) { out.push({ scene: d.scene || 'cut', type: 'BEAT_DRIFT', measured: d.measured, threshold: CFG.beat_tolerance_ms }); }); }
+    } catch (ignored) { /* a gate threw: the coach still answers without defects */ }
+    return out;
+  }
+  function coachView() {
+    return { stage: S.stage, genre: S.genre || '', story: S.story, grade: S.grade || '', font: S.font, bpm: S.bpm, post: S.post, locked: S.locked, defects: coachDefects(),
+      scenes: S.scenes.map(function (x) { return { id: x.id, duration_s: x.duration_s, props: { text: x.props.text } }; }) };
+  }
+  function coachApply(sg) {
+    var v = String(sg.value || ''), f = sg.field;
+    if (f.indexOf('story.') === 0 && S.locked) { toast('The story is locked. Go back to unlock it first.'); return; }
+    if (f === 'story.hook') { S.story.hook = v; }
+    else if (/^story\.beat[123]$/.test(f)) { S.story.beats[+f.slice(-1) - 1] = v; }
+    else if (f === 'story.payoff') { S.story.payoff = v; }
+    else if (f === 'scene.text') { var t = S.scenes.filter(function (x) { return x.id === sg.target; })[0]; if (!t) { toast('That scene no longer exists.'); return; } t.props.text = v; dropPlates(); }
+    else if (f === 'look.grade') { if (!PAL[v]) { toast('Unknown look.'); return; } S.grade = v; S.gradeTouched = true; dropPlates(); }
+    else if (f === 'bpm') { var n = Math.round(+v); if (!(n >= 70 && n <= 150)) { toast('Tempo out of range.'); return; } S.bpm = n; }
+    else if (f === 'post.caption') { S.post.caption = v.slice(0, CFG.caption_chars_max); }
+    else if (f === 'post.hashtags') { S.post.hashtags = v.split(/[\s,]+/).map(function (x) { return x.replace(/^#/, ''); }).filter(Boolean).slice(0, CFG.hashtags_max); }
+    else { return; }
+    logEntry('assistant', 'applied ' + (sg.source === 'ai' ? 'AI' : 'built-in') + ' suggestion: ' + sg.label); toast('Applied: ' + sg.label); render();
+  }
+  function drawCoach() {
+    var n = COACH.node; if (!n || !n.isConnected) return; clear(n);
+    var st = Reel.ai && Reel.ai.status ? Reel.ai.status() : { up: false }, r = COACH.reply;
+    var tag = !st.up ? 'OFFLINE' : r && r.source === 'ai' ? 'AI' : 'BUILT-IN';
+    n.appendChild(el('div', { 'class': 'row' }, [el('b', { text: 'Coach' }), el('span', { 'class': 'stamp ' + (st.up ? 's-pass' : 's-fail') }, [svgUse(st.up ? 'i-pass' : 'i-fail'), document.createTextNode(tag)])]));
+    if (!st.up) { n.appendChild(el('p', { 'class': 'note', text: 'The AI coach is not running. In a terminal: cd server/coach, then npm start. Until then, use the Assistant button.' })); return; }
+    if (!r) { n.appendChild(el('p', { 'class': 'note', text: COACH.failed ? 'Coach could not answer. Keep going: the checks below still work.' : 'Coach is reading this step...' })); return; }
+    n.appendChild(el('p', { 'class': 'ai-text', text: r.tip }));
+    if (r.source === 'ai') { n.appendChild(el('p', { 'class': 'note', text: 'Suggested by AI' + (r.model ? ' (' + r.model + ')' : '') + '. Every fix is checked by the same gates before you can apply it.' })); }
+    else { n.appendChild(el('p', { 'class': 'note', text: r.note === 'no_key' ? 'Built-in tips. Add GROQ_API_KEY to .env and restart the coach for AI tips.' : 'Built-in tips (the AI did not answer: ' + String(r.note || 'unavailable').replace(/^llm_/, '').replace(/_/g, ' ') + ').' })); }
+    (r.suggestions || []).forEach(function (sg) {
+      if (sg.field === 'none') { n.appendChild(el('p', { 'class': 'note', text: sg.label + (sg.why ? ': ' + sg.why : '') })); return; }
+      n.appendChild(el('div', { 'class': 'ai-card' }, [el('p', { 'class': 'ai-text', text: sg.field === 'look.grade' ? sg.value.replace(/-/g, ' ') : sg.field === 'post.hashtags' ? sg.value.split(/\s+/).map(function (h) { return '#' + h.replace(/^#/, ''); }).join(' ') : sg.value }), el('p', { 'class': 'note', text: sg.why + (sg.source === 'ai' ? ' (suggested by AI)' : '') }), el('button', { 'class': 'pillbtn', text: sg.label, on: { click: function () { coachApply(sg); } } })]));
+    });
+  }
+  function coachNode() {
+    var n = el('div', { 'class': 'ai-card', id: 'coach-card', 'aria-live': 'polite' }); COACH.node = n;
+    var view = coachView(), k = JSON.stringify(view);
+    if (Reel.ai && Reel.ai.coach && k !== COACH.key) {
+      COACH.key = k; COACH.reply = null; COACH.failed = false; clearTimeout(COACH.timer); var my = ++COACH.seq;
+      COACH.timer = setTimeout(function () { Reel.ai.coach(view).then(function (r) { if (my !== COACH.seq) return; COACH.reply = r; COACH.failed = !r; drawCoach(); }); }, 450);
+    }
+    drawCoach(); return n;
+  }
+  if (Reel.ai && Reel.ai.onChange) { Reel.ai.onChange(function () { COACH.key = ''; renderChecks(); drawAssistant(); }); }
+
   /* ---------- shell ---------- */
   function renderChecks() {
     var slot = $('checks-slot'), g = gates[S.stage] ? gates[S.stage]() : { ok: true, rows: [] };
-    if (slot) { clear(slot); var titles = ['Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks']; slot.appendChild(panel(titles[S.stage], g.rows)); }
+    if (slot) { clear(slot); var titles = ['Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks', 'Checks']; slot.appendChild(panel(titles[S.stage], g.rows)); slot.appendChild(coachNode()); }
     $('b-next').disabled = !g.ok; $('b-next').textContent = S.stage === STAGES.length - 1 ? 'Done' : (S.stage === 2 && !S.locked ? 'Lock and continue' : 'Approve and continue');
     $('foot-note').textContent = g.ok ? 'Passed. You can continue.' : 'Fix the red items to continue.'; return g;
   }

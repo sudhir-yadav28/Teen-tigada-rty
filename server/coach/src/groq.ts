@@ -136,3 +136,43 @@ export async function groqJson<T>(o: GroqOpts): Promise<GroqResult<T>> {
   }
   return { ok: false, ...last, attempts };
 }
+
+export type TextResult = { ok: true; text: string; model: string } | { ok: false; reason: FailReason; detail: string };
+
+/** Plain chat completion (no response_format). Used by the browser proxy: the page's own validators check the text. Never throws. */
+export async function groqText(o: { system: string; user: string; maxTokens?: number; apiKey?: string; models?: string[]; fetchImpl?: typeof fetch; timeoutMs?: number; sleep?: (ms: number) => Promise<void> }): Promise<TextResult> {
+  const key = o.apiKey ?? readKey();
+  if (!key) return { ok: false, reason: "no_key", detail: "no GROQ_API_KEY in the environment" };
+  const f = o.fetchImpl ?? fetch, sleep = o.sleep ?? wait;
+  const models = o.models && o.models.length ? o.models : DEFAULT_MODELS;
+  let last: { reason: FailReason; detail: string } = { reason: "network", detail: "no attempt made" };
+  for (let i = 0, mi = 0; i < 3; i++) {
+    const model = models[Math.min(mi, models.length - 1)];
+    let res: Response;
+    try {
+      res = await f(`${GROQ_BASE}/chat/completions`, {
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+        body: JSON.stringify({ model, messages: [{ role: "system", content: o.system }, { role: "user", content: o.user }], temperature: 0.4, max_completion_tokens: o.maxTokens ?? 1200, reasoning_effort: "low", stream: false }),
+        signal: AbortSignal.timeout(o.timeoutMs ?? 15000)
+      });
+    } catch (e: any) { last = { reason: e?.name === "TimeoutError" || e?.name === "AbortError" ? "timeout" : "network", detail: redact(String(e?.message ?? e)) }; await sleep(400 * (i + 1)); continue; }
+    if (!res.ok) {
+      let msg = `HTTP ${res.status}`;
+      try { const j: any = await res.json(); if (j?.error?.message) msg += `: ${j.error.message}`; } catch { /* not JSON */ }
+      msg = redact(msg);
+      if (res.status === 401 || res.status === 403) return { ok: false, reason: "bad_key", detail: msg };
+      if (res.status === 404 || (res.status === 400 && /model/i.test(msg))) { last = { reason: "model_unavailable", detail: msg }; if (mi < models.length - 1) { mi++; continue; } return { ok: false, ...last }; }
+      if (res.status === 400 || res.status === 413 || res.status === 422) return { ok: false, reason: "bad_request", detail: msg };
+      last = { reason: res.status === 429 ? "rate_limited" : "server_error", detail: msg };
+      const ra = Number(res.headers.get("retry-after"));
+      await sleep(res.status === 429 && Number.isFinite(ra) && ra > 0 ? Math.min(ra, 5) * 1000 : 600 * (i + 1));
+      continue;
+    }
+    let p: any; try { p = await res.json(); } catch { last = { reason: "not_json", detail: "response body was not JSON" }; continue; }
+    const c = p?.choices?.[0], text = c?.message?.content;
+    if (c?.finish_reason === "length") { last = { reason: "truncated", detail: "model ran out of tokens" }; continue; }
+    if (typeof text !== "string" || !text.trim()) { last = { reason: "empty", detail: "model returned no text" }; continue; }
+    return { ok: true, text, model };
+  }
+  return { ok: false, ...last };
+}

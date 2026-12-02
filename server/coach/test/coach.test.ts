@@ -271,3 +271,45 @@ test("server: with a (mock) key the browser gets AI suggestions and never the ke
     assert.equal(r.status, 200); assert.equal(text.includes(KEY), false); assert.equal(JSON.parse(text).suggestions[0].field, "story.hook");
   });
 });
+
+test("server: /api/complete proxies text, hides the key, validates input, maps errors", async () => {
+  const calls: any[] = [];
+  const fetchImpl = (async (url: any, init: any) => { calls.push({ url, init }); return reply(llm("{\"hook\":\"Short one\"}")); }) as typeof fetch;
+  const pc = (b: string, body: unknown, headers: Record<string, string> = {}) => fetch(b + "/api/complete", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers });
+  await withApp({ apiKey: KEY, fetchImpl, sleep: noSleep, perMinute: 50 }, async (b) => {
+    const ok = await pc(b, { system: "s", user: "Return JSON", maxTokens: 99999 });
+    assert.equal(ok.status, 200); const j = await ok.json() as any;
+    assert.equal(j.text, "{\"hook\":\"Short one\"}"); assert.equal(JSON.stringify(j).includes("gsk_"), false);
+    const sent = JSON.parse(calls[0].init.body); assert.equal(sent.max_completion_tokens, 1500); assert.equal(sent.response_format, undefined);
+    assert.equal((await pc(b, "{nope")).status, 400);
+    assert.equal((await pc(b, { system: "s" })).status, 400);
+    assert.equal((await pc(b, { system: "s", user: "   " })).status, 400);
+    assert.equal((await pc(b, { system: "s", user: "x".repeat(12001) })).status, 400);
+    assert.equal((await pc(b, { system: "s", user: "hi" }, { Origin: "https://evil.example" })).status, 403);
+    assert.equal(calls.length, 1);
+  });
+  const bad = (async () => reply({ error: { message: `bad ${KEY}` } }, 401)) as typeof fetch;
+  await withApp({ apiKey: KEY, fetchImpl: bad, sleep: noSleep }, async (b) => {
+    const r = await pc(b, { system: "s", user: "hi" }); assert.equal(r.status, 503); const t = await r.text(); assert.equal(t.includes(KEY), false); assert.match(t, /bad_key/);
+  });
+  const down = (async () => reply({ error: { message: "boom" } }, 500)) as typeof fetch;
+  await withApp({ apiKey: KEY, fetchImpl: down, sleep: noSleep }, async (b) => { assert.equal((await pc(b, { system: "s", user: "hi" })).status, 502); });
+  const savedA = process.env.GROQ_API_KEY, savedB = process.env.LLM_API_KEY; delete process.env.GROQ_API_KEY; delete process.env.LLM_API_KEY;
+  try { await withApp({ apiKey: "" }, async (b) => { assert.equal((await pc(b, { system: "s", user: "hi" })).status, 503); }); }
+  finally { if (savedA) process.env.GROQ_API_KEY = savedA; if (savedB) process.env.LLM_API_KEY = savedB; }
+});
+
+test("server: serves the site safely (index, assets, no path escape, API still wins)", async () => {
+  const { mkdtempSync, writeFileSync, mkdirSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os"); const { join } = await import("node:path");
+  const root = mkdtempSync(join(tmpdir(), "rs-site-")); mkdirSync(join(root, "reel"));
+  writeFileSync(join(root, "index.html"), "<h1>hi</h1>"); writeFileSync(join(root, "reel", "a.js"), "var a=1;"); writeFileSync(join(root, "..", "rs-secret.txt"), "nope");
+  await withApp({ staticDir: root }, async (b) => {
+    const i = await fetch(b + "/"); assert.equal(i.status, 200); assert.match(i.headers.get("content-type") ?? "", /text\/html/); assert.equal(await i.text(), "<h1>hi</h1>");
+    const a = await fetch(b + "/reel/a.js"); assert.equal(a.status, 200); assert.match(a.headers.get("content-type") ?? "", /javascript/);
+    assert.equal((await fetch(b + "/missing.css")).status, 404);
+    for (const bad of ["/..%2Frs-secret.txt", "/%2e%2e/rs-secret.txt", "/reel/..%2f..%2frs-secret.txt", "/%00", "/%E0%A4%A"]) { const r = await fetch(b + bad); assert.equal(r.status, 404, bad); assert.notEqual(await r.text(), "nope"); }
+    assert.equal((await fetch(b + "/api/health")).status, 200);
+    assert.equal((await fetch(b + "/api/nothing")).status, 404);
+  });
+});

@@ -1,5 +1,7 @@
 /* Reelsmith AI helper. The model proposes typed JSON; the CALLER's validator (plain code) disposes.
-   Bounded loop: propose, validate, send the failures back, at most 3 tries. The key lives only in this browser's localStorage. */
+   Bounded loop: propose, validate, send the failures back, at most 3 tries.
+   Route 1 (default): the local coach server (server/coach, Groq). The key lives only in that server's .env, never in the page.
+   Route 2 (fallback): the creator's own Anthropic key kept in this browser's localStorage. */
 (function (global) {
   'use strict';
   var Reel = global.Reel = global.Reel || {};
@@ -7,9 +9,34 @@
 
   function key() { try { return global.localStorage.getItem(KEY) || ''; } catch (ignored) { return ''; } }
   function setKey(k) { try { if (k) { global.localStorage.setItem(KEY, k); } else { global.localStorage.removeItem(KEY); } } catch (ignored) { /* storage blocked */ } }
-  function hasKey() { return key().length > 10; }
+  var LOCAL = (global.REELSMITH_COACH_URL || 'http://127.0.0.1:8787'), state = { up: false, llm: false, model: '' }, listeners = [];
+  function hasKey() { return (state.up && state.llm) || key().length > 10; }
+  function notify() { listeners.forEach(function (f) { try { f(); } catch (ignored) { /* listener failed */ } }); }
+  // probe(): is the local coach server running, and does it hold a key? Never throws.
+  function probe() {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null, t = ctl ? setTimeout(function () { ctl.abort(); }, 1500) : 0;
+    return global.fetch(LOCAL + '/api/health', ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (j) {
+      var was = state.up + '|' + state.llm; state.up = !!(j && j.ok); state.llm = !!(j && j.llm); state.model = (j && j.models && j.models[0]) || '';
+      if (was !== state.up + '|' + state.llm) { notify(); } return state;
+    }, function () { var was = state.up; state.up = false; state.llm = false; if (was) { notify(); } return state; }).then(function (x) { clearTimeout(t); return x; });
+  }
+  // coach(view) -> Promise<reply|null>. reply = {tip, suggestions[{id,label,why,field,target,value,source}], source:'ai'|'built-in', model?, note?}
+  function coach(view) {
+    return global.fetch(LOCAL + '/api/coach', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(view) })
+      .then(function (r) { return r.ok ? r.json() : null; }, function () { state.up = false; return null; });
+  }
 
+  function callLocal(system, user, maxTokens) {
+    return global.fetch(LOCAL + '/api/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ system: system, user: user, maxTokens: maxTokens || 700 }) })
+      .then(function (r) {
+        if (r.status === 429) { throw new Error('The AI service answered 429 (too many requests, wait a moment).'); }
+        if (r.status === 503) { throw new Error('The key was rejected (AI is off on the server).'); }
+        if (!r.ok) { throw new Error('The AI service answered ' + r.status + '.'); }
+        return r.json();
+      }).then(function (j) { return String(j.text || ''); });
+  }
   function call(system, user, maxTokens) {
+    if (state.up && state.llm) { return callLocal(system, user, maxTokens); }
     return global.fetch(URL_API, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': key(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
@@ -43,5 +70,6 @@
   // chat(system,user) -> Promise<string>: free text, no gate (labelled as advice in the UI)
   function chat(system, user) { return call(system, user, 400); }
 
-  Reel.ai = { MODEL: MODEL, hasKey: hasKey, setKey: setKey, propose: propose, chat: chat };
+  Reel.ai = { MODEL: MODEL, hasKey: hasKey, setKey: setKey, propose: propose, chat: chat, probe: probe, coach: coach, status: function () { return state; }, onChange: function (f) { listeners.push(f); } };
+  probe();
 })(window);
