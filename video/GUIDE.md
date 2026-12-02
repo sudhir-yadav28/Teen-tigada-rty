@@ -47,7 +47,7 @@ Visuals are screen captures of the real site plus simple Remotion title and numb
 
 **Optional proof beat (add only if it fits and only with real data):** a title card with the benchmark result from Sudhir's `runs/bench` (detector precision and recall, with n). We do not have those numbers yet; do not draw this beat until they exist.
 
-**The assistant:** show it only from a real run. The page's AI help needs a Claude key that the human enters. If no real AI run is captured, show the built-in helper and label it "built-in helper", or leave the assistant out.
+**The assistant (corrected 18:19):** the AI help is now Avi's coach (`server/coach`, Groq, key kept on the server in `.env`, human only). Show an "AI" suggestion only if a real run with the server and key is captured; every AI suggestion has already passed the gates server-side. Without the server or key the same card shows built-in tips: label those "built-in tips", or leave the assistant out.
 
 ## 5. Voice-over with ElevenLabs
 

@@ -15,3 +15,4 @@
 [18:08] guide part 2: psychology toolkit (honest, sourced), virtual camera plan, easing rules, SVG/evolvePath, Canva scope
 [18:11] guide part 3: music and sound strategy, cue sheet, licensing table, mix and Remotion audio notes
 [18:16] guide: beat-track shortlist from Mixkit listings (no BPM shown, licence text must be read by human), licence status of other sources
+[18:17] wrote video/HANDOFF.md for Avi (split of work, file contracts, timeline, rules, open questions); corrected the assistant note in the guide
