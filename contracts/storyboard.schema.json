@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reshoot/storyboard.schema.json",
+  "title": "Reshoot storyboard (the dict passed to audit_video and written by storyboard.py)",
+  "description": "Typed storyboard. The LLM proposes it; code validates it and rejects malformed output. `clip` is the CLEAN PLATE (footage before any caption overlay): Layer 1 measures contrast on it, so audit_video(video_path, storyboard) needs no other input. Coordinates are fractions of the frame (0 to 1), origin top-left.",
+  "type": "object",
+  "required": ["brief", "aspect", "scenes"],
+  "properties": {
+    "brief": {"type": "string"},
+    "aspect": {"enum": ["16:9", "9:16", "1:1"]},
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "duration_s", "script_line", "source", "clip", "caption"],
+        "properties": {
+          "id": {"type": "string"},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "script_line": {"type": "string"},
+          "source": {"enum": ["footage", "animation", "model"]},
+          "clip": {"type": "string", "description": "path to the clean plate for this scene (no captions burned in)"},
+          "visual_prompt": {"type": "string"},
+          "caption": {
+            "type": "object",
+            "required": ["text", "x", "y", "w", "h", "font_px", "color", "scrim"],
+            "properties": {
+              "text": {"type": "string"},
+              "x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1},
+              "w": {"type": "number", "minimum": 0, "maximum": 1}, "h": {"type": "number", "minimum": 0, "maximum": 1},
+              "font_px": {"type": "number", "exclusiveMinimum": 0},
+              "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "scrim": {"type": "number", "minimum": 0, "maximum": 1, "description": "opacity of the dark plate behind the caption; 0 = none"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

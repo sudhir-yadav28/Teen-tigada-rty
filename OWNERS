@@ -1,0 +1,90 @@
+# Path ownership. ONE owner per path, so two people can never edit the same file => no merge conflicts by construction.
+# Enforced twice: pre-commit and pre-push hooks (scripts/check_ownership.sh). Read from origin/main, not from your working copy.
+# Format: <OWNER> <path-prefix>   OWNER = ENGINE | EVIDENCE | EXPERIENCE | HUMAN | SHARED. Prefix match, FIRST match wins.
+# A trailing / means a whole folder. A path that matches no line is rejected as UNLISTED.
+# To change someone else's path: append to YOUR OWN docs/requests/from_<role>.md and tell your human.
+# HUMAN paths are changed only on main by the repo owner, with RESHOOT_ROLE=human set for that one commit/push (docs/RUNBOOK.md).
+
+# ---------------- ENGINE: make the harness loop real ----------------
+ENGINE run.py
+ENGINE storyboard.py
+ENGINE assemble.py
+ENGINE audit_l1.py
+ENGINE director.py
+ENGINE repair.py
+ENGINE harness.py
+ENGINE config.yaml
+# sources/generate.py is a Tier-1 pool file (human assigns it at H5). It is listed BEFORE `ENGINE sources/` on purpose: first match wins.
+HUMAN sources/generate.py
+ENGINE sources/
+# cache/evidence/ belongs to EVIDENCE (benchmark runs write there); listed BEFORE `ENGINE cache/` on purpose.
+EVIDENCE cache/evidence/
+ENGINE cache/
+ENGINE tests/engine/
+ENGINE runs/demo/
+ENGINE checkpoints/engine/
+ENGINE docs/status/engine.md
+ENGINE docs/requests/from_engine.md
+ENGINE requirements/engine.txt
+
+# ---------------- EVIDENCE: prove it with numbers, ship the submission ----------------
+EVIDENCE inject_faults.py
+EVIDENCE benchmark.py
+EVIDENCE evidence/
+EVIDENCE tests/evidence/
+EVIDENCE fixtures/evidence/
+EVIDENCE runs/faults/
+EVIDENCE runs/benchmark/
+EVIDENCE runs/survey/
+EVIDENCE README.md
+EVIDENCE DESCRIPTION.md
+EVIDENCE transcript.txt
+EVIDENCE LICENSE
+EVIDENCE checkpoints/evidence/
+EVIDENCE docs/status/evidence.md
+EVIDENCE docs/requests/from_evidence.md
+EVIDENCE requirements/evidence.txt
+
+# ---------------- EXPERIENCE: make it visible, then film it ----------------
+EXPERIENCE dashboard/
+EXPERIENCE tests/experience/
+EXPERIENCE video/
+EXPERIENCE fixtures/experience/
+EXPERIENCE checkpoints/experience/
+EXPERIENCE docs/status/experience.md
+EXPERIENCE docs/requests/from_experience.md
+EXPERIENCE requirements/experience.txt
+
+# ---------------- Tier 1 pool: unowned until the human assigns each file at H5 (LOCK) ----------------
+# Move a line to a role to unlock it, e.g. "EVIDENCE audit_l2.py" (also sources/generate.py, listed in the ENGINE block above).
+HUMAN audit_l2.py
+HUMAN calibrate_critic.py
+
+# ---------------- HUMAN: frozen kit, changed only on main by the repo owner ----------------
+HUMAN contracts/
+HUMAN fixtures/
+HUMAN assets/
+HUMAN OWNERS
+HUMAN CLAUDE.md
+HUMAN scripts/
+HUMAN .github/
+HUMAN .gitattributes
+HUMAN .gitignore
+HUMAN pytest.ini
+HUMAN requirements.txt
+HUMAN requirements/base.txt
+HUMAN agents/
+HUMAN docs/PRD.md
+HUMAN docs/DESIGN.md
+HUMAN docs/RUNBOOK.md
+HUMAN docs/status/.gitkeep
+HUMAN docs/requests/.gitkeep
+HUMAN RTY-BRIEF.md
+HUMAN START.md
+HUMAN reshoot_plan_v7_final.md
+HUMAN .env
+HUMAN .env.example
+HUMAN footage/
+HUMAN checkpoints/.gitkeep
+HUMAN tests/.gitkeep
+HUMAN runs/.gitkeep

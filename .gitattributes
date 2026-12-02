@@ -1,0 +1,31 @@
+# Line endings: scripts must stay LF or bash breaks on Windows (core.autocrlf=true by default in Git for Windows).
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.ini text eol=lf
+OWNERS text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# binary: never touch, never diff as text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+# NO merge=union anywhere. Nothing is shared-writable: every file has exactly one owner role (see OWNERS),
+# per-role logs live in docs/status/<role>.md and docs/requests/from_<role>.md. Union merges hide conflicts instead of preventing them.

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reshoot/run.schema.json",
+  "title": "Reshoot run index (the ONLY interface between Engine and Experience)",
+  "description": "Engine writes runs/<id>/run.json AND runs/<id>/run.js (same data wrapped as `window.RESHOOT_RUN = {...};`) because a page opened from file:// cannot fetch JSON. The dashboard reads run.js. Version bumps need human approval.",
+  "type": "object",
+  "required": ["schema_version", "fixture", "manifest", "scenes", "rounds", "traces", "final"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "fixture": {"type": "boolean", "description": "true only for placeholder data in fixtures/. The dashboard shows a FIXTURE ribbon when true. Never true in runs/demo."},
+    "manifest": {
+      "type": "object",
+      "required": ["run_id", "brief", "route", "config_hash", "started_at", "total_cost_usd"],
+      "properties": {
+        "run_id": {"type": "string"}, "brief": {"type": "string"},
+        "route": {"enum": ["F", "G"]}, "generated_clip_count": {"type": "integer"},
+        "config_hash": {"type": "string"}, "ablate": {"type": "array", "items": {"enum": ["no_verify", "no_guard", "no_director"]}},
+        "started_at": {"type": "string"}, "total_cost_usd": {"type": "number"}, "runtime_s": {"type": "number"},
+        "models": {"type": "object", "description": "Model and source ids actually used, e.g. {\"llm\": \"...\", \"video\": \"...\"}. Real values only.", "additionalProperties": {"type": "string"}},
+        "seed": {"type": "integer"},
+        "mode": {"enum": ["full", "ship_unchecked", "always_scrim"], "description": "full = the harness (default). ship_unchecked = benchmark arm A (assemble v1 and ship it). always_scrim = arm B (a fixed scrim on every caption, no checks). Arms C1 and C2 are mode full with --ablate."}
+      }
+    },
+    "scenes": {"type": "array", "items": {"type": "object", "required": ["id", "script_line", "caption"],
+      "properties": {"id": {"type": "string"}, "script_line": {"type": "string"}, "source": {"enum": ["footage", "animation", "model"]},
+        "duration_s": {"type": "number"}, "caption": {"type": "string"}, "thumb": {"type": "string", "description": "relative path to a still"}}}},
+    "rounds": {"type": "array", "description": "One entry per render: v1, v2...", "items": {"type": "object", "required": ["n", "video", "score", "all_pass", "defects"],
+      "properties": {"n": {"type": "integer"}, "video": {"type": "string", "description": "relative path to mp4"},
+        "score": {"type": "number"}, "all_pass": {"type": "boolean"},
+        "defects": {"type": "array", "items": {"$ref": "#/$defs/defect"}},
+        "scene_states": {"type": "array", "description": "OPTIONAL but the dashboard needs it to draw the caption box, the ratio badge and the v1/v2 split: one entry per scene as rendered in this round.", "items": {"$ref": "#/$defs/scene_state"}}}}},
+    "traces": {"type": "array", "items": {"$ref": "#/$defs/trace"}},
+    "final": {"type": "object", "required": ["status", "video"], "properties": {
+      "status": {"enum": ["all_pass", "accepted_marginal", "escalated", "cap_reached"]}, "video": {"type": "string"},
+      "shipped_defects": {"type": "integer", "description": "includes accepted"}, "accepted": {"type": "integer"}, "escalated": {"type": "integer"}}},
+    "proof": {"type": "object", "description": "Written by benchmark.py (Experience agent) into runs/benchmark/proof.json AND runs/benchmark/proof.js (`window.RESHOOT_PROOF = {...};`, because file:// pages cannot fetch JSON), never by the engine.", "additionalProperties": true}
+  },
+  "$defs": {
+    "box": {"type": "object", "description": "Rectangle as fractions of the frame (0 to 1), origin top-left.", "required": ["x", "y", "w", "h"],
+      "properties": {"x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1}, "w": {"type": "number", "minimum": 0, "maximum": 1}, "h": {"type": "number", "minimum": 0, "maximum": 1}}},
+    "scene_state": {"type": "object", "required": ["scene", "frame"],
+      "properties": {"scene": {"type": "string"}, "frame": {"type": "string", "description": "relative path to a still of this scene as rendered in this round (the dashboard's v1/v2 compare uses these)"},
+        "caption": {"type": "string"}, "caption_box": {"$ref": "#/$defs/box"}, "font_px": {"type": "number"}, "text_color": {"type": "string"}, "scrim": {"type": "number", "minimum": 0, "maximum": 1},
+        "contrast": {"type": "number", "description": "measured minimum WCAG ratio for this scene in this round, passing scenes too"}, "wps": {"type": "number", "description": "caption words per second in this round"}}},
+    "defect": {"type": "object", "required": ["scene", "type", "measured", "threshold", "severity"],
+      "properties": {"scene": {"type": "string"}, "type": {"enum": ["LOW_CONTRAST","MARGIN_CLIP","DEAD_FRAME","TEXT_TOO_LONG","FLICKER","GRADE_CLIP","DRIFT","ARTIFACT","CONTINUITY"]},
+        "measured": {"type": "number"}, "threshold": {"type": "number"}, "unit": {"type": "string"}, "severity": {"type": "number", "description": "how far the measured value is past its threshold, as a fraction of the threshold"}, "frame_ref": {"type": "string"},
+        "bbox": {"$ref": "#/$defs/box"}}},
+    "trace": {"type": "object", "required": ["round", "scene", "defect", "observe", "decide", "act", "verify", "outcome", "injected", "cost"],
+      "properties": {
+        "round": {"type": "integer"}, "scene": {"type": "string"}, "defect": {"type": "string"},
+        "observe": {"type": "object"},
+        "decide": {"type": "object", "required": ["decision", "reason", "by"], "properties": {"decision": {"enum": ["patch","accept","escalate","reroll"]}, "rung": {"type": "string"}, "reason": {"type": "string"}, "by": {"enum": ["policy","director"], "description": "policy = the rule table in config.yaml chose it (default, deterministic). director = a model-proposed choice that the harness then verified (Tier 1 only). A model may phrase `reason`; it never overrides `decision` under policy."}}},
+        "act": {"type": "object"},
+        "verify": {"type": "object", "properties": {"target_improved": {"type": "boolean"}, "new_defects": {"type": "array"}, "score_before": {"type": "number"}, "score_after": {"type": "number"}}},
+        "outcome": {"enum": ["committed","rolled_back","accepted","escalated","rerolled"]},
+        "injected": {"type": "boolean"}, "cost": {"type": "number"}}}
+  }
+}

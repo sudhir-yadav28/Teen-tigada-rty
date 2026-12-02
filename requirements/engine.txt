@@ -1,0 +1,3 @@
+# engine role packages. Append your own lines here (only this role edits this file). Base packages come from base.txt.
+-r base.txt
+anthropic

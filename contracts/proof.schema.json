@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reshoot.local/contracts/proof.schema.json",
+  "title": "Reshoot proof file",
+  "description": "Written by EVIDENCE (benchmark.py) to runs/benchmark/proof.json and proof.js (`window.RESHOOT_PROOF = {...};`). Read by EXPERIENCE (the Proof tab) and by evidence/make_readme_tables.py. Every number on screen, in the README and in the video must come from here or from a run.json. Extra fields are allowed (additive); the fields below are frozen. Change needs H-C.",
+  "type": "object",
+  "required": ["schema_version", "fixture", "generated_at", "source", "detectors", "arms"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "fixture": { "type": "boolean", "description": "true only for fixtures/fixture_proof. Never true under runs/." },
+    "generated_at": { "type": "string", "description": "ISO 8601 time the benchmark finished." },
+    "thresholds_frozen": { "type": "boolean", "description": "true after the human says FROZEN (gate H6). Test-split rows may exist only when true." },
+    "source": {
+      "type": "object",
+      "required": ["engine", "n_clips", "config_hash"],
+      "properties": {
+        "engine": { "enum": ["real", "stub"], "description": "stub = EVIDENCE's placeholder engine. A stub proof is allowed only while fixture=true or outside runs/." },
+        "n_clips": {
+          "type": "object",
+          "required": ["dev", "test"],
+          "properties": { "dev": { "type": "integer", "minimum": 0 }, "test": { "type": "integer", "minimum": 0 } }
+        },
+        "config_hash": { "type": "string" },
+        "engine_commit": { "type": "string" },
+        "seed": { "type": ["integer", "null"] },
+        "models": { "type": "object" },
+        "inject_manifest": { "type": "string", "description": "Path of the labels file the faults were built from, relative to the repo root." },
+        "machine": { "type": "string", "description": "Where the numbers were computed, for example 'macOS arm64'. Final numbers come from ONE machine." }
+      }
+    },
+    "detectors": {
+      "type": "array",
+      "description": "One row per detector per split. Precision and recall are re-derived from the counts by scripts/validate_proof.py.",
+      "items": {
+        "type": "object",
+        "required": ["detector", "split", "n_pos", "n_neg", "tp", "fp", "fn", "tn", "precision", "recall", "false_alarm_rate"],
+        "properties": {
+          "detector": { "type": "string" },
+          "split": { "enum": ["dev", "test"] },
+          "n_pos": { "type": "integer", "minimum": 0 },
+          "n_neg": { "type": "integer", "minimum": 0 },
+          "tp": { "type": "integer", "minimum": 0 },
+          "fp": { "type": "integer", "minimum": 0 },
+          "fn": { "type": "integer", "minimum": 0 },
+          "tn": { "type": "integer", "minimum": 0 },
+          "precision": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "recall": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "false_alarm_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "severity": {
+      "type": "array",
+      "description": "Severity curve: share of injected faults caught, per detector per severity level.",
+      "items": {
+        "type": "object",
+        "required": ["detector", "severity", "n", "caught", "share_caught"],
+        "properties": {
+          "detector": { "type": "string" },
+          "severity": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "n": { "type": "integer", "minimum": 0 },
+          "caught": { "type": "integer", "minimum": 0 },
+          "share_caught": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "arms": {
+      "type": "array",
+      "description": "Benchmark arms on the same cached footage: A ship_unchecked, B always_scrim, C1 ablate [no_verify], C2 full. Accepted defects count as shipped.",
+      "items": {
+        "type": "object",
+        "required": ["arm", "label", "mode", "ablate", "n_runs", "defects_injected", "shipped_defects", "accepted_defects",
+                     "wrongly_changed", "repairs_attempted", "repairs_committed", "repairs_rolled_back", "escalated"],
+        "properties": {
+          "arm": { "type": "string", "description": "A, B, C1, C2, or an extra arm id." },
+          "label": { "type": "string" },
+          "mode": { "enum": ["full", "ship_unchecked", "always_scrim"] },
+          "ablate": { "type": "array", "items": { "type": "string" } },
+          "n_runs": { "type": "integer", "minimum": 0 },
+          "defects_injected": { "type": "integer", "minimum": 0 },
+          "shipped_defects": { "type": "integer", "minimum": 0, "description": "Defects left in the shipped video, accepted ones included." },
+          "accepted_defects": { "type": "integer", "minimum": 0 },
+          "wrongly_changed": { "type": "integer", "minimum": 0, "description": "Good footage that the arm changed." },
+          "repairs_attempted": { "type": "integer", "minimum": 0 },
+          "repairs_committed": { "type": "integer", "minimum": 0 },
+          "repairs_rolled_back": { "type": "integer", "minimum": 0 },
+          "escalated": { "type": "integer", "minimum": 0 },
+          "rounds": { "type": "integer", "minimum": 0 },
+          "cost_usd": { "type": ["number", "null"], "minimum": 0 },
+          "runtime_s": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "description": "The labelled interaction cases (built with config.yaml `inject`). Always injected: true.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "injected", "outcome", "run"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["scrim_crushes_blacks", "caption_move_clips_margin"] },
+          "injected": { "const": true },
+          "outcome": { "enum": ["committed", "rolled_back", "accepted", "escalated"] },
+          "run": { "type": "string", "description": "Run folder relative to the repo root." }
+        }
+      }
+    },
+    "survey": {
+      "type": "object",
+      "required": ["n_asked", "n_replied", "quotes"],
+      "properties": {
+        "n_asked": { "type": "integer", "minimum": 0 },
+        "n_replied": { "type": "integer", "minimum": 0 },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["who", "text", "consent"],
+            "properties": {
+              "who": { "type": "string" },
+              "text": { "type": "string", "description": "Word for word. Only with consent." },
+              "consent": { "const": true }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
