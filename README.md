@@ -36,9 +36,7 @@ Open the replay offline: `python run.py replay runs/demo` (no keys, no network).
 
 **Why it needs an agent, not a filter:** fixing a defect can break something else. A scrim fixes contrast but can crush the blacks, and moving a caption fixes contrast but can clip the margin. Doing this well needs a loop that observes, decides per defect, acts, **re-checks every scene**, and rolls back what got worse. That loop is the harness.
 
-<!-- TABLE:survey -->
-_Not measured yet: no real result in `runs/survey/survey.json`. This slot fills itself when `python evidence/survey.py` has run._
-<!-- /TABLE:survey -->
+**What we measured, and what we did not:** we did not survey creators during the event, so we quote nobody and make no claim about how often people redo videos. The failure evidence here is measured: how many v1 defects real footage produces when shipped unchecked is in the arms table below (arm A).
 
 ## How the harness works
 
