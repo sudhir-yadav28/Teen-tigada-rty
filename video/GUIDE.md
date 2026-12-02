@@ -205,3 +205,91 @@ We do not need a screen-recording app. We drive the browser ourselves, so we **k
 - Remotion: [evolvePath](https://remotion.dev/docs/paths/evolve-path), [paths package](https://remotion.dev/docs/paths/), [easing](https://www.remotion.dev/docs/easing), [transitions](https://www.remotion.dev/docs/transitions), [springTiming](https://www.remotion.dev/docs/transitions/timings/springtiming)
 - Easing and duration: [web.dev, choosing the right easing](https://web.dev/articles/choosing-the-right-easing), [NN/g, animation duration](https://nngroup.com/articles/animation-duration)
 - Animation principles: [Adobe, principles of animation](https://www.adobe.com/creativecloud/animation/discover/principles-of-animation), [Creative Bloq](https://www.creativebloq.com/advice/understand-the-12-principles-of-animation), [Creative Boom](https://www.creativeboom.com/tips/learn-to-animate-like-disney/)
+
+---
+
+# Part 3: music, sound effects and the mix
+
+Labels as before: **[sourced]**, **[inference]**, **[unverified]**. Most mixing numbers come from tool and vendor guides, not standards bodies, so treat them as starting points and verify with a loudness meter.
+
+## 16. Do we use music at all?
+
+The film is voice-led and information-dense (numbers, checks, a fix). **Default: a quiet, simple bed, or no music. Never let music compete with the voice.** [inference]
+
+What the research says, and how much to trust it:
+- Tempo drives arousal: fast music raises it, slow music lowers it. One review proposes a preferred range of 70 to 110 BPM. [sourced, review; single-source range]
+- Fast tempo in a major key can raise purchase intent for promotion-style ads, and tempo had no meaningful effect for prevention-style ads. [sourced, individual studies; results are mixed]
+- Fast music can cause information overload when the message itself is dense. A 2012 thesis found worse recall under slow tempo. [sourced, tourism-ad study and a student thesis; weak evidence]
+- **Our reading [inference]:** a calm major-key bed at about **90 to 110 BPM**, no vocals, minimal melody, so the viewer's attention stays on the numbers.
+
+**A nice proof of the product [inference]:** the site already detects a track's BPM in the browser (`site/reel/audio.js` using the vendored music-tempo library) and snaps cuts to the beat. Run the chosen track through it once, save `beats.json`, and cut the film's scene changes on those beats. The video then uses our own beat-snap feature, and the film says so in one caption.
+
+How music supports the story arc:
+| Moment | Music |
+|---|---|
+| 0:00 to 0:08, the problem | Almost silent. A low, sparse tone or nothing. Let the unreadable caption sit. |
+| 0:08 to 0:42, the product | The bed enters softly, steady pulse. |
+| 0:42 to 1:00, the fix (the peak) | A half-second of silence just before the ratios flip, then the bed lifts slightly. [inference, from the peak-end rule] |
+| 1:12 to 1:30, export and end | One warm, resolving chord, then a clean fade. The ending is what people remember. |
+
+## 17. Sound effects: small, honest, rare
+
+- Sound should be **feedback, not decoration**. Keep each sound very short and subtle. Silence is as much a design choice as sound. [sourced: Toptal, Material, UX Planet]
+- **Success sounds bright and resolved, failure sounds dull and low.** [sourced: game-audio guide]
+- **Vary repeated sounds slightly** (a small pitch or volume change) so the five scene flips do not sound like one loop. [sourced]
+- **Whooshes for camera moves: not researched.** [unverified] Use them very sparingly or skip them. A cheap option: generate one with ffmpeg (`anoisesrc` through a low-pass filter and a fade) so there is no licence question. [inference]
+
+Cue sheet (each cue lines up with something on screen that really happens):
+| On screen | Sound |
+|---|---|
+| Ring draws around the failing caption | Very soft, short pencil-like texture, or silence |
+| FAIL stamp and the measured ratio | One low, dull, quiet tick |
+| Fix applied, ratios flip to above 4.5:1 | A bright tick per scene, five in a row with a small rising pitch step, 120 ms apart |
+| Cuts snap to the beat | A soft click on each snap |
+| MP4 export finishes | One short warm chime |
+
+**Sources of effects:** Kenney's UI audio packs are CC0 (checked on kenney.nl earlier in this project). [sourced] ElevenLabs' sound-effect terms were updated in Feb 2026, but I could not see their free-plan clause, so **do not rely on ElevenLabs sound effects** until the current terms page is read. [unverified]
+
+## 18. Licensing: pick the track last, and pick the safest one
+
+| Source | What we know | Verdict |
+|---|---|---|
+| **CC0 (public domain dedication)** | No attribution, no use limits, edits allowed. [sourced: Soundstripe] | **Best choice.** |
+| **Pixabay music** | Sources say no attribution is required and use in videos and commercial projects is allowed, but some uses are prohibited. I have not read the licence text. [sourced, secondary] | Fine after a human reads the licence page. |
+| **YouTube Audio Library** | Most tracks need no credit, CC BY tracks do, and the library licence covers YouTube only, not other platforms. [sourced: vidIQ] | Only if the film is hosted only on YouTube. |
+| **Free Music Archive** | Licences differ per track. [sourced] | Check every track. |
+| **Eleven Music (ElevenLabs)** | Free plan is non-commercial with a required credit that names "Eleven Music". The older terms I found also limited downloads on the free tier and are archived; the current terms were not confirmed. [sourced, partly archived] | **Avoid** unless the current terms clearly allow our use. |
+| **Copyrighted songs, including film and trending tracks** | Not allowed by our plan or the ethics rules. | **Never.** |
+
+Rules:
+1. Prefer **CC0**, or no music.
+2. Keep **`video/CREDITS.md`**: every audio asset, its licence, its URL, and the date we checked it.
+3. A human (you) reads the licence page for the chosen track before it goes in. Checking a licence is not something I can do from a search summary.
+
+## 19. The mix
+
+- **Voice first.** Clean the voice-over before mixing (no clicks, even level). [sourced: ducking guides]
+- **Music level:** either a fixed bed about **20 to 25 dB below the voice** [sourced: music-licensing vendor blog], or **duck by 6 to 12 dB** while the voice speaks, with a fast attack (about 30 to 80 ms) and slower release (about 250 to 700 ms). [sourced: one ducking guide]
+- **Do not make the music so quiet that the viewer strains to hear it.** That draws attention to it. [sourced: Wistia]
+- **Loudness:** aim for about **-16 LUFS** for web delivery. [sourced: one tutorial; verify against the platform you upload to] Measure it with ffmpeg's `ebur128` or `loudnorm` filter before export. [inference]
+- **In Remotion:**
+  - Set the volume with a number computed from `useCurrentFrame()` and `interpolate()`; the callback form of the `volume` prop is no longer recommended. Fades are an `interpolate` from 1 to 0. [sourced: Remotion docs]
+  - Remotion has no built-in ducking. Write one small function: music volume is the base level, dropping toward the duck level during each voice clip's start and end frames, which we already know from the clip lengths. [sourced for the gap; the function is my inference]
+  - `useAudioData` and `visualizeAudio` give a frequency spectrum per frame, useful for a subtle visual pulse. They are **not** beat detection, so take beat times from `beats.json`. [sourced]
+  - `useAudioData` loads the whole file into memory; keep the music file small, or use the windowed version for large WAVs. [sourced]
+- **Captions stay on** because many people watch with the sound off.
+
+## 20. Updated checklist (adds to sections 8 and 15)
+1. Decide: CC0 bed or no music. You read the licence page; I log it in `video/CREDITS.md`.
+2. Run the chosen track through the site's BPM detector once; save `beats.json`; set cut times from it.
+3. Collect or generate the five effects in the cue sheet (CC0 Kenney, or ffmpeg-generated).
+4. Write the Remotion `AudioMix` component: voice, music with a ducking function, effects at the cue frames.
+5. Measure loudness with ffmpeg before export; adjust to about -16 LUFS.
+6. Listen once with headphones and once on laptop speakers.
+
+## Sources (Part 3)
+- Mixing and ducking: [Wistia, background music volume](https://wistia.com/blog/background-music-volume), [Typecast, audio ducking](https://typecast.ai/learn/?p=14829), [Sonilo, music for software demos](https://sonilo.com/blog/guides/background-music-software-demo-videos), [Foxi Music, explainer video mixing](https://www.foximusic.com/blog/?p=849), [Storyblocks, balance audio](https://www.storyblocks.com/resources/tutorials/how-to-balance-audio-premiere-pro), [Soundstripe, audio levels](https://www.soundstripe.com/blogs/how-to-perfect-your-audio-levels)
+- Tempo and advertising: [PMC review on tempo](https://pmc.ncbi.nlm.nih.gov/articles/PMC10497766/), [European Journal of Marketing, advertising music](https://emerald.com/insight/content/doi/10.1108/EJM-01-2021-0017), [Hospitality Net, PolyU tempo study](https://www.hospitalitynet.org/news/4058816/polyu-study-finds-music-tempo-key-to-tourism-commercial-effectiveness), [Erasmus thesis](https://thesis.eur.nl/pub/11734/Hoeberichts,%20N.%20%28332698nh%29.pdf)
+- UI and feedback sound: [Toptal, UX sounds](https://www.toptal.com/designers/ux/ux-sounds-guide), [Material, applying sound](https://m2.material.io/design/sound/applying-sound-to-ui.html), [UX Planet, sound in UX](https://uxplanet.org/dos-and-don-ts-of-sound-in-ux-766178f1ae95), [SFX Engine, UI sounds](https://sfxengine.com/blog/best-practices-for-game-ui-sounds)
+- Licensing: [vidIQ, YouTube Audio Library](https://vidiq.com/blog/post/royalty-free-music-youtube-audio-library/), [Soundstripe, Creative Commons music](https://www.soundstripe.com/blogs/creative-commons-music), [Uscreen, music licensing](https://www.uscreen.tv/blog/music-licensing-rights/), [ElevenLabs, publishing generated content](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), [ElevenLabs sound effects terms](https://elevenlabs.io/sound-effects-terms), [Eleven Music terms](https://elevenlabs.io/eleven-music-model-specific-terms)
+- Remotion audio: [volume](https://www.remotion.dev/docs/audio/volume), [audio visualization](https://www.remotion.dev/docs/audio/visualization)
