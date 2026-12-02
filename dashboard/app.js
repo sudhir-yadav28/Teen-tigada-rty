@@ -60,7 +60,7 @@
     var s = $('state'); s.hidden = false; clear(s); $('tabs').hidden = true;
     $('bar').style.visibility = 'hidden';
     if (kind === 'empty') {
-      var art = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none" stroke="currentColor" role="img" aria-label="An empty film strip with a playhead at the start"> <g stroke-width="1.25" opacity=".55"> <rect x="8" y="30" width="344" height="60" rx="2"/> <g id="h"><rect x="18" y="35" width="7" height="5" rx="1"/><rect x="18" y="80" width="7" height="5" rx="1"/></g> <use href="#h" x="30"/><use href="#h" x="60"/><use href="#h" x="90"/><use href="#h" x="120"/><use href="#h" x="150"/><use href="#h" x="180"/><use href="#h" x="210"/><use href="#h" x="240"/><use href="#h" x="270"/><use href="#h" x="300"/> </g> <g stroke-width="1" stroke-dasharray="3 4" opacity=".6"><rect x="40" y="46" width="84" height="28" rx="1"/><rect x="138" y="46" width="84" height="28" rx="1"/><rect x="236" y="46" width="84" height="28" rx="1"/></g> <g stroke-width="1" opacity=".5" stroke-linecap="round"><path d="M8 108h344"/><path d="M8 104v4M48 105v3M88 105v3M128 105v3M168 105v3M208 105v3M248 105v3M288 105v3M328 105v3M352 104v4"/></g> <path d="M40 14v88" stroke-width="1.5" stroke-linecap="round" style="color:var(--color-accent)"/> <path d="M35 10h10l-5 7z" fill="currentColor" stroke="none" style="color:var(--color-accent)"/></svg>', 'image/svg+xml').documentElement;
+      var art = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none" stroke="currentColor" role="img" aria-label="An empty film strip with a playhead at the start"> <g stroke-width="1.25" opacity=".55"> <rect x="8" y="30" width="344" height="60" rx="2"/> <g id="h"><rect x="18" y="35" width="7" height="5" rx="1"/><rect x="18" y="80" width="7" height="5" rx="1"/></g> <use href="#h" x="30"/><use href="#h" x="60"/><use href="#h" x="90"/><use href="#h" x="120"/><use href="#h" x="150"/><use href="#h" x="180"/><use href="#h" x="210"/><use href="#h" x="240"/><use href="#h" x="270"/><use href="#h" x="300"/> </g> <g stroke-width="1" stroke-dasharray="3 4" opacity=".6"><rect x="40" y="46" width="84" height="28" rx="1"/><rect x="138" y="46" width="84" height="28" rx="1"/><rect x="236" y="46" width="84" height="28" rx="1"/></g> <g stroke-width="1" opacity=".5" stroke-linecap="round"><path d="M8 108h344"/><path d="M8 104v4M48 105v3M88 105v3M128 105v3M168 105v3M208 105v3M248 105v3M288 105v3M328 105v3M352 104v4"/></g> <path class="ph-move" d="M40 14v88" stroke-width="1.5" stroke-linecap="round" style="color:var(--color-accent)"/> <path class="ph-move" d="M35 10h10l-5 7z" fill="currentColor" stroke="none" style="color:var(--color-accent)"/></svg>', 'image/svg+xml').documentElement;
       art.setAttribute('class', 'empty-art'); s.appendChild(document.importNode(art, true));
       s.appendChild(el('h2', { 'class': 'tagline', text: 'Generate. Inspect. Reshoot.' }));
       s.appendChild(el('p', { text: 'No run is loaded yet.' }));
@@ -140,12 +140,6 @@
         pill('Defects shipped', document.createTextNode(String(sh)), f.accepted ? el('span', { 'class': 'pl', text: f.accepted + ' accepted' }) : null),
         pill('Cost', document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' in ' + Math.round(m.runtime_s) + ' s' : '')))
       ]));
-      var stackSrc = scenes.slice(0, 3).filter(function (sc) { return sc.thumb; });
-      if (stackSrc.length) {
-        var stack = el('div', { 'class': 'stack', 'aria-hidden': 'true' });
-        stackSrc.forEach(function (sc, i) { stack.appendChild(el('img', { src: base + sc.thumb, alt: '', 'class': 'st' + i })); });
-        c.appendChild(stack);
-      }
       var kind = f.status === 'all_pass' ? 'pass' : f.status === 'accepted_marginal' ? 'accept' : 'escalate';
       var word = { all_pass: 'All checks pass', accepted_marginal: 'Shipped with accepted defects', escalated: 'Needs human review', cap_reached: 'Cap reached, needs human review' }[f.status] || f.status;
       var nr = $('nav-right'); clear(nr); nr.appendChild(el('span', { text: word })); nr.appendChild(stamp(kind, true));
@@ -212,7 +206,7 @@
     function plainLines(t) {
       var d = t.decide, nd = (t.verify && t.verify.new_defects) || [];
       var look = DEFECT_PLAIN[t.defect] || ('Found a problem: ' + readable(t.defect) + '.');
-      var plan = d.decision === 'accept' ? 'Leave it. The problem is marginal and a fix could hurt the shot.' : d.decision === 'escalate' ? 'Stop and ask a person.' : d.decision === 'reroll' ? 'Shoot this scene again.' : 'Plan: ' + (RUNG_PLAIN[d.rung] || (d.rung || 'repair').replace(/_/g, ' ')) + '.';
+      var plan = d.decision === 'accept' ? 'Leave it. The problem is marginal and a fix could hurt the shot.' : d.decision === 'escalate' ? 'Stop and ask a person.' : d.decision === 'reroll' ? 'Shoot this scene again.' : cap(RUNG_PLAIN[d.rung] || (d.rung || 'repair').replace(/_/g, ' ')) + '.';
       var fix = d.decision === 'accept' ? 'Nothing changed.' : d.decision === 'escalate' ? 'Nothing tried.' : 'Done.';
       var check = t.outcome === 'accepted' ? 'Counts as shipped.' : t.outcome === 'escalated' ? 'Needs human review.' : t.outcome === 'rolled_back' ? 'Re-checked every scene. It broke something else' + (nd.length ? ' (' + nd.join(', ') + ')' : '') + '.' : 'Re-checked every scene. Nothing else broke.';
       return [['Look', look], ['Plan', plan], ['Fix', fix], ['Check', check]];
@@ -240,9 +234,10 @@
       var typedEl = null, typedText = '';
       traces.forEach(function (t, i) {
         var n = lines(i); if (n === 0) return;
+        if (!DETAILS && i !== activeTrace()) return;
         var chipCls = 'chip' + (t.decide.decision === 'accept' ? ' d-accept' : t.decide.decision === 'escalate' ? ' d-escalate' : '');
         var head = el('div', { 'class': 'tr-h' }, [
-          el('span', { 'class': 'where' }, [el('span', { text: 'Round ' + t.round }), el('b', { text: t.scene }), el('span', { text: cap(readable(t.defect)) })]),
+          el('span', { 'class': 'where' }, [el('span', { text: DETAILS ? 'Round ' + t.round : 'Step ' + (i + 1) + ' of ' + traces.length }), el('b', { text: t.scene }), el('span', { text: cap(readable(t.defect)) })]),
           el('span', { 'class': chipCls, text: t.decide.decision })
         ]);
         if (t.injected) head.appendChild(el('span', { 'class': 'tag', text: 'injected' }));
@@ -426,10 +421,11 @@
       if (jump) { if (wipeAnim) { cancelAnimationFrame(wipeAnim); wipeAnim = null; } }
       pos = p; render(fwd);
     }
-    function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; $('b-play').lastChild.textContent = 'Play'; } }
+    function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; document.body.classList.remove('playing'); $('b-play').lastChild.textContent = 'Play'; } }
     function togglePlay() {
       if (playTimer) { stopPlay(); return; }
       if (pos >= N) go(0, true);
+      document.body.classList.add('playing');
       playTimer = setInterval(function () { if (pos >= N) { stopPlay(); return; } go(pos + 1); }, 1700);
       $('b-play').lastChild.textContent = 'Pause';
     }
@@ -487,6 +483,8 @@
     if (Q.get('step')) go(parseInt(Q.get('step'), 10) || 0, true);
     if (Q.get('tab') === 'proof') showTab('proof');
     window.__reshoot = { go: go, N: N };
+    /* live: the story replays itself on open, unless recording, reduced motion, a fixed step, or play=0 */
+    if (!RECORD && ANIM && Q.get('play') !== '0' && !Q.get('step') && Q.get('tab') !== 'proof' && N > 0) { setTimeout(function () { if (pos === 0 && !playTimer) togglePlay(); }, 1200); }
   }
 
   /* =====================================================================
