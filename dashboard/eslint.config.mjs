@@ -4,7 +4,7 @@ const browser = {
   window: 'readonly', document: 'readonly', location: 'readonly', history: 'readonly', URL: 'readonly', URLSearchParams: 'readonly',
   Promise: 'readonly', performance: 'readonly', requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly',
   setInterval: 'readonly', clearInterval: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly',
-  innerWidth: 'readonly', innerHeight: 'readonly', matchMedia: 'readonly', getComputedStyle: 'readonly', DOMParser: 'readonly', Image: 'readonly', Blob: 'readonly', console: 'readonly', Math: 'readonly',
+  innerWidth: 'readonly', innerHeight: 'readonly', matchMedia: 'readonly', getComputedStyle: 'readonly', DOMParser: 'readonly', Image: 'readonly', VideoFrame: 'readonly', ImageBitmap: 'readonly', OffscreenCanvas: 'readonly', MediaRecorder: 'readonly', MusicTempo: 'readonly', Mp4Muxer: 'readonly', VideoEncoder: 'readonly', ColorThief: 'readonly', module: 'writable', Blob: 'readonly', console: 'readonly', Math: 'readonly',
 };
 export default [{
   files: ['dashboard/**/*.js', '*.js'],

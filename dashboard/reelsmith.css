@@ -124,3 +124,18 @@ input[type="range"] { width: 100%; accent-color: var(--color-ink); min-height: 3
 @media (max-width: 60rem) { .genres { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols, .look-grid { grid-template-columns: minmax(0, 1fr); } .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grades { grid-template-columns: repeat(2, minmax(0, 1fr)); } #rail { display: none; } }
 .scene .stamp { background: var(--color-paper); }
 .scene .badge { background: var(--color-paper); }
+
+/* hero: what the product is, before any step */
+.hero { position: relative; min-height: 440px; display: flex; justify-content: center; padding-top: var(--space-xl); }
+.hmid { text-align: center; max-width: 620px; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); z-index: 2; }
+.hmid h1 { font-size: 3.8rem; max-width: 14ch; margin: 0 auto; }
+.hmid .sub { margin: 0 auto; text-align: center; }
+.steps { display: flex; gap: var(--space-xs); flex-wrap: wrap; justify-content: center; }
+.step { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.float { position: absolute; width: 190px; border-radius: var(--radius-card); overflow: clip; box-shadow: 0 0 0 1px var(--edge), var(--shadow-card); transform: rotate(var(--tilt, 0deg)); }
+.float img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+.f1 { left: 0; top: 20px; --tilt: -7deg; } .f2 { right: 0; top: 60px; --tilt: 6deg; } .f3 { left: 215px; top: 235px; --tilt: 4deg; width: 118px; }
+.pick { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); margin-top: var(--space-xl); }
+@keyframes drift { 0%, 100% { transform: rotate(var(--tilt, 0deg)) translateY(0); } 50% { transform: rotate(calc(var(--tilt, 0deg) * -0.6)) translateY(-8px); } }
+@media (prefers-reduced-motion: no-preference) { .float { animation: drift 8s ease-in-out infinite; } .f2 { animation-duration: 9.5s; animation-delay: -2s; } .f3 { animation-duration: 7s; animation-delay: -4s; } }
+@media (max-width: 60rem) { .float { display: none; } .hmid h1 { font-size: 2.6rem; } }

@@ -119,7 +119,11 @@
   /* ---------- stage views ---------- */
   var views = {
     0: function (m) {
-      head('What kind of reel?', 'Pick a genre. Every step after this is checked before you move on.').forEach(function (n) { if (n) m.appendChild(n); });
+      var hero = el('section', { 'class': 'hero' });
+      var samples = [['golden-hour', 'Hook in the first second', 'f1'], ['moody-dark', 'Readable on every frame', 'f2'], ['neon-night', 'Cuts land on the beat', 'f3']];
+      samples.forEach(function (s) { var sc = { id: 'x', template: 'gradient_shapes', duration_s: 4, props: { id: s[2], text: s[1], x: .08, y: .6, w: .84, h: .22, font_px: 86, color: '#FFFFFF', scrim: 0.45, seed: s[2].length } }; var old = S.grade; S.grade = s[0]; var url = thumbOf(sc, 240); S.grade = old; hero.appendChild(el('div', { 'class': 'float ' + s[2], 'aria-hidden': 'true' }, [el('img', { src: url, alt: '' })])); });
+      hero.appendChild(el('div', { 'class': 'hmid' }, [el('h1', { text: 'Make a reel that passes its own checks.' }), el('p', { 'class': 'sub', text: 'Pick a genre, shape your story, choose a look. Reelsmith measures every step with real math before you move on, then exports a finished vertical reel.' }), el('div', { 'class': 'steps' }, ['Story', 'Look', 'Scenes', 'Sound', 'Export'].map(function (x, i) { return el('span', { 'class': 'step', text: (i + 1) + ' ' + x }); })), el('p', { 'class': 'note', style: 'margin-top:8px', text: 'Sample frames shown above. No account, no upload, nothing leaves this page.' })]));
+      m.appendChild(hero); m.appendChild(el('h2', { 'class': 'pick', text: 'Start with a genre' }));
       var g = el('div', { 'class': 'genres' });
       GENRES.forEach(function (x) { g.appendChild(el('button', { 'class': 'gcard', 'aria-pressed': String(S.genre === x.id), on: { click: function () { if (S.genre !== x.id) { S.genre = x.id; if (!S.gradeTouched) S.grade = GR.GENRE_DEFAULT_GRADE[x.id].grade; dropPlates(); } render(); } } }, [el('b', { text: x.name }), el('span', { text: x.blurb })])); });
       m.appendChild(g);
