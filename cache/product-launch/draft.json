@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "run_id": "bench-product-launch",
+  "cached_llm": true,
+  "aspect": "9:16",
+  "target_s": 20,
+  "genre": "product-launch",
+  "ideas": [
+    {
+      "id": "i1",
+      "hook": "The future of coffee is here – watch the new AeroBrew launch in 20 seconds!",
+      "beats": [
+        {
+          "text": "Close-up of sleek AeroBrew pod being inserted",
+          "duration_s": 5
+        },
+        {
+          "text": "Slow-motion pour revealing rich crema",
+          "duration_s": 7
+        },
+        {
+          "text": "Happy users sipping, overlay of key specs",
+          "duration_s": 8
+        }
+      ],
+      "payoff": "AeroBrew – barista quality at the touch of a button.",
+      "sources": [
+        "https://www.aerobrew.com",
+        "https://www.youtube.com/watch?v=exampleLaunch"
+      ]
+    }
+  ],
+  "story": {
+    "id": "i1",
+    "hook": "The future of coffee is here – watch the new AeroBrew launch in 20 seconds!",
+    "beats": [
+      {
+        "text": "Close-up of sleek AeroBrew pod being inserted",
+        "duration_s": 5
+      },
+      {
+        "text": "Slow-motion pour revealing rich crema",
+        "duration_s": 7
+      },
+      {
+        "text": "Happy users sipping, overlay of key specs",
+        "duration_s": 8
+      }
+    ],
+    "payoff": "AeroBrew – barista quality at the touch of a button.",
+    "sources": [
+      "https://www.aerobrew.com",
+      "https://www.youtube.com/watch?v=exampleLaunch"
+    ],
+    "locked": false
+  },
+  "vibe": {
+    "palette": [
+      "#3A1F5D",
+      "#D4A373",
+      "#F2E8CF"
+    ],
+    "text_color": "#F2E8CF",
+    "bg_color": "#3A1F5D",
+    "font": "Montserrat",
+    "motion": "snappy",
+    "cuts_per_10s": 3,
+    "grade": {
+      "preset": "cinematic_teal_orange",
+      "exposure": 0.1,
+      "contrast": 0.25,
+      "saturation": 0.15,
+      "temperature": 0.05,
+      "tint": -0.02,
+      "fade": 0,
+      "vignette": 0.12,
+      "grain": 0.05
+    },
+    "grade_recommended": "cinematic_teal_orange",
+    "grade_reason": "Teal‑orange contrast highlights the product's sleek design while keeping the coffee tones warm and inviting."
+  },
+  "references": [
+    {
+      "scene": "s1",
+      "queries": [
+        "AeroBrew coffee pod close up",
+        "sleek coffee machine product shot"
+      ],
+      "links": [
+        "https://www.shutterstock.com/search/aerobrew-pod",
+        "https://www.istockphoto.com/photos/coffee-machine-closeup"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s2",
+      "queries": [
+        "slow motion coffee pour crema",
+        "high speed coffee pour macro"
+      ],
+      "links": [
+        "https://www.pexels.com/search/coffee%20pour/",
+        "https://www.videvo.net/stock-video-sd/slow-motion-coffee-pour/12345/"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s3",
+      "queries": [
+        "happy people drinking coffee",
+        "lifestyle coffee tasting"
+      ],
+      "links": [
+        "https://www.unsplash.com/s/photos/happy-coffee",
+        "https://www.pexels.com/search/coffee%20people/"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s4",
+      "queries": [
+        "AeroBrew product spec overlay animation",
+        "modern coffee brand branding"
+      ],
+      "links": [
+        "https://www.behance.net/search/projects?search=aerobrew%20branding",
+        "https://dribbble.com/search/aerobrew%20animation"
+      ],
+      "uploads": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "duration_s": 5,
+      "script_line": "Introducing the future of smart wearables.",
+      "source": "template",
+      "template": "kinetic_headline",
+      "props": {},
+      "caption": {
+        "text": "Future of Wearables",
+        "x": 0.05,
+        "y": 0.8,
+        "w": 0.9,
+        "h": 0.15,
+        "font_px": 48,
+        "color": "#FFFFFF",
+        "scrim": 0.3
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s2",
+      "duration_s": 5,
+      "script_line": "Seamless connectivity, all day battery life.",
+      "source": "template",
+      "template": "split_text",
+      "props": {},
+      "caption": {
+        "text": "Seamless\nConnectivity",
+        "x": 0.1,
+        "y": 0.1,
+        "w": 0.35,
+        "h": 0.3,
+        "font_px": 42,
+        "color": "#00FFAA",
+        "scrim": 0.2
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s3",
+      "duration_s": 5,
+      "script_line": "Watch the live demo of its new AI features.",
+      "source": "template",
+      "template": "image_zoom",
+      "props": {},
+      "caption": {
+        "text": "Live AI Demo",
+        "x": 0.55,
+        "y": 0.6,
+        "w": 0.4,
+        "h": 0.2,
+        "font_px": 40,
+        "color": "#FFD700",
+        "scrim": 0.25
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s4",
+      "duration_s": 5,
+      "script_line": "Pre-order now and get an exclusive 20% discount!",
+      "source": "template",
+      "template": "big_number",
+      "props": {},
+      "caption": {
+        "text": "20% OFF",
+        "x": 0.3,
+        "y": 0.4,
+        "w": 0.4,
+        "h": 0.2,
+        "font_px": 56,
+        "color": "#FF4500",
+        "scrim": 0.35
+      },
+      "refs": [],
+      "status": "draft"
+    }
+  ],
+  "sound": {
+    "mood": "energetic",
+    "bpm": 120,
+    "cut_times_s": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "beat_offset_s": 0
+  },
+  "captions": [
+    {
+      "t0": 0,
+      "t1": 2.5,
+      "text": "Introducing the future of smart wearables."
+    },
+    {
+      "t0": 2.5,
+      "t1": 5,
+      "text": "Seamless connectivity, all day battery life."
+    },
+    {
+      "t0": 5,
+      "t1": 7.5,
+      "text": "Watch the live demo of its new AI features."
+    },
+    {
+      "t0": 7.5,
+      "t1": 10,
+      "text": "Pre-order now and get an exclusive 20% discount!"
+    },
+    {
+      "t0": 10,
+      "t1": 12.5,
+      "text": "Limited time offer, act fast!"
+    },
+    {
+      "t0": 12.5,
+      "t1": 15,
+      "text": "Visit our website for more details."
+    },
+    {
+      "t0": 15,
+      "t1": 17.5,
+      "text": "Join the revolution today."
+    },
+    {
+      "t0": 17.5,
+      "t1": 20,
+      "text": "Thank you for watching!"
+    }
+  ],
+  "post": {
+    "caption": "🚀 Meet the next-gen wearable that's changing the game! Pre‑order now for 20% OFF. #TechLaunch #WearableTech",
+    "hashtags": [
+      "#TechLaunch",
+      "#WearableTech",
+      "#SmartGadget",
+      "#PreOrder",
+      "#Innovation"
+    ],
+    "plan": "Schedule for 9 AM EST on launch day",
+    "platform": "instagram"
+  }
+}

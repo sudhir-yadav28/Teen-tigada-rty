@@ -8,8 +8,10 @@ import { coach } from "./coach.ts";
 import type { CoachOpts } from "./coach.ts";
 import { DEFAULT_MODELS, groqText, readKey, redact } from "./groq.ts";
 import { BadInput, viewOf } from "./schema.ts";
+import { runHarness } from "./harness.ts";
+import type { HarnessRunner } from "./harness.ts";
 
-export interface AppOpts extends CoachOpts { maxBodyBytes?: number; perMinute?: number; now?: () => number; staticDir?: string }
+export interface AppOpts extends CoachOpts { maxBodyBytes?: number; perMinute?: number; now?: () => number; staticDir?: string; harness?: HarnessRunner }
 
 const MIME: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".mp4": "video/mp4" };
 
@@ -87,6 +89,18 @@ export function createApp(o: AppOpts = {}): Server {
         if (!readKey(o.apiKey ? { GROQ_API_KEY: o.apiKey } : process.env)) return send(res, 503, { error: "AI is off: no key on the server", reason: "no_key" }, cors);
         const r = await groqText({ system: j.system, user: j.user, maxTokens: mt, apiKey: o.apiKey, models: o.models, fetchImpl: o.fetchImpl, sleep: o.sleep });
         return r.ok ? send(res, 200, { text: r.text, model: r.model }, cors) : send(res, r.reason === "bad_key" ? 503 : 502, { error: r.detail, reason: r.reason }, cors);
+      }
+      if (req.method === "POST" && url === "/api/harness") {
+        // Runs Sudhir's real gate -> patch -> re-gate -> commit/rollback loop on the wizard's reel. No LLM, no key, no network.
+        const ip = req.socket.remoteAddress ?? "?", t = now(), recent = (hits.get(ip) ?? []).filter((x) => t - x < 60000);
+        if (recent.length >= perMinute) return send(res, 429, { error: "too many requests, wait a moment" }, cors);
+        recent.push(t); hits.set(ip, recent);
+        let raw: string;
+        try { raw = await readBody(req, max); } catch { res.setHeader("Connection", "close"); return send(res, 413, { error: "request too large" }, cors); }
+        let j: unknown; try { j = JSON.parse(raw); } catch { return send(res, 400, { error: "body is not valid JSON" }, cors); }
+        if (!j || typeof j !== "object" || Array.isArray(j)) return send(res, 400, { error: "send the reel as a JSON object" }, cors);
+        const out = await (o.harness ?? runHarness)(j);
+        return out.ok ? send(res, 200, out, cors) : send(res, 501, { error: out.reason, reason: "harness_unavailable" }, cors);
       }
       if (req.method === "GET" && o.staticDir && !url.startsWith("/api/") && await serveStatic(o.staticDir, url, res)) return;
       return send(res, req.method === "GET" || req.method === "POST" ? 404 : 405, { error: "not found" }, cors);

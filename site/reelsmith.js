@@ -129,7 +129,7 @@
       m.appendChild(g);
     },
     1: function (m) {
-      head('Write your story.', 'One hook, three beats and a payoff. No AI key is connected in this build, so there are no invented ideas: write your own, or start from the sample.').forEach(function (n) { if (n) m.appendChild(n); });
+      head('Write your story.', 'One hook, three beats and a payoff. Write your own, or start from the sample. The assistant on the right checks it and suggests fixes.').forEach(function (n) { if (n) m.appendChild(n); });
       var form = el('div', { 'class': 'well' });
       function field(label, val, on, area) { var i = area ? el('textarea', { 'aria-label': label }) : el('input', { type: 'text', 'aria-label': label }); i.value = val; i.addEventListener('input', function () { on(i.value); i.setAttribute('aria-invalid', String(!i.value.trim() && label.indexOf('optional') < 0)); renderChecks(); }); form.appendChild(el('label', { text: label })); form.appendChild(i); return i; }
       field('Hook, the first line a viewer sees', S.story.hook, function (v) { S.story.hook = v; });
@@ -231,9 +231,45 @@
       bar.appendChild(el('button', { 'class': 'cta', id: 'b-exp', text: 'Export reel', on: { click: function () { exportNow(prog); } } }));
       bar.appendChild(el('button', { 'class': 'pillbtn', text: 'Download reel.json', on: { click: function () { download('reel.json', new Blob([JSON.stringify(reelObj(), null, 2)], { type: 'application/json' })); } } }));
       bar.appendChild(el('button', { 'class': 'pillbtn', text: 'Download audit log', on: { click: function () { download('audit-log.json', new Blob([JSON.stringify({ log: S.log, final: a }, null, 2)], { type: 'application/json' })); } } })); bar.appendChild(prog); w.appendChild(bar);
-      m.appendChild(el('div', { 'class': 'cols' }, [w, el('div', { id: 'checks-slot' })]));
+      var hv = el('div', { 'class': 'well', id: 'harness-card', style: 'margin-top:16px' });
+      m.appendChild(el('div', { 'class': 'cols' }, [el('div', {}, [w, hv]), el('div', { id: 'checks-slot' })]));
+      drawHarness(hv);
     }
   };
+
+  /* ---------- harness: the repo's real gate > patch > re-check loop, run by the local server ---------- */
+  var HV = { busy: false, res: null };
+  function drawHarness(host) {
+    host.innerHTML = '';
+    host.appendChild(el('h2', { text: 'Harness check' }));
+    host.appendChild(el('p', { 'class': 'note', text: 'The harness is plain code, not AI. It checks every stage, tries a small typed fix, re-checks everything, then keeps the fix or rolls it back. Max 3 tries, then it hands the problem to you.' }));
+    var r = HV.res;
+    if (HV.busy) { host.appendChild(el('p', { 'class': 'note', text: 'Running the harness loop...' })); return; }
+    if (r && r.ok) {
+      var t = r.totals;
+      host.appendChild(el('div', { 'class': 'big', text: t.fixed + ' fixed' }));
+      host.appendChild(el('p', { 'class': 'sub', text: t.found + ' problems found, ' + t.rolled_back + ' bad fixes rolled back, ' + t.escalated + ' left for you, ' + t.remaining + ' still open.' }));
+      r.stages.forEach(function (s) {
+        var line = s.stage + ': ' + s.status + (s.error ? ' (' + s.error + ')' : ' | ' + s.defects_before + ' found, ' + s.fixed + ' fixed, ' + s.rolled_back + ' rolled back, ' + s.escalated + ' to you');
+        host.appendChild(el('p', { 'class': 'note', text: line }));
+        (s.remaining || []).forEach(function (d) { host.appendChild(el('p', { 'class': 'note', text: '   open: ' + d.message })); });
+      });
+      if (r.note) { host.appendChild(el('p', { 'class': 'note', text: r.note })); }
+    } else if (r) {
+      host.appendChild(el('p', { 'class': 'note', text: 'Could not run: ' + r.error }));
+    }
+    host.appendChild(el('div', { 'class': 'row', style: 'margin-top:12px' }, [el('button', { 'class': 'pillbtn', id: 'b-harness', text: r ? 'Run harness again' : 'Run harness check', on: { click: function () { runHarnessNow(host); } } })]));
+  }
+  function runHarnessNow(host) {
+    if (HV.busy) { return; }
+    HV.busy = true; drawHarness(host);
+    var payload = Object.assign(reelObj(), { locked: S.locked, offset: S.offset });
+    payload.sound.offset = S.offset;
+    Reel.ai.harness(payload).then(function (res) {
+      HV.busy = false; HV.res = res; logEntry('Final', res.ok ? 'Harness: ' + res.totals.found + ' found, ' + res.totals.fixed + ' fixed, ' + res.totals.rolled_back + ' rolled back, ' + res.totals.escalated + ' to creator' : 'Harness could not run');
+      var h = document.getElementById('harness-card'); if (h) { drawHarness(h); }
+    });
+  }
 
   /* ---------- actions ---------- */
   function runRepair() {

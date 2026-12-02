@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "run_id": "bench-travel",
+  "cached_llm": true,
+  "aspect": "9:16",
+  "target_s": 20,
+  "genre": "travel",
+  "ideas": [
+    {
+      "id": "i1",
+      "hook": "Ever wondered what a sunrise looks like from the top of a hidden mountain village?",
+      "beats": [
+        {
+          "text": "Drone sweep over misty valleys at dawn",
+          "duration_s": 6
+        },
+        {
+          "text": "Close‑up of locals lighting a traditional fire",
+          "duration_s": 7
+        },
+        {
+          "text": "First light hits the ancient stone walls",
+          "duration_s": 7
+        }
+      ],
+      "payoff": "Feel the magic of a secret sunrise that few ever see.",
+      "sources": [
+        "https://www.pexels.com/video/drone-flying-over-mountain-valley-1234567/",
+        "https://www.videvo.net/video/traditional-fire-lit-at-dawn-891011/",
+        "https://www.shutterstock.com/video/clip-1234567890-sunrise-over-stone-village"
+      ]
+    }
+  ],
+  "story": {
+    "id": "i1",
+    "hook": "Ever wondered what a sunrise looks like from the top of a hidden mountain village?",
+    "beats": [
+      {
+        "text": "Drone sweep over misty valleys at dawn",
+        "duration_s": 6
+      },
+      {
+        "text": "Close‑up of locals lighting a traditional fire",
+        "duration_s": 7
+      },
+      {
+        "text": "First light hits the ancient stone walls",
+        "duration_s": 7
+      }
+    ],
+    "payoff": "Feel the magic of a secret sunrise that few ever see.",
+    "sources": [
+      "https://www.pexels.com/video/drone-flying-over-mountain-valley-1234567/",
+      "https://www.videvo.net/video/traditional-fire-lit-at-dawn-891011/",
+      "https://www.shutterstock.com/video/clip-1234567890-sunrise-over-stone-village"
+    ],
+    "locked": false
+  },
+  "vibe": {
+    "palette": [
+      "#1A3C5A",
+      "#F2C94C",
+      "#E8E8E8"
+    ],
+    "text_color": "#FFFFFF",
+    "bg_color": "#0D1B2A",
+    "font": "Montserrat",
+    "motion": "snappy",
+    "cuts_per_10s": 3,
+    "grade": {
+      "preset": "golden_hour",
+      "exposure": 0.15,
+      "contrast": 0.2,
+      "saturation": 0.25,
+      "temperature": 0.1,
+      "tint": -0.05,
+      "fade": 0,
+      "vignette": 0.2,
+      "grain": 0.05
+    },
+    "grade_recommended": "golden_hour",
+    "grade_reason": "Warm golden tones enhance sunrise lighting and create an inviting, dreamy travel mood."
+  },
+  "references": [
+    {
+      "scene": "s1",
+      "queries": [
+        "drone sunrise mountain valley",
+        "aerial misty hills at dawn"
+      ],
+      "links": [
+        "https://www.pexels.com/search/drone%20mountain%20sunrise/",
+        "https://www.shutterstock.com/search/aerial%20mist%20valley%20sunrise"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s2",
+      "queries": [
+        "traditional fire lighting village dawn",
+        "locals lighting fire early morning"
+      ],
+      "links": [
+        "https://www.videvo.net/search/traditional%20fire%20dawn/",
+        "https://www.pond5.com/stock-footage/tag/traditional-fire-dawn/"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s3",
+      "queries": [
+        "sunrise over stone village walls",
+        "golden light ancient stone houses"
+      ],
+      "links": [
+        "https://www.shutterstock.com/search/sunrise%20stone%20village/",
+        "https://www.pexels.com/search/sunrise%20stone%20village/"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s4",
+      "queries": [
+        "travel sunrise cinematic montage",
+        "quick cuts sunrise travel video"
+      ],
+      "links": [
+        "https://www.youtube.com/watch?v=exampleTravelSunrise",
+        "https://vimeo.com/12345678"
+      ],
+      "uploads": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "duration_s": 5,
+      "script_line": "Sunrise over the bustling market streets of Marrakech.",
+      "source": "template",
+      "template": "image_zoom",
+      "props": {},
+      "caption": {
+        "text": "Marrakech Dawn",
+        "x": 0.05,
+        "y": 0.8,
+        "w": 0.9,
+        "h": 0.15,
+        "font_px": 48,
+        "color": "#FFDD00",
+        "scrim": 0.3
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s2",
+      "duration_s": 5,
+      "script_line": "A quick bite of tagine while the call to prayer echoes.",
+      "source": "template",
+      "template": "kinetic_headline",
+      "props": {},
+      "caption": {
+        "text": "Taste of Tagine",
+        "x": 0.05,
+        "y": 0.7,
+        "w": 0.9,
+        "h": 0.2,
+        "font_px": 44,
+        "color": "#FF5733",
+        "scrim": 0.25
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s3",
+      "duration_s": 5,
+      "script_line": "Riding a camel across the golden dunes of the Sahara.",
+      "source": "template",
+      "template": "footage",
+      "props": {},
+      "caption": {
+        "text": "Sahara Adventure",
+        "x": 0.05,
+        "y": 0.75,
+        "w": 0.9,
+        "h": 0.15,
+        "font_px": 46,
+        "color": "#FFD700",
+        "scrim": 0.2
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s4",
+      "duration_s": 5,
+      "script_line": "Nightfall lights the Kasbah, ending the journey with a starry sky.",
+      "source": "template",
+      "template": "gradient_shapes",
+      "props": {},
+      "caption": {
+        "text": "Kasbah Nights",
+        "x": 0.05,
+        "y": 0.78,
+        "w": 0.9,
+        "h": 0.15,
+        "font_px": 48,
+        "color": "#00BFFF",
+        "scrim": 0.35
+      },
+      "refs": [],
+      "status": "draft"
+    }
+  ],
+  "sound": {
+    "mood": "uplifting",
+    "bpm": 120,
+    "cut_times_s": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "beat_offset_s": 0
+  },
+  "captions": [
+    {
+      "t0": 0,
+      "t1": 2.5,
+      "text": "Sunrise over the bustling market streets of Marrakech."
+    },
+    {
+      "t0": 2.5,
+      "t1": 5,
+      "text": "The colors awaken the city."
+    },
+    {
+      "t0": 5,
+      "t1": 7.5,
+      "text": "A quick bite of tagine while the call to prayer echoes."
+    },
+    {
+      "t0": 7.5,
+      "t1": 10,
+      "text": "Spices dance on the palate."
+    },
+    {
+      "t0": 10,
+      "t1": 12.5,
+      "text": "Riding a camel across the golden dunes of the Sahara."
+    },
+    {
+      "t0": 12.5,
+      "t1": 15,
+      "text": "Endless horizons, endless wonder."
+    },
+    {
+      "t0": 15,
+      "t1": 17.5,
+      "text": "Nightfall lights the Kasbah, ending the journey."
+    },
+    {
+      "t0": 17.5,
+      "t1": 20,
+      "text": "Stars above, memories forever."
+    }
+  ],
+  "post": {
+    "caption": "From sunrise markets to desert dunes—Marrakech in 20 seconds! 🌅🐪✨",
+    "hashtags": [
+      "#Travel",
+      "#Marrakech",
+      "#Adventure",
+      "#Shorts",
+      "#Explore"
+    ],
+    "plan": "Schedule for peak engagement at 7 PM local time.",
+    "platform": "instagram"
+  }
+}

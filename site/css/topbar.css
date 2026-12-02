@@ -1,0 +1,54 @@
+/* top bar extras: step states, progress meter, AI chip, restart dialog. Tokens only. */
+#top { grid-template-columns: 1fr auto 1fr; grid-template-areas: "logo rail acts" "meta meta meta"; row-gap: var(--space-xs); }
+#top .logo { grid-area: logo; }
+#rail { grid-area: rail; }
+.top-acts { grid-area: acts; justify-self: end; display: flex; gap: var(--space-xs); align-items: center; }
+#b-restart { min-width: 44px; min-height: 44px; padding: 0 var(--space-md); color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule); }
+#b-restart:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-muted); }
+#b-restart:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* rail step states */
+#rail button::before { font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+#rail button[data-state="blocked"]::before { content: attr(data-n); margin-right: var(--space-3xs); color: var(--color-muted); }
+#rail button[data-state="active"]::before { display: inline; content: attr(data-n); margin-right: var(--space-3xs); color: var(--color-paper); }
+#rail button[data-state="blocked"] { font-weight: 400; }
+
+/* second row */
+#top-meta { grid-area: meta; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); min-width: 0; }
+.tagline { font-family: var(--font-display); font-size: var(--text-md); color: var(--color-ink-2); margin: 0; }
+.prog { display: flex; align-items: center; gap: var(--space-sm); }
+.meter { width: 120px; height: 6px; border-radius: var(--radius-pill); background: var(--color-paper-3); box-shadow: 0 0 0 1px var(--edge); overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--color-pass); border-radius: var(--radius-pill); transition: width var(--dur-short) var(--ease-out); }
+#progress-text { color: var(--color-ink-2); white-space: nowrap; }
+.stepdesc { margin: 0; flex: 1 1 200px; min-width: 0; color: var(--color-muted); overflow-wrap: anywhere; }
+.meta-end { display: flex; align-items: center; gap: var(--space-md); margin-left: auto; min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px currentColor; font-size: var(--text-xs); font-weight: 600; max-width: 100%; min-width: 0; }
+.chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.chip[data-state="on"] { color: var(--color-pass); }
+.chip[data-state="tips"] { color: var(--color-accept); }
+.chip[data-state="off"] { color: var(--color-muted); }
+.hint { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
+kbd { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-2); padding: 0 var(--space-xs); border-radius: var(--space-2xs); box-shadow: inset 0 0 0 1px var(--color-rule); }
+
+/* restart dialog */
+#restart-dlg { background: var(--color-paper-2); color: var(--color-ink); border: 0; border-radius: var(--radius-card); padding: var(--space-lg); width: min(420px, calc(100vw - 2 * var(--space-md))); box-shadow: 0 0 0 1px var(--edge), var(--shadow-card); }
+#restart-dlg::backdrop { background: color-mix(in oklab, var(--color-paper) 70%, transparent); }
+#restart-dlg h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); max-width: none; }
+#restart-dlg p { margin: var(--space-sm) 0 var(--space-lg); color: var(--color-ink-2); font-size: var(--text-sm); }
+#restart-dlg .row { justify-content: flex-end; }
+#restart-dlg button { min-height: 44px; min-width: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); font-size: var(--text-sm); }
+
+@media (max-width: 1100px) {
+  #top { grid-template-columns: 1fr auto; grid-template-areas: "logo acts" "rail rail" "meta meta"; }
+  #rail { max-width: none; width: 100%; }
+}
+@media (max-width: 700px) {
+  .tagline, .hint { display: none; }
+  .meta-end { margin-left: 0; }
+  .stepdesc { flex-basis: 100%; }
+  #b-restart, #b-ai { padding: 0 var(--space-sm); }
+  .top-acts { gap: var(--space-2xs); }
+  .meter { width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .meter span { transition: none; } }

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="reelsmith.css">
 <link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/topbar.css">
 <link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/scenes.css">
@@ -32,8 +33,22 @@
     <span>Reelsmith</span>
   </a>
   <nav id="rail" aria-label="Progress"></nav>
-  <button id="b-ai" class="pillbtn" aria-expanded="false" aria-controls="ai">Assistant</button>
-  
+  <div class="top-acts">
+    <button id="b-ai" class="pillbtn" aria-expanded="false" aria-controls="ai">Assistant</button>
+    <button id="b-restart" class="pillbtn" type="button" aria-haspopup="dialog">Restart</button>
+  </div>
+  <div id="top-meta">
+    <p class="tagline">Make a reel that passes its own checks.</p>
+    <div class="prog">
+      <div id="progress" class="meter" role="progressbar" aria-label="Steps approved" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <span id="progress-text" class="num">0 of 9 approved</span>
+    </div>
+    <p id="step-desc" class="stepdesc"></p>
+    <div class="meta-end">
+      <span id="ai-chip" class="chip" data-state="off" role="status"><i class="dot" aria-hidden="true"></i><span id="ai-chip-text">AI: offline</span></span>
+      <span class="hint"><kbd>Esc</kbd> closes assistant</span>
+    </div>
+  </div>
 </header>
 
 <main id="stage" tabindex="-1"></main>
@@ -45,6 +60,15 @@
 </footer>
 
 <aside id="ai" aria-label="Assistant" hidden></aside>
+
+<dialog id="restart-dlg" aria-labelledby="restart-t" aria-describedby="restart-d">
+  <h2 id="restart-t">Start over?</h2>
+  <p id="restart-d">This clears your story, look, scenes and sound choices. A saved key stays in this browser.</p>
+  <div class="row">
+    <button id="restart-no" class="ghost" type="button" autofocus>Keep working</button>
+    <button id="restart-yes" class="cta" type="button">Restart</button>
+  </div>
+</dialog>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -60,5 +84,6 @@
 <script src="reel/audio.js"></script>
 <script src="reel/palette.js"></script>
 <script src="reelsmith.js"></script>
+<script src="topbar.js"></script>
 </body>
 </html>

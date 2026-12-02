@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "run_id": "bench-fitness",
+  "cached_llm": true,
+  "aspect": "9:16",
+  "target_s": 20,
+  "genre": "fitness",
+  "ideas": [
+    {
+      "id": "i1",
+      "hook": "Ready to torch calories in just 20 seconds?",
+      "beats": [
+        {
+          "text": "Quick warm‑up: high knees in place",
+          "duration_s": 5
+        },
+        {
+          "text": "Explosive circuit: 10‑second burpee‑to‑jump‑squat combo",
+          "duration_s": 10
+        },
+        {
+          "text": "Finish strong: 5‑second plank hold with a pulse",
+          "duration_s": 5
+        }
+      ],
+      "payoff": "Feel the burn and see instant energy boost—no equipment needed!",
+      "sources": [
+        "https://www.healthline.com/fitness/quick-workout",
+        "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library"
+      ]
+    }
+  ],
+  "story": {
+    "id": "i1",
+    "hook": "Ready to torch calories in just 20 seconds?",
+    "beats": [
+      {
+        "text": "Quick warm‑up: high knees in place",
+        "duration_s": 5
+      },
+      {
+        "text": "Explosive circuit: 10‑second burpee‑to‑jump‑squat combo",
+        "duration_s": 10
+      },
+      {
+        "text": "Finish strong: 5‑second plank hold with a pulse",
+        "duration_s": 5
+      }
+    ],
+    "payoff": "Feel the burn and see instant energy boost—no equipment needed!",
+    "sources": [
+      "https://www.healthline.com/fitness/quick-workout",
+      "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library"
+    ],
+    "locked": false
+  },
+  "vibe": {
+    "palette": [
+      "#FF6B6B",
+      "#4ECDC4",
+      "#FFE66D"
+    ],
+    "text_color": "#FFFFFF",
+    "bg_color": "#1A1A1A",
+    "font": "Montserrat Bold",
+    "motion": "snappy",
+    "cuts_per_10s": 4,
+    "grade": {
+      "preset": "cinematic_teal_orange",
+      "exposure": 0.1,
+      "contrast": 0.25,
+      "saturation": 0.2,
+      "temperature": 0.15,
+      "tint": 0.05,
+      "fade": 0,
+      "vignette": 0.2,
+      "grain": 0.05
+    },
+    "grade_recommended": "cinematic_teal_orange",
+    "grade_reason": "Teal‑orange contrast adds energy and highlights sweat while keeping the look modern and dynamic for a fast‑paced fitness clip."
+  },
+  "references": [
+    {
+      "scene": "s1",
+      "queries": [
+        "high knees workout close up",
+        "fitness warm up motion blur"
+      ],
+      "links": [
+        "https://www.shutterstock.com/search/high-knees",
+        "https://www.pexels.com/search/fitness%20warm%20up/"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s2",
+      "queries": [
+        "burpee jump squat fast action",
+        "intense cardio explosion"
+      ],
+      "links": [
+        "https://www.pexels.com/search/burpee/",
+        "https://www.shutterstock.com/search/jump%20squat"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s3",
+      "queries": [
+        "plank hold pulse close up",
+        "core workout side view"
+      ],
+      "links": [
+        "https://www.pexels.com/search/plank%20exercise/",
+        "https://www.shutterstock.com/search/core%20workout"
+      ],
+      "uploads": []
+    },
+    {
+      "scene": "s4",
+      "queries": [
+        "fitness afterglow sweaty smile",
+        "quick workout success reaction"
+      ],
+      "links": [
+        "https://www.pexels.com/search/sweaty%20smile/",
+        "https://www.shutterstock.com/search/fitness%20success"
+      ],
+      "uploads": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "duration_s": 5,
+      "script_line": "Kick off with a quick warm‑up: jumping jacks and arm circles.",
+      "source": "template",
+      "template": "footage",
+      "props": {},
+      "caption": {
+        "text": "Warm‑up",
+        "x": 0.05,
+        "y": 0.85,
+        "w": 0.4,
+        "h": 0.1,
+        "font_px": 48,
+        "color": "#FFFFFF",
+        "scrim": 0.3
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s2",
+      "duration_s": 6,
+      "script_line": "Move into high‑intensity interval: 30 s of burpees, 30 s rest.",
+      "source": "template",
+      "template": "big_number",
+      "props": {},
+      "caption": {
+        "text": "30 s BURPEES",
+        "x": 0.5,
+        "y": 0.2,
+        "w": 0.5,
+        "h": 0.15,
+        "font_px": 72,
+        "color": "#FF0000",
+        "scrim": 0.2
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s3",
+      "duration_s": 5,
+      "script_line": "Switch to core: plank hold with shoulder taps.",
+      "source": "template",
+      "template": "gradient_shapes",
+      "props": {},
+      "caption": {
+        "text": "Core Blast",
+        "x": 0.05,
+        "y": 0.1,
+        "w": 0.4,
+        "h": 0.1,
+        "font_px": 48,
+        "color": "#00FF00",
+        "scrim": 0.3
+      },
+      "refs": [],
+      "status": "draft"
+    },
+    {
+      "id": "s4",
+      "duration_s": 4,
+      "script_line": "Cool down with deep breaths and stretch.",
+      "source": "template",
+      "template": "kinetic_headline",
+      "props": {},
+      "caption": {
+        "text": "Cool‑down",
+        "x": 0.5,
+        "y": 0.8,
+        "w": 0.5,
+        "h": 0.1,
+        "font_px": 48,
+        "color": "#FFFFFF",
+        "scrim": 0.4
+      },
+      "refs": [],
+      "status": "draft"
+    }
+  ],
+  "sound": {
+    "mood": "energetic",
+    "bpm": 120,
+    "cut_times_s": [
+      0,
+      5,
+      11,
+      16
+    ],
+    "beat_offset_s": 0
+  },
+  "captions": [
+    {
+      "t0": 0,
+      "t1": 2,
+      "text": "Let's warm up!"
+    },
+    {
+      "t0": 2,
+      "t1": 5,
+      "text": "Jumping jacks, arm circles."
+    },
+    {
+      "t0": 5,
+      "t1": 8,
+      "text": "30 seconds burpees!"
+    },
+    {
+      "t0": 8,
+      "t1": 11,
+      "text": "Rest, catch your breath."
+    },
+    {
+      "t0": 11,
+      "t1": 14,
+      "text": "Plank with shoulder taps."
+    },
+    {
+      "t0": 14,
+      "t1": 16,
+      "text": "Feel the core engage."
+    },
+    {
+      "t0": 16,
+      "t1": 20,
+      "text": "Cool down, deep breaths."
+    }
+  ],
+  "post": {
+    "caption": "20‑second full‑body blast! 🔥 No equipment needed. Save & repeat for a quick sweat session. 💪",
+    "hashtags": [
+      "#Fitness",
+      "#HIIT",
+      "#HomeWorkout",
+      "#QuickFit",
+      "#NoEquipment"
+    ],
+    "plan": "Post at 7 AM local time for maximum engagement.",
+    "platform": "tiktok"
+  }
+}

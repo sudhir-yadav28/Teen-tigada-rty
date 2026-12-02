@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Reelsmith: an 8-stage reel maker where a harness checks every stage before the creator sees it. roadtoycmu",
   "scripts": {
+    "reelsmith": "tsx --env-file-if-exists=.env server/coach/src/main.ts",
+    "test:coach": "tsx --test server/coach/test/*.test.ts",
     "dev": "vite app",
     "build": "vite build app --outDir ../dist --emptyOutDir",
     "studio": "remotion studio remotion/index.ts",
