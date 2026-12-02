@@ -120,7 +120,7 @@
   var views = {
     0: function (m) {
       var hero = el('section', { 'class': 'hero' });
-      var samples = [['golden-hour', 'Hook in the first second', 'f1'], ['moody-dark', 'Readable on every frame', 'f2']];
+      var samples = [['golden-hour', 'Hook in the first second', 'f1'], ['cinematic-teal-orange', 'Readable on every frame', 'f2']];
       samples.forEach(function (s) { var sc = { id: 'x', template: 'gradient_shapes', duration_s: 4, props: { id: s[2], text: s[1], x: .08, y: .6, w: .84, h: .22, font_px: 86, color: '#FFFFFF', scrim: 0.45, seed: s[2].length } }; var old = S.grade; S.grade = s[0]; var url = thumbOf(sc, 240); S.grade = old; hero.appendChild(el('div', { 'class': 'float ' + s[2], 'aria-hidden': 'true' }, [el('img', { src: url, alt: '' })])); });
       hero.appendChild(el('div', { 'class': 'hmid' }, [el('h1', { text: 'Make a reel that passes its own checks.' }), el('p', { 'class': 'sub', text: 'Pick a genre, shape your story, choose a look. Reelsmith measures every step with real math before you move on, then exports a finished vertical reel.' }), el('div', { 'class': 'steps' }, ['Story', 'Look', 'Scenes', 'Sound', 'Export'].map(function (x, i) { return el('span', { 'class': 'step', text: (i + 1) + ' ' + x }); })), el('p', { 'class': 'note', style: 'margin-top:8px', text: 'Sample frames shown above. No account, no upload, nothing leaves this page.' })]));
       m.appendChild(hero); m.appendChild(el('h2', { 'class': 'pick', text: 'Start with a genre' }));
@@ -131,7 +131,7 @@
     1: function (m) {
       head('Write your story.', 'One hook, three beats and a payoff. No AI key is connected in this build, so there are no invented ideas: write your own, or start from the sample.').forEach(function (n) { if (n) m.appendChild(n); });
       var form = el('div', { 'class': 'well' });
-      function field(label, val, on, area) { var i = area ? el('textarea', { 'aria-label': label }) : el('input', { type: 'text', 'aria-label': label }); i.value = val; i.addEventListener('input', function () { on(i.value); renderChecks(); }); form.appendChild(el('label', { text: label })); form.appendChild(i); return i; }
+      function field(label, val, on, area) { var i = area ? el('textarea', { 'aria-label': label }) : el('input', { type: 'text', 'aria-label': label }); i.value = val; i.addEventListener('input', function () { on(i.value); i.setAttribute('aria-invalid', String(!i.value.trim() && label.indexOf('optional') < 0)); renderChecks(); }); form.appendChild(el('label', { text: label })); form.appendChild(i); return i; }
       field('Hook, the first line a viewer sees', S.story.hook, function (v) { S.story.hook = v; });
       S.story.beats.forEach(function (b, i) { field('Beat ' + (i + 1), b, function (v) { S.story.beats[i] = v; }); });
       field('Payoff', S.story.payoff, function (v) { S.story.payoff = v; });
@@ -350,7 +350,8 @@
     k.appendChild(ki); k.appendChild(el('div', { 'class': 'row', style: 'margin-top:8px' }, [el('button', { 'class': 'pillbtn', text: 'Save key', on: { click: function () { if (ki.value.length > 10) { Reel.ai.setKey(ki.value.trim()); ki.value = ''; toast('Key saved in this browser only.'); drawAssistant(); } } } }), el('button', { 'class': 'pillbtn', text: 'Remove key', on: { click: function () { Reel.ai.setKey(''); toast('Key removed.'); drawAssistant(); } } })]));
     k.appendChild(el('p', { 'class': 'note', text: 'The key stays in this browser. When you press an AI button, the text you wrote for that step is sent to Anthropic\u2019s API; nothing is sent otherwise.' })); a.appendChild(k);
   }
-  $('b-ai').addEventListener('click', function () { AI.open = !AI.open; $('ai').hidden = !AI.open; $('b-ai').setAttribute('aria-expanded', String(AI.open)); drawAssistant(); });
+  $('b-ai').addEventListener('click', function () { AI.open = !AI.open; $('ai').hidden = !AI.open; $('b-ai').setAttribute('aria-expanded', String(AI.open)); drawAssistant(); if (AI.open) { var fb = $('ai').querySelector('button'); if (fb) fb.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && AI.open) { AI.open = false; $('ai').hidden = true; $('b-ai').setAttribute('aria-expanded', 'false'); $('b-ai').focus(); } });
 
   /* ---------- shell ---------- */
   function renderChecks() {
@@ -363,6 +364,7 @@
     var m = $('stage'); clear(m); views[S.stage](m); renderChecks();
     var rail = $('rail'); clear(rail);
     STAGES.forEach(function (n, i) { var b = el('button', { 'aria-current': i === S.stage ? 'step' : 'false', text: n, 'class': i < S.stage ? 'done' : '', on: { click: function () { if (i <= S.stage) { S.stage = i; render(); } } } }); if (i > S.stage) b.disabled = true; rail.appendChild(b); });
+    var cur = rail.querySelector('[aria-current="step"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
     $('b-back').disabled = S.stage === 0; m.focus({ preventScroll: true }); window.scrollTo(0, 0); drawAssistant();
   }
   $('b-next').addEventListener('click', function () {

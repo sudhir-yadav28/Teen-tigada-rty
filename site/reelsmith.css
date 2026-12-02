@@ -35,7 +35,7 @@ a { color: inherit; }
 #rail button { font-size: var(--text-sm); font-weight: 500; padding: 0 var(--space-md); border-radius: var(--radius-pill); color: var(--color-muted); min-height: 36px; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 #rail button[aria-current="step"] { background: var(--color-accent); color: var(--color-accent-ink); }
 #rail button.done { color: var(--color-pass); }
-#rail button:disabled { opacity: 1; color: var(--color-rule); }
+#rail button:disabled { opacity: 1; color: var(--color-muted); cursor: default; }
 
 #stage { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: var(--space-lg) var(--space-lg) var(--space-2xl); outline: none; }
 #stage h1 { font-family: var(--font-display); font-weight: 300; font-size: 3rem; line-height: 1.04; letter-spacing: var(--tracking-display); max-width: 18ch; }

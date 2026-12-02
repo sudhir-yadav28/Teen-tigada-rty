@@ -1,0 +1,49 @@
+/* checks: owned by one polish agent; override reelsmith.css with tokens only */
+
+/* sticky scoreboard beside the form */
+#checks-slot { position: sticky; top: var(--space-md); align-self: start; max-height: calc(100vh - var(--space-2xl) - var(--space-xl)); overflow-y: auto; border-radius: var(--radius-card); }
+@media (max-width: 60rem) { #checks-slot { position: static; max-height: none; overflow: visible; } }
+
+aside.well { padding: var(--space-md) var(--space-lg) var(--space-lg); }
+aside.well h2 { font-size: var(--text-lg); color: var(--color-ink); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.checks { gap: 0; margin-top: 0; }
+.chk { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); min-height: 44px; align-items: start; position: relative; }
+.chk:last-child { border-bottom: 0; padding-bottom: 0; }
+.chk svg { width: 22px; height: 22px; margin-top: 0; flex: none; }
+.chk b { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+.chk > div { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-2); line-height: 1.5; }
+.chk > div b { font-family: var(--font-body); }
+.chk.bad > div b::after { content: " (fix needed)"; font-weight: 500; color: var(--color-fail); }
+.chk.marg > div b::after { content: " (borderline)"; font-weight: 500; color: var(--color-accept); }
+.chk.ok > div b::after { content: " (pass)"; font-weight: 500; color: var(--color-pass); }
+.chk.bad { box-shadow: inset 2px 0 0 var(--color-fail); padding-left: var(--space-sm); margin-left: calc(var(--space-sm) * -1); }
+.chk.bad svg { color: var(--color-fail); }
+
+/* quiet state change: rows fade and settle in */
+@keyframes chk-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .chk { animation: chk-in var(--dur-short) var(--ease-out) both; }
+  .chk:nth-child(2) { animation-delay: 30ms; } .chk:nth-child(3) { animation-delay: 60ms; } .chk:nth-child(4) { animation-delay: 90ms; } .chk:nth-child(n+5) { animation-delay: 120ms; }
+}
+
+/* stamps: icon + words stay prominent */
+.stamp { font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-xs); line-height: 1.2; white-space: nowrap; }
+.stamp svg { width: 16px; height: 16px; flex: none; }
+
+/* sound timeline */
+.well:has(> .timeline) { overflow-x: auto; }
+.timeline { min-width: 720px; height: 140px; margin-top: var(--space-sm); }
+.timeline .beat { stroke: var(--color-muted); stroke-width: 1; opacity: 0.45; }
+.timeline .cut { stroke: var(--color-ink); stroke-width: 3; }
+.timeline .cut.bad { stroke: var(--color-fail); stroke-width: 4; stroke-dasharray: 8 4; }
+.timeline text { fill: var(--color-ink-2); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* final */
+.big { font-size: clamp(4.5rem, 12vw, 7rem); font-weight: 300; color: var(--color-ink); margin-top: var(--space-sm); }
+.well:has(> .big) { padding: var(--space-xl); }
+.well:has(> .big) .sub { margin-top: var(--space-xs); }
+.well:has(> .big) .row { gap: var(--space-md); margin-top: var(--space-lg); }
+.well:has(> .big) .cta { min-height: 56px; padding: 0 var(--space-xl); font-size: var(--text-md); }
+.well:has(> .big) .pillbtn { min-height: 48px; }
+#prog { flex-basis: 100%; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--color-ink-2); min-height: 1.4em; }
+.cta:focus-visible, .pillbtn:focus-visible, .ghost:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }

@@ -10,3 +10,4 @@
 [17:39] Reelsmith wizard works end to end on fixtures-free data: gates live, repair loop, beat snap, MP4 export; vendored mp4-muxer, music-tempo, colorthief (MIT)
 [17:46] assistant added: model proposes typed JSON, gates validate, <=3 tries, built-in fallbacks, key only in browser; 7 tests incl. intercepted-network loop test
 [17:53] frontend now on branch vinamra-reelsmith in site/ (static, no build): 8-stage wizard, live gates, repair loop, beat snap, assistant harness, MP4 export. Live link path: /site/. 8 tests pass.
+[18:01] site polish by six element agents (nav rail contrast fix, hero, forms, scenes, checks, assistant + a11y); 8 tests pass, full flow + MP4 export verified

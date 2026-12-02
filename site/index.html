@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="reelsmith.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/checks.css">
+<link rel="stylesheet" href="css/assistant.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,12 +41,12 @@
 <footer id="foot">
   <button id="b-back" class="ghost">Back</button>
   <div id="foot-note" role="status"></div>
-  <button id="b-next" class="cta">Approve and continue</button>
+  <button id="b-next" class="cta" aria-describedby="foot-note">Approve and continue</button>
 </footer>
 
 <aside id="ai" aria-label="Assistant" hidden></aside>
 
-<div id="toast" role="status" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="reel/gates.js"></script>
 <script src="reel/ai.js"></script>
