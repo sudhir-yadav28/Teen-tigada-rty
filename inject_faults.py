@@ -246,7 +246,7 @@ def run(args) -> dict:
     if not out.is_absolute():
         out = ROOT / out
     if args.synth:
-        clips = synth_clips(args.synth, ROOT / "runs" / "_work" / "synth_footage", args.seed)
+        clips = synth_clips(args.synth, Path(args.synth_dir) if args.synth_dir else ROOT / "runs" / "_work" / "synth_footage", args.seed)
         source = "synthetic"
     else:
         clips = find_clips(Path(args.footage) if Path(args.footage).is_absolute() else ROOT / args.footage)
@@ -310,6 +310,7 @@ def main(argv=None):
     ap.add_argument("--footage", default="footage", help="folder of clean clips (default footage/)")
     ap.add_argument("--synth", type=int, default=0, help="use N procedural clips instead of footage/ (dev only)")
     ap.add_argument("--out", default=str(Path("runs") / "faults"))
+    ap.add_argument("--synth-dir", default="", help="where synthetic clips go (default runs/_work/synth_footage)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--height", type=int, default=360)
     ap.add_argument("--max-s", type=float, default=5.0)
