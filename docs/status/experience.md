@@ -6,3 +6,4 @@
 [17:15] round 5: cool near-black Cardboard direction, Newsreader+Geist, big frame, tilted scene cards, live replay and svg motion; awaiting H2
 [17:18] round 6 layout: big frame, side column (steps + scene cards), header figures; awaiting H2
 [17:23] round 7: Overview landing (what the product is, before/after cards, run facts), Cardboard-style first screen; awaiting H2
+[17:33] PIVOT to Reelsmith: wizard in dashboard/reelsmith.html; helper agents writing dashboard/reel/gates.js and render.js; old replay kept as Evidence
