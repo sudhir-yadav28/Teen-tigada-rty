@@ -1,0 +1,15 @@
+{
+  "name": "reelsmith-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reelsmith AI coach: one small local server. Groq (OpenAI-compatible) proposes typed JSON, our gates check it, built-in rules answer when there is no key. Node 24 type stripping, no build step.",
+  "scripts": {
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "smoke": "node --env-file-if-exists=../../.env smoke.ts",
+    "test":"node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  }
+}
