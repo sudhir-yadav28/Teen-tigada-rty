@@ -131,9 +131,9 @@
       var m = R.manifest, f = R.final, c = $('card'); clear(c);
       var sh = f.shipped_defects != null ? f.shipped_defects : lastRound.defects.length;
       var route = 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') + (m.ablate && m.ablate.length ? ', ablated: ' + m.ablate.join(' ') : '') + (m.mode && m.mode !== 'full' ? ', mode ' + m.mode : '');
-      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief }), el('small', { 'class': 'tech', text: route })]));
+      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief }), el('small', { 'class': 'sum', text: summaryText() }), el('small', { 'class': 'tech', text: route })]));
       function fig(label, valueNodes, note) { return el('div', { 'class': 'fig' }, [el('div', { 'class': 'fv' }, valueNodes), el('div', { 'class': 'fl', text: label + (note ? ', ' + note : '') })]); }
-      c.appendChild(el('div', { 'class': 'figs' }, [
+      c.appendChild(el('div', { 'class': 'figs tech' }, [
         fig('Score', [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow', 'ic ar'), document.createTextNode(fmt(lastRound.score, 2))]),
         fig('Defects shipped', [document.createTextNode(String(sh))], f.accepted ? f.accepted + ' accepted' : ''),
         fig('Cost', [document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2))], m.runtime_s ? Math.round(m.runtime_s) + ' s' : '')
@@ -227,15 +227,15 @@
     function renderTrace(animateLast) {
       var body = $('trace-body'); clear(body);
       if (typeTimer) { cancelAnimationFrame(typeTimer); typeTimer = null; }
-      $('trace-sub').textContent = DETAILS ? traces.length + ' repair attempts, ' + (R.manifest.ablate && R.manifest.ablate.length ? 'ablated: ' + R.manifest.ablate.join(', ') : 'full harness') : 'What the harness looked at, decided and checked.';
-      if (pos === 0) { body.appendChild(el('p', { 'class': 'idle', text: 'Press Next line to start. Each press shows one step.' })); return; }
+      $('trace-sub').textContent = DETAILS ? traces.length + ' repair attempts, ' + (R.manifest.ablate && R.manifest.ablate.length ? 'ablated: ' + R.manifest.ablate.join(', ') : 'full harness') : '';
+      if (pos === 0) { body.appendChild(el('p', { 'class': 'idle', text: 'Press Next step to start. Each press shows one step.' })); return; }
       var typedEl = null, typedText = '';
       traces.forEach(function (t, i) {
         var n = lines(i); if (n === 0) return;
         var chipCls = 'chip' + (t.decide.decision === 'accept' ? ' d-accept' : t.decide.decision === 'escalate' ? ' d-escalate' : '');
         var head = el('div', { 'class': 'tr-h' }, [
-          el('span', { 'class': 'where' }, [el('span', { text: DETAILS ? 'Round ' + t.round : 'Step ' + (i + 1) + ' of ' + traces.length }), el('b', { text: t.scene }), el('span', { text: cap(readable(t.defect)) })]),
-          el('span', { 'class': chipCls, text: t.decide.decision })
+          el('span', { 'class': 'where' }, [el('span', { text: DETAILS ? 'Round ' + t.round : 'Step ' + (i + 1) + ' of ' + traces.length }), el('b', { text: DETAILS ? t.scene : t.scene.replace(/^s(\d+)$/i, 'Scene $1') }), el('span', { text: cap(readable(t.defect)) })]),
+          el('span', { 'class': chipCls + ' tech', text: t.decide.decision })
         ]);
         if (t.injected) head.appendChild(el('span', { 'class': 'tag', text: 'injected' }));
         if (i < activeTrace() && n === 4 && OUTCOME_KIND[t.outcome]) head.appendChild(stamp(OUTCOME_KIND[t.outcome]));
@@ -450,6 +450,17 @@
     });
 
     /* tabs */
+    function summaryText() {
+      var found = rounds[0].defects.length, kept = 0, asis = 0, esc = 0, undone = 0;
+      traces.forEach(function (t) { if (t.outcome === 'committed') kept++; else if (t.outcome === 'accepted') asis++; else if (t.outcome === 'escalated') esc++; else if (t.outcome === 'rolled_back') undone++; });
+      if (!found) return 'Nothing needed fixing.';
+      var parts = ['Found ' + found + (found === 1 ? ' problem' : ' problems') + '.'];
+      if (kept) parts.push('Fixed ' + kept + '.');
+      if (asis) parts.push('Left ' + asis + ' as is.');
+      if (esc) parts.push(esc + ' needs a person.');
+      if (undone) parts.push(undone + (undone === 1 ? ' fix was undone' : ' fixes were undone') + ' because it broke something else.');
+      return parts.join(' ');
+    }
     function buildHome() {
       var hm = $('home'); clear(hm);
       var m = R.manifest;
@@ -478,14 +489,12 @@
       mid.appendChild(el('p', { 'class': 'lead2', text: 'It measures every scene, repairs only what is broken, and keeps a fix only if everything else still passes.' }));
       var box = el('div', { 'class': 'promptbox' }, [el('div', { 'class': 'pl2', text: 'This run' }), el('div', { 'class': 'pt', text: m.brief })]);
       var go1 = el('button', { 'class': 'cta', id: 'b-watch' }, [icon('i-play', 'ic'), document.createTextNode('Watch it work')]);
-      var row = el('div', { 'class': 'prow' }, [el('span', { 'class': 'pmeta', text: 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') }), go1]);
+      var row = el('div', { 'class': 'prow' }, [el('span', { 'class': 'pmeta', text: m.route === 'G' ? 'Using generated clips' : 'Using your footage' }), go1]);
       box.appendChild(row); mid.appendChild(box);
       mid.appendChild(el('div', { 'class': 'steps' }, ['1 Look at every scene', '2 Decide what to do', '3 Fix one thing', '4 Check everything again'].map(function (x) { return el('span', { 'class': 'step', text: x }); })));
-      var facts = [['Problems found', found], ['Fixes kept', kept], ['Fixes reverted', reverted], ['Left as is', accepted]];
-      if (escalated) facts.push(['Needs a person', escalated]);
-      mid.appendChild(el('div', { 'class': 'facts' }, facts.map(function (f2) { return el('div', { 'class': 'fct' }, [el('div', { 'class': 'fn', text: String(f2[1]) }), el('div', { 'class': 'fk', text: f2[0] })]); })));
-      if (injected) mid.appendChild(el('p', { 'class': 'inj', text: injected + ' of these steps are labelled injected test cases, built on purpose to exercise the safety check.' }));
-      if (P) { var pl = el('button', { 'class': 'link', id: 'b-proofgo', text: 'See the proof across many runs' }); mid.appendChild(pl); }
+      mid.appendChild(el('p', { 'class': 'sumline', text: summaryText() }));
+      if (injected) mid.appendChild(el('p', { 'class': 'inj tech', text: injected + ' of the steps are labelled injected test cases, built on purpose to exercise the safety check.' }));
+      if (P) { var pl = el('button', { 'class': 'link', id: 'b-proofgo', text: 'See the results' }); mid.appendChild(pl); }
       hm.appendChild(mid);
       go1.addEventListener('click', function () { showTab('run'); go(0, true); if (ANIM && !RECORD) togglePlay(); });
       if (P) $('b-proofgo').addEventListener('click', function () { showTab('proof'); });

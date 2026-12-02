@@ -334,3 +334,21 @@ body:not(.details) #card .brief small.tech { display: none; }
   body:not(.record) .f2 { animation-duration: 9s; animation-delay: -2s; } body:not(.record) .f3 { animation-duration: 7s; animation-delay: -3s; } body:not(.record) .f4 { animation-duration: 10s; animation-delay: -5s; }
 }
 .cta svg { width: 18px; height: 18px; }
+
+/* round 8: minimal, for normal people. Plain by default; Details reveals the technical layer. */
+body:not(.details) #nav-right { display: none; }
+body.details .figs.tech { display: flex; }
+body.details .chip.tech { display: inline-flex; }
+body.details small.tech { display: block; }
+#card .brief small.sum { display: block; margin-top: var(--space-xs); font-size: var(--text-md); color: var(--color-ink-2); }
+.sumline { font-size: var(--text-md); color: var(--color-ink-2); }
+#home .mid { gap: var(--space-md); top: 72px; }
+#trace-head { border-bottom: 0; padding-bottom: var(--space-xs); }
+#trace-sub:empty { display: none; }
+#trace-body { padding-top: 0; }
+.tr, .tr.compact + .tr:not(.compact) { border-color: transparent; }
+.tr.compact { padding: var(--space-xs) var(--space-sm); }
+.steps .step { background: none; box-shadow: inset 0 0 0 1px var(--color-rule); }
+#tabs button { font-size: var(--text-sm); }
+body:not(.details) .figs.tech { display: none; }
+#home .mid { top: 112px; }
