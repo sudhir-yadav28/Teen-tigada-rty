@@ -1,0 +1,15 @@
+{
+  "name": "reelsmith-gates",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reelsmith harness: deterministic gates, typed patches, bounded loop, runs/ logs. Runs on Node 24 type stripping, no build step.",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "music-tempo": "^1.0.3",
+    "sharp": "^0.34.3"
+  }
+}
