@@ -38,17 +38,19 @@ def _git_commit(path: Path) -> str:
 
 def _load_real() -> Engine:
     edir = Path(os.environ.get("RESHOOT_ENGINE_DIR", str(ROOT))).resolve()
-    for name in ("harness.py", "audit_l1.py", "director.py"):
-        if not (edir / name).exists():
-            raise ImportError(f"real engine not found: {edir / name} is missing")
+    if not (edir / "audit_l1.py").exists():
+        raise ImportError(f"real engine not found: {edir / 'audit_l1.py'} is missing")
     if str(edir) not in sys.path:
         sys.path.insert(0, str(edir))
     for mod in ("harness", "audit_l1", "director"):
         sys.modules.pop(mod, None)
-    harness = importlib.import_module("harness")
     audit = importlib.import_module("audit_l1")
-    director = importlib.import_module("director")
-    return Engine("real", harness.run_harness, audit.audit_video, director.decide, edir, _git_commit(edir))
+    # The detectors can be scored as soon as audit_l1 exists; arms and cases also need the loop and the director.
+    run_harness = decide = None
+    if (edir / "harness.py").exists() and (edir / "director.py").exists():
+        run_harness = getattr(importlib.import_module("harness"), "run_harness", None)
+        decide = getattr(importlib.import_module("director"), "decide", None)
+    return Engine("real", run_harness, audit.audit_video, decide, edir, _git_commit(edir))
 
 
 def _load_stub() -> Engine:

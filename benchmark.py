@@ -251,6 +251,9 @@ def main(argv=None):
             raise SystemExit(f"refusing: the test split was already scored with config {prev.get('config_hash')} "
                              f"(now {chash}). The test split is scored once.")
 
+    if engine.run_harness is None and not (args.skip_arms and args.skip_cases):
+        print("[bench] this engine has no run_harness/decide yet: scoring detectors only (arms and cases skipped)")
+        args.skip_arms = args.skip_cases = True
     t0 = time.time()
     print(f"[bench] engine={engine.kind} ({engine.engine_dir}) splits={splits}")
     per_case, det_rows, sev_rows = score_detectors(engine, labels, splits)
