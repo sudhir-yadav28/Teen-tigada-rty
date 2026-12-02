@@ -1,2 +1,1 @@
-# engine status log. Append-only; ONLY the engine role writes here. One line per milestone or blocker.
-# Format: [HH:MM] done / blocked / next
+# engine status log. Append-only, one line per milestone: [HH:MM] done / blocked / next

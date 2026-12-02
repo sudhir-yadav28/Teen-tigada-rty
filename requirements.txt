@@ -1,4 +1,0 @@
-# Installs every role. Human-owned. Each role adds its own extras in requirements/<role>.txt.
--r requirements/engine.txt
--r requirements/evidence.txt
--r requirements/experience.txt

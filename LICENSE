@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Teen Tigada (Avi Gupta, Vinamra Jan, Sudhir Yadav)
+Copyright (c) 2026 Teen Tigada (Avi Gupta, Vinamra Jain, Sudhir Yadav)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,9 +20,5 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-Third-party material in this repository keeps its own terms:
-- assets/fonts/ (DejaVu fonts): see assets/fonts/LICENSE_DEJAVU.txt
-- Benchmark footage segments (runs/faults/clean and derived clips): from the NASA Image and Video Library
-  (images.nasa.gov), public domain in the US; use does not imply NASA endorsement. Sources listed in
-  runs/faults/footage_sources.json.
+Third-party: assets/fonts (DejaVu, see assets/fonts/LICENSE_DEJAVU.txt). Remotion is used under its own licence
+(free for individuals and teams of up to 3 people, https://www.remotion.dev/license).

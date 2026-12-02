@@ -1,24 +1,10 @@
-# What must exist on main at the end (checked by `integration_check.sh --final`; earlier it only warns).
-# One path or glob per line. A trailing / means "folder with something real in it".  Format: <path>  <role>
-run.py                    engine
-harness.py                engine
-storyboard.py             engine
-assemble.py               engine
-audit_l1.py               engine
-director.py               engine
-repair.py                 engine
-config.yaml               engine
-runs/demo/run.json        engine
-runs/demo/run.js          engine
-inject_faults.py          evidence
-benchmark.py              evidence
-runs/faults/              evidence
-runs/benchmark/proof.json evidence
-runs/benchmark/proof.js   evidence
+# What must exist on main at the end.  Format: <path>  <role>
+harness/gates.ts          evidence
+harness/loop.ts           evidence
 README.md                 evidence
-DESCRIPTION.md            evidence
 LICENSE                   evidence
-dashboard/index.html      experience
-video/*.mp4               experience
+remotion/index.ts         engine
+server/index.ts           engine
+app/index.html            experience
 RTY-BRIEF.md              human
 START.md                  human

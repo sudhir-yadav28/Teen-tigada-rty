@@ -1,0 +1,40 @@
+{
+  "name": "reelsmith",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reelsmith: an 8-stage reel maker where a harness checks every stage before the creator sees it. roadtoycmu",
+  "scripts": {
+    "dev": "vite app",
+    "build": "vite build app --outDir ../dist --emptyOutDir",
+    "studio": "remotion studio remotion/index.ts",
+    "test": "vitest run",
+    "test:harness": "vitest run tests/harness",
+    "test:engine": "vitest run tests/engine",
+    "test:experience": "vitest run tests/experience",
+    "typecheck": "tsc --noEmit",
+    "bench": "tsx bench/run_bench.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0",
+    "sharp": "^0.33.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

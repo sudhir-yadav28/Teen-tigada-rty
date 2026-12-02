@@ -39,3 +39,8 @@ node_modules/
 
 # harness working output (never committed; commit finished runs only under runs/demo, runs/faults, runs/benchmark, runs/survey)
 runs/_work/
+
+# reelsmith (node)
+dist/
+out/
+*.tsbuildinfo

@@ -1,19 +1,17 @@
-# Reshoot: project rules for every Claude Code agent in this repo
+# Reelsmith: rules for every Claude Code agent in this repo
 
-Three people, three Claude Code agents, one repo. Read `docs/PRD.md`, then your role prompt in `agents/` (ENGINE, EXPERIENCE or EVIDENCE). Your role is set in `git config reshoot.role` (check it with `bash scripts/smoke_test.sh`).
+Three people, three agents, one repo. Read `docs/PLAN.md` (the product), `shared/reel.ts` (the frozen contract), then your role prompt in `agents/`. Your role is in `git config reshoot.role`.
 
 ## Hard rules
-1. **Edit only the paths your role owns** (`OWNERS`; first matching prefix wins). Two hooks and `scripts/integration_check.sh` enforce it. If a hook says NOT YOURS or UNLISTED, do not work around it: append the need to your own `docs/requests/from_<role>.md` and tell your human.
-2. **Your human's commit rule wins.** If their instructions say to wait for "commit it", wait. Never commit or push as another role, never push to a branch that is not yours, never force-push `main`, never rewrite shared history, never bypass a hook, never delete a branch.
-3. **No secrets.** `.env` is human-only. Never print, request, log or commit key values.
-4. **No invented numbers.** Fixture and stub data are fake and never reach `runs/`, the README or the video. Accepted defects still count as shipped. Injected cases are labelled.
-5. **Contracts are frozen** (`contracts/`, the function signatures in PRD section 4). A change needs the repo owner's explicit "H-C yes".
-6. **Captions are drawn with Pillow and `assets/fonts/`, never with ffmpeg `drawtext`/`subtitles`** (macOS Homebrew ffmpeg lacks them).
-7. **Portable code:** works on Windows, macOS (Apple Silicon) and Linux. Use `pathlib`, no hard-coded separators, and bash scripts must run on bash 3.2.
-8. Working files go in `runs/_work/` (gitignored). Finished runs only under the role's own `runs/` folder.
+1. **Edit only paths your role owns** (`OWNERS`, first match wins). Hooks enforce it. Need something elsewhere: append to your own `docs/requests/from_<role>.md` and tell your human.
+2. Never commit as another role, never force-push `main`, never rewrite shared history, never bypass a hook, never delete a branch.
+3. **No secrets.** `.env` is human-only. Never print, request or commit key values.
+4. **No invented numbers.** Every number in the README or video comes from `runs/`. Cached LLM outputs are labelled `cached_llm: true`.
+5. **Contract frozen:** `shared/reel.ts`. Change needs the repo owner's "H-C yes".
+6. Stack: TypeScript end to end. Remotion renders scenes; sharp reads pixels; ffmpeg/ffprobe for media. Portable code (macOS, Windows, Linux): `path.join`, no shell-specific tricks.
+7. The harness owns every pass/fail decision: the LLM proposes JSON, `harness/` gates and patches it, the creator approves.
+8. Working files in `runs/_work/` (gitignored).
 
 ## Routine
-- `bash scripts/sync.sh` about every 20 minutes and at every checkpoint. `bash scripts/open_pr.sh` at merge windows (branch roles). The repo owner merges with "Create a merge commit" only.
-- Append one line to `docs/status/<your role>.md` at each milestone. Write `checkpoints/<role>/Cn/report.md` at each checkpoint.
-- Stop at the human gates in PRD section 5 and wait for the exact reply in `docs/RUNBOOK.md`. Silence is not a yes.
-- Before saying a task is done: your role's tests pass (`python -m pytest -q tests/<role>`), `bash scripts/lint_scripts.sh` is ok, and the checks for your interface pass (`validate_run.py`, `validate_proof.py`, `dashboard_check.py`).
+- `bash scripts/sync.sh` about every 20 minutes. Branch roles: `bash scripts/open_pr.sh` when a piece works. The repo owner merges with "Create a merge commit" only.
+- Before saying done: `npm run test:<your test folder>` passes and `npx tsc --noEmit` is clean for your files.
