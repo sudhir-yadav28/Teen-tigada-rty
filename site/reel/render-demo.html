@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reelsmith render demo</title>
+<style>
+body{margin:0;background:#101114;color:#ddd;font:13px system-ui,sans-serif;padding:16px}
+.row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.c{text-align:center}.c canvas{width:100%;aspect-ratio:9/16;display:block;border-radius:6px;background:#000}
+</style></head><body>
+<h3 style="margin:0 0 10px">One scene under the 8 grades</h3>
+<div class="row" id="row"></div>
+<script src="grades.js"></script><script src="templates.js"></script><script src="render.js"></script>
+<script>
+var vibe={font:'Georgia',palette:['#2a3a66','#e0705a','#f2d28b']};
+var scene={id:'demo-1',template:'gradient_shapes',props:{},
+  caption:{text:'We shipped the first version in a weekend.',x:0.08,y:0.66,w:0.84,h:0.22,font_px:78,color:'#ffffff',scrim:0.35}};
+var row=document.getElementById('row');
+Reel.grades.presets.forEach(function(g){
+  var d=document.createElement('div');d.className='c';
+  var c=document.createElement('canvas');c.width=360;c.height=640;
+  Reel.render.renderFrame(c,scene,vibe,g,0.5);
+  d.appendChild(c);d.appendChild(document.createTextNode(g.name));row.appendChild(d);
+});
+document.title='ready';
+</script></body></html>

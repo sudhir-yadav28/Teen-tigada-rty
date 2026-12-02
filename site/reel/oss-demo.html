@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reelsmith OSS demo</title></head>
+<body style="font:14px system-ui;padding:16px">
+<h1>Vendored libs demo</h1>
+<p><button id="mp4">Export 2s MP4</button> <input type="file" id="aud" accept="audio/*"> <input type="file" id="img" accept="image/*"></p>
+<pre id="out"></pre><canvas id="c" width="270" height="480" style="display:none"></canvas>
+<script src="../vendor/mp4-muxer.js"></script>
+<script src="../vendor/music-tempo.min.js"></script>
+<script src="../vendor/color-thief.global.js"></script>
+<script src="mp4.js"></script><script src="audio.js"></script><script src="palette.js"></script>
+<script>
+var out = document.getElementById('out'); function log(s) { out.textContent += s + '\n'; }
+function gradFrame(W, H) {
+  var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  return function (t) {
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'hsl(' + (t * 90) + ',80%,50%)'); g.addColorStop(1, 'hsl(' + (t * 90 + 120) + ',80%,40%)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.fillRect((t * 400) % W, H / 2 - 50, 100, 100); return c;
+  };
+}
+async function runMp4(W, H, dur) {
+  var b = await Reel.mp4.exportMp4({ width: W || 1080, height: H || 1920, fps: 30, durationS: dur || 2, drawFrame: gradFrame(W || 1080, H || 1920) });
+  return b;
+}
+document.getElementById('mp4').onclick = async function () {
+  try { var b = await runMp4(); log('mp4 bytes ' + b.size); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'demo.mp4'; a.textContent = 'download'; document.body.appendChild(a); } catch (e) { log(e.message); }
+};
+document.getElementById('aud').onchange = async function (e) { var r = await Reel.audio.detectBpm(e.target.files[0]); log('bpm ' + r.bpm + ' beats ' + r.beats.length); };
+document.getElementById('img').onchange = function (e) { var im = new Image(); im.onload = function () { log(Reel.palette.fromImage(im, 5).join(' ')); }; im.src = URL.createObjectURL(e.target.files[0]); };
+</script></body></html>

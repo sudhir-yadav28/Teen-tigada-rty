@@ -1,0 +1,47 @@
+/* Reelsmith AI helper. The model proposes typed JSON; the CALLER's validator (plain code) disposes.
+   Bounded loop: propose, validate, send the failures back, at most 3 tries. The key lives only in this browser's localStorage. */
+(function (global) {
+  'use strict';
+  var Reel = global.Reel = global.Reel || {};
+  var MODEL = 'claude-sonnet-5-5', URL_API = 'https://api.anthropic.com/v1/messages', KEY = 'reelsmith_api_key';
+
+  function key() { try { return global.localStorage.getItem(KEY) || ''; } catch (ignored) { return ''; } }
+  function setKey(k) { try { if (k) { global.localStorage.setItem(KEY, k); } else { global.localStorage.removeItem(KEY); } } catch (ignored) { /* storage blocked */ } }
+  function hasKey() { return key().length > 10; }
+
+  function call(system, user, maxTokens) {
+    return global.fetch(URL_API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: MODEL, max_tokens: maxTokens || 700, system: system, messages: [{ role: 'user', content: user }] })
+    }).then(function (r) {
+      if (!r.ok) { throw new Error(r.status === 401 ? 'The key was rejected (401).' : 'The AI service answered ' + r.status + '.'); }
+      return r.json();
+    }).then(function (j) { return (j.content || []).map(function (c) { return c.text || ''; }).join(''); });
+  }
+  function parseJson(text) { var m = String(text).match(/\{[\s\S]*\}/); if (!m) { throw new Error('The answer had no JSON.'); } return JSON.parse(m[0]); }
+
+  // propose({system,user,validate(data)->{ok,problems[]},maxTries}) -> Promise<{ok,data,tries[],source:'ai'}>
+  function propose(o) {
+    var max = o.maxTries || 3, tries = [], feedback = '';
+    function attempt(i) {
+      if (i >= max) { return Promise.resolve({ ok: false, tries: tries, source: 'ai' }); }
+      var ask = o.user + (feedback ? '\n\nYour last answer failed these checks. Fix them and answer again with JSON only:\n' + feedback : '');
+      return call(o.system, ask, o.maxTokens).then(function (text) {
+        var data = parseJson(text), v = o.validate(data);
+        tries.push({ ok: v.ok, problems: v.problems || [] });
+        if (v.ok) { return { ok: true, data: data, tries: tries, source: 'ai' }; }
+        feedback = (v.problems || []).join('\n'); return attempt(i + 1);
+      }, function (e) {
+        tries.push({ ok: false, problems: [String(e.message || e)] });
+        if (/rejected|answered 4|answered 5|Failed to fetch/i.test(String(e.message || e)) && !/JSON/.test(String(e.message))) { return { ok: false, tries: tries, source: 'ai', error: String(e.message || e) }; }
+        feedback = 'Answer with valid JSON only.'; return attempt(i + 1);
+      });
+    }
+    return attempt(0);
+  }
+  // chat(system,user) -> Promise<string>: free text, no gate (labelled as advice in the UI)
+  function chat(system, user) { return call(system, user, 400); }
+
+  Reel.ai = { MODEL: MODEL, hasKey: hasKey, setKey: setKey, propose: propose, chat: chat };
+})(window);
