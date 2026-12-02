@@ -14,3 +14,4 @@
 [18:05] demo video guide written at video/GUIDE.md (plan only, nothing built): story, 90s storyboard, ElevenLabs and Remotion notes, capture plan, decisions needed
 [18:08] guide part 2: psychology toolkit (honest, sourced), virtual camera plan, easing rules, SVG/evolvePath, Canva scope
 [18:11] guide part 3: music and sound strategy, cue sheet, licensing table, mix and Remotion audio notes
+[18:16] guide: beat-track shortlist from Mixkit listings (no BPM shown, licence text must be read by human), licence status of other sources

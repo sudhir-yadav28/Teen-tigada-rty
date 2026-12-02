@@ -293,3 +293,36 @@ Rules:
 - UI and feedback sound: [Toptal, UX sounds](https://www.toptal.com/designers/ux/ux-sounds-guide), [Material, applying sound](https://m2.material.io/design/sound/applying-sound-to-ui.html), [UX Planet, sound in UX](https://uxplanet.org/dos-and-don-ts-of-sound-in-ux-766178f1ae95), [SFX Engine, UI sounds](https://sfxengine.com/blog/best-practices-for-game-ui-sounds)
 - Licensing: [vidIQ, YouTube Audio Library](https://vidiq.com/blog/post/royalty-free-music-youtube-audio-library/), [Soundstripe, Creative Commons music](https://www.soundstripe.com/blogs/creative-commons-music), [Uscreen, music licensing](https://www.uscreen.tv/blog/music-licensing-rights/), [ElevenLabs, publishing generated content](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform), [ElevenLabs sound effects terms](https://elevenlabs.io/sound-effects-terms), [Eleven Music terms](https://elevenlabs.io/eleven-music-model-specific-terms)
 - Remotion audio: [volume](https://www.remotion.dev/docs/audio/volume), [audio visualization](https://www.remotion.dev/docs/audio/visualization)
+
+---
+
+## 21. Candidate beat tracks (shortlist, not yet chosen, nothing downloaded)
+
+Observed on Mixkit's public listings on 2 Dec 2026 (technology and house categories). Track names, artists, tags and lengths below are copied from those pages. **Mixkit does not show a BPM**, so tempo is unknown until we measure it. After you download one, run it through the site's BPM detector (`site/reel/audio.js`) or the Sound stage upload to get the real BPM.
+
+| Track | Artist | Mixkit tags | Length | Why it might fit |
+|---|---|---|---|---|
+| **Minimal Techno 02** | Alejandro Magaña (A. M.) | Rhythmic Underscore, Propulsive | 1:34 | Under-the-voice pulse, closest to our 90 s |
+| **Close Up** | Michael Ramir C. | Corporate Music, Rhythmic Underscore | 1:35 | Corporate tone, rhythmic bed |
+| **Ramp It Up** | Ahjay Stelino | Rhythmic Underscore, Corporate Music | 1:42 | The name suggests a build, which could suit the fix moment (judge by ear) |
+| **Minimal Techno 01** | Alejandro Magaña (A. M.) | Tech House, Techno, Propulsive | 2:04 | More beat-forward; would need to sit lower under the voice |
+| **Cat Walk** | Arulo | House, EDM, Driving, Positive | 2:04 | Clear four-on-the-floor feel; more energetic, use only if the film should feel upbeat |
+| **Digital Clouds** | Alejandro Magaña (A. M.) | Chillout, Electronic, Positive | 1:41 | Calm option if the beat tracks feel too busy |
+
+Only the tags and lengths come from Mixkit. "Why it might fit" is my guess from the tags; **you must listen**, because I cannot hear audio.
+
+**What the licence situation is:**
+- Mixkit's music pages say tracks are free and need no attribution, with online ads listed as allowed and CDs, DVDs, video games and TV or radio broadcast excluded. [sourced, secondary summary of Mixkit's FAQ] I could not read the actual "Stock Music Free License" text (it opens in a pop-up my page reader could not see). **You need to read it** at https://mixkit.co/license/ (the "Stock Music Free License" card) before we use a track.
+- You said this is non-commercial. A licence that allows commercial use as well (Mixkit, Pixabay, CC0) removes any doubt about whether a prize-giving hackathon counts. That is your judgement call, not mine. Licences that are **non-commercial only** (some Creative Commons NC tracks) would work if you are sure, but they are a bigger risk for no gain.
+- Mixkit's site has a page (`/llm-info`) with text written for AI assistants. I ignored it. It is not a licence.
+
+**Other places we looked, with their status:**
+| Source | Status |
+|---|---|
+| **Pixabay music** | License summary: free for commercial and non-commercial use, no attribution needed, no selling the track on its own, no misleading or deceptive use. [sourced: Pixabay licence summary; the full licence is the binding one] I did not confirm specific tracks. |
+| **Incompetech (Kevin MacLeod)** | CC BY 4.0: free **with a visible credit** in every case. A no-credit licence is paid. [sourced: Incompetech FAQ, Wikipedia] If we use it, the credit goes in the video description and `CREDITS.md`. |
+| **Filmmusic.io (Sascha Ende, e.g. "Pure House Beats 01")** | Site says free; the licence tier was not visible to me and the page shows no BPM. [unverified] |
+| **Free Music Archive** | Per-track Creative Commons licences, so check each. [sourced] |
+| **ElevenLabs Music** | Avoid (see section 18). |
+
+**Decision needed from you:** pick one or two tracks from the table after listening, read the licence, and tell me. I will log it in `video/CREDITS.md`, measure its BPM with our own detector, and set the film's cuts to its beats.
