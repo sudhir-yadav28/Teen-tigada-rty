@@ -70,6 +70,13 @@
   // chat(system,user) -> Promise<string>: free text, no gate (labelled as advice in the UI)
   function chat(system, user) { return call(system, user, 400); }
 
-  Reel.ai = { MODEL: MODEL, hasKey: hasKey, setKey: setKey, propose: propose, chat: chat, probe: probe, coach: coach, status: function () { return state; }, onChange: function (f) { listeners.push(f); } };
+  // Runs the repo's real harness loop (gate, patch, re-gate, commit or roll back) on the server. No AI key needed.
+  function harness(reel) {
+    return global.fetch(LOCAL + '/api/harness', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(reel) })
+      .then(function (r) { return r.json().then(function (j) { return r.ok ? j : { ok: false, error: j.error || ('answered ' + r.status) }; }); })
+      .catch(function () { return { ok: false, error: 'Local server is not running. Start it with: npm run reelsmith' }; });
+  }
+
+  Reel.ai = { MODEL: MODEL, harness: harness, hasKey: hasKey, setKey: setKey, propose: propose, chat: chat, probe: probe, coach: coach, status: function () { return state; }, onChange: function (f) { listeners.push(f); } };
   probe();
 })(window);

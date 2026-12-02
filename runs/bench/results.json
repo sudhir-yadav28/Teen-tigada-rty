@@ -1,0 +1,6047 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T12:42:46.242Z",
+  "machine": "win32 x64",
+  "cached_llm": true,
+  "genres": [
+    "fitness",
+    "food",
+    "product-launch",
+    "travel"
+  ],
+  "n_drafts": 4,
+  "n_frames_note": "frames are the clean scene renders in cache/<genre>/frames",
+  "arms": [
+    {
+      "arm": "A",
+      "label": "Unchecked (ship the draft)",
+      "runs": 4,
+      "defects_in_draft": 69,
+      "defects_shipped": 69,
+      "new_defects_shipped": 0,
+      "patches_committed": 0,
+      "patches_rolled_back": 0,
+      "escalated": 0,
+      "checks": 227,
+      "runtime_ms": 81
+    },
+    {
+      "arm": "B",
+      "label": "Blind repair (no re-check)",
+      "runs": 4,
+      "defects_in_draft": 69,
+      "defects_shipped": 27,
+      "new_defects_shipped": 0,
+      "patches_committed": 49,
+      "patches_rolled_back": 0,
+      "escalated": 0,
+      "checks": 227,
+      "runtime_ms": 158
+    },
+    {
+      "arm": "C",
+      "label": "Full harness",
+      "runs": 4,
+      "defects_in_draft": 69,
+      "defects_shipped": 27,
+      "new_defects_shipped": 0,
+      "patches_committed": 42,
+      "patches_rolled_back": 14,
+      "escalated": 27,
+      "checks": 227,
+      "runtime_ms": 356
+    }
+  ],
+  "unchecked_fail_share": [
+    {
+      "stage": "genre",
+      "checks": 4,
+      "failed": 0,
+      "share": 0
+    },
+    {
+      "stage": "ideas",
+      "checks": 12,
+      "failed": 2,
+      "share": 0.16666666666666666
+    },
+    {
+      "stage": "story",
+      "checks": 8,
+      "failed": 4,
+      "share": 0.5
+    },
+    {
+      "stage": "vibe",
+      "checks": 24,
+      "failed": 2,
+      "share": 0.08333333333333333
+    },
+    {
+      "stage": "references",
+      "checks": 48,
+      "failed": 32,
+      "share": 0.6666666666666666
+    },
+    {
+      "stage": "scenes",
+      "checks": 72,
+      "failed": 20,
+      "share": 0.2777777777777778
+    },
+    {
+      "stage": "sound",
+      "checks": 16,
+      "failed": 0,
+      "share": 0
+    },
+    {
+      "stage": "captions",
+      "checks": 43,
+      "failed": 9,
+      "share": 0.20930232558139536
+    }
+  ],
+  "per_run": [
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "vibe",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "score_before": 0.833,
+      "score_after": 0.833
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.333
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.855,
+          "threshold": 3,
+          "unit": ":1",
+          "severity": 0.382,
+          "message": "caption 1.86:1 on the graded frame (min 3:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.855,
+          "threshold": 3,
+          "unit": ":1",
+          "severity": 0.382,
+          "message": "caption 1.86:1 on the graded frame (min 3:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.833,
+      "score_after": 0.833
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "A",
+      "stage": "captions",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "vibe",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "patch": "fallback_font",
+          "before": 0,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "scenes",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.855,
+          "threshold": 3,
+          "unit": ":1",
+          "severity": 0.382,
+          "message": "caption 1.86:1 on the graded frame (min 3:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "pull_into_safe_area",
+          "before": 0,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 1.855,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "pull_into_safe_area",
+          "before": 0,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "B",
+      "stage": "captions",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "story.locked",
+          "patch": "none",
+          "before": 0,
+          "after": 0,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "vibe",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "patch": "fallback_font",
+          "before": 0,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s1",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s2",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s3",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s4",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "scenes",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.855,
+          "threshold": 3,
+          "unit": ":1",
+          "severity": 0.382,
+          "message": "caption 1.86:1 on the graded frame (min 3:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 1,
+          "message": "caption box is 0.0% from the edge (min 5%)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "pull_into_safe_area",
+          "before": 0,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 1.855,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "pull_into_safe_area",
+          "before": 0,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "fitness",
+      "arm": "C",
+      "stage": "captions",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "vibe",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "score_before": 0.833,
+      "score_after": 0.833
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.333
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.972,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.117,
+          "message": "caption 3.97:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.284,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.493,
+          "message": "caption 2.28:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.972,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.117,
+          "message": "caption 3.97:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.284,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.493,
+          "message": "caption 2.28:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "score_before": 0.778,
+      "score_after": 0.778
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "A",
+      "stage": "captions",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 1 runs 3.5 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 2 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 3 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 5 runs 3.5 words per second"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 1 runs 3.5 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 2 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 3 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 5 runs 3.5 words per second"
+        }
+      ],
+      "score_before": 0.636,
+      "score_after": 0.636
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "vibe",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "patch": "fallback_font",
+          "before": 0,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.972,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.117,
+          "message": "caption 3.97:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.284,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.493,
+          "message": "caption 2.28:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.972,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 2.284,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.778,
+      "score_after": 0.889
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "B",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 1 runs 3.5 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 2 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 3 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 5 runs 3.5 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "patch": "trim_caption_words",
+          "before": 3.5,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "patch": "trim_caption_words",
+          "before": 3.6,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "patch": "trim_caption_words",
+          "before": 3.5,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.636,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "ideas",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "story.locked",
+          "patch": "none",
+          "before": 0,
+          "after": 0,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "vibe",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "vibe",
+          "type": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "allowed",
+          "severity": 1,
+          "message": "font \"Montserrat Bold\" is not in the allowed list"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "FONT_NOT_ALLOWED",
+          "target": "vibe.font",
+          "patch": "fallback_font",
+          "before": 0,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.833,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s1",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s2",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s3",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s4",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.972,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.117,
+          "message": "caption 3.97:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.284,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.493,
+          "message": "caption 2.28:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.972,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 2.284,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.778,
+      "score_after": 0.889
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "food",
+      "arm": "C",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 1 runs 3.5 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 2 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 3 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 3.5,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.167,
+          "message": "caption 5 runs 3.5 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "patch": "trim_caption_words",
+          "before": 3.5,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[1]",
+          "patch": "trim_caption_words",
+          "before": 3.6,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "patch": "trim_caption_words",
+          "before": 3.5,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.636,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "ideas",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "score_before": 0.667,
+      "score_after": 0.667
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.333
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 3.45,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.233,
+          "message": "caption 3.45:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.656,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.187,
+          "message": "caption 3.66:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 1.587,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.647,
+          "message": "caption 1.59:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 3.45,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.233,
+          "message": "caption 3.45:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.656,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.187,
+          "message": "caption 3.66:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 1.587,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.647,
+          "message": "caption 1.59:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "score_before": 0.722,
+      "score_after": 0.722
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "A",
+      "stage": "captions",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 3 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 4 runs 3.2 words per second"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 3 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 4 runs 3.2 words per second"
+        }
+      ],
+      "score_before": 0.818,
+      "score_after": 0.818
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "ideas",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "WEAK_HOOK",
+          "target": "i1",
+          "patch": "trim_hook",
+          "before": 15,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.667,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 3.45,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.233,
+          "message": "caption 3.45:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.656,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.187,
+          "message": "caption 3.66:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 1.587,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.647,
+          "message": "caption 1.59:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 3.45,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.656,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 1.587,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.722,
+      "score_after": 0.944
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "B",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 3 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 4 runs 3.2 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 3.6,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.818,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "ideas",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "WEAK_HOOK",
+          "target": "i1",
+          "patch": "trim_hook",
+          "before": 15,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.667,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "story.locked",
+          "patch": "none",
+          "before": 0,
+          "after": 0,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the cinematic_teal_orange keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s1",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s2",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s3",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s4",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 3.45,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.233,
+          "message": "caption 3.45:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.656,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.187,
+          "message": "caption 3.66:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 1.587,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.647,
+          "message": "caption 1.59:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 3.45,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.656,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 1.587,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.722,
+      "score_after": 0.944
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "product-launch",
+      "arm": "C",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 3.6,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.2,
+          "message": "caption 3 runs 3.6 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 4 runs 3.2 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 3.6,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[3]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.818,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "ideas",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "score_before": 0.667,
+      "score_after": 0.667
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.333
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s1",
+          "measured": 4.306,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.043,
+          "message": "caption 4.31:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.493,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.668,
+          "message": "caption 1.49:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.611,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.198,
+          "message": "caption 3.61:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.683,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.404,
+          "message": "caption 2.68:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s1",
+          "measured": 4.306,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.043,
+          "message": "caption 4.31:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.493,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.668,
+          "message": "caption 1.49:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.611,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.198,
+          "message": "caption 3.61:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.683,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.404,
+          "message": "caption 2.68:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "score_before": 0.556,
+      "score_after": 0.556
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "A",
+      "stage": "captions",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 1 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 4.4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.467,
+          "message": "caption 3 runs 4.4 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.333,
+          "message": "caption 5 runs 4.0 words per second"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 1 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 4.4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.467,
+          "message": "caption 3 runs 4.4 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.333,
+          "message": "caption 5 runs 4.0 words per second"
+        }
+      ],
+      "score_before": 0.727,
+      "score_after": 0.727
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "ideas",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "WEAK_HOOK",
+          "target": "i1",
+          "patch": "trim_hook",
+          "before": 15,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.667,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s1",
+          "measured": 4.306,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.043,
+          "message": "caption 4.31:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.493,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.668,
+          "message": "caption 1.49:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.611,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.198,
+          "message": "caption 3.61:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.683,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.404,
+          "message": "caption 2.68:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s1",
+          "patch": "add_scrim",
+          "before": 4.306,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 1.493,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.611,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 2.683,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.556,
+      "score_after": 0.778
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "B",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 1 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 4.4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.467,
+          "message": "caption 3 runs 4.4 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.333,
+          "message": "caption 5 runs 4.0 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 4.4,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "patch": "trim_caption_words",
+          "before": 4,
+          "after": "unchecked",
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.727,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "genre",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "ideas",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "ideas",
+          "type": "WEAK_HOOK",
+          "target": "i1",
+          "measured": 15,
+          "threshold": 12,
+          "unit": "words",
+          "severity": 0.25,
+          "message": "hook is 15 words (max 12)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "WEAK_HOOK",
+          "target": "i1",
+          "patch": "trim_hook",
+          "before": 15,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.667,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "story",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "story.locked",
+          "patch": "none",
+          "before": 0,
+          "after": 0,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "story",
+          "type": "MISSING_FIELD",
+          "target": "story.locked",
+          "measured": 0,
+          "threshold": 1,
+          "unit": "locked",
+          "severity": 1,
+          "message": "story is not locked by the creator"
+        }
+      ],
+      "score_before": 0.5,
+      "score_after": 0.5
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "vibe",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "references",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 0,
+          "unit": "queries",
+          "severity": 1,
+          "message": "2 queries miss the golden_hour keywords"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s1",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s1",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s2",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s2",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s3",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s3",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MISSING_FIELD",
+          "target": "refs.s4",
+          "patch": "none",
+          "before": 2,
+          "after": 2,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "QUERY_OFF_PRESET",
+          "target": "refs.s4",
+          "patch": "add_preset_keyword",
+          "before": 2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s1",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s2",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s3",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        },
+        {
+          "stage": "references",
+          "type": "MISSING_FIELD",
+          "target": "refs.s4",
+          "measured": 2,
+          "threshold": 3,
+          "unit": "queries",
+          "severity": 0.333,
+          "message": "2 queries (min 3)"
+        }
+      ],
+      "score_before": 0.333,
+      "score_after": 0.667
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "scenes",
+      "status": "escalated",
+      "defects_before": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s1",
+          "measured": 4.306,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.043,
+          "message": "caption 4.31:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s2",
+          "measured": 1.493,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.668,
+          "message": "caption 1.49:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s3",
+          "measured": 3.611,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.198,
+          "message": "caption 3.61:1 on the graded frame (min 4.5:1)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "LOW_CONTRAST",
+          "target": "s4",
+          "measured": 2.683,
+          "threshold": 4.5,
+          "unit": ":1",
+          "severity": 0.404,
+          "message": "caption 2.68:1 on the graded frame (min 4.5:1)"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s1",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s1",
+          "patch": "add_scrim",
+          "before": 4.306,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s2",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s2",
+          "patch": "add_scrim",
+          "before": 1.493,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s3",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s3",
+          "patch": "add_scrim",
+          "before": 3.611,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "pull_into_safe_area",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 2,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "shrink_font",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "rolled_back"
+        },
+        {
+          "try": 3,
+          "defect": "MARGIN_CLIP",
+          "target": "s4",
+          "patch": "none",
+          "before": 0.05,
+          "after": 0.05,
+          "target_fixed": false,
+          "new_defects": [],
+          "outcome": "escalated"
+        },
+        {
+          "try": 1,
+          "defect": "LOW_CONTRAST",
+          "target": "s4",
+          "patch": "add_scrim",
+          "before": 2.683,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s1",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s2",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s3",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        },
+        {
+          "stage": "scenes",
+          "type": "MARGIN_CLIP",
+          "target": "s4",
+          "measured": 0.05,
+          "threshold": 0.05,
+          "unit": "frac",
+          "severity": 0,
+          "message": "caption box is 5.0% from the edge (min 5%)"
+        }
+      ],
+      "score_before": 0.556,
+      "score_after": 0.778
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "sound",
+      "status": "pass",
+      "defects_before": [],
+      "steps": [],
+      "defects_after": [],
+      "score_before": 1,
+      "score_after": 1
+    },
+    {
+      "genre": "travel",
+      "arm": "C",
+      "stage": "captions",
+      "status": "patched",
+      "defects_before": [
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "measured": 3.2,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.067,
+          "message": "caption 1 runs 3.2 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "measured": 4.4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.467,
+          "message": "caption 3 runs 4.4 words per second"
+        },
+        {
+          "stage": "captions",
+          "type": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "measured": 4,
+          "threshold": 3,
+          "unit": "words/s",
+          "severity": 0.333,
+          "message": "caption 5 runs 4.0 words per second"
+        }
+      ],
+      "steps": [
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[0]",
+          "patch": "trim_caption_words",
+          "before": 3.2,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[2]",
+          "patch": "trim_caption_words",
+          "before": 4.4,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        },
+        {
+          "try": 1,
+          "defect": "TEXT_TOO_LONG",
+          "target": "captions[4]",
+          "patch": "trim_caption_words",
+          "before": 4,
+          "after": "pass",
+          "target_fixed": true,
+          "new_defects": [],
+          "outcome": "committed"
+        }
+      ],
+      "defects_after": [],
+      "score_before": 0.727,
+      "score_after": 1
+    }
+  ]
+}
