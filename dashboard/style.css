@@ -1,14 +1,14 @@
-@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:block}
-@font-face{font-family:"Serif";src:url("fonts/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"Serif";src:url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:block}
-@font-face{font-family:"JBMono";src:url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 800;font-display:block}
+@font-face{font-family:"Geist";src:url("fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"GeistMono";src:url("fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:block}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-latin-wght-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:block}
 
 :root{
   --bay:#070709; --bay-deep:#040405; --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08); --edge:rgba(255,255,255,.09); --line:rgba(255,255,255,.08);
   --ink:#F1F2F4; --ink-dim:#A1A8B3;
   --fail:#FF6B6B; --pass:#52D6A5; --accept:#F5BE55; --escalate:#86A9FF;
   --neutral:#7C8794;
-  --serif:"Serif","Iowan Old Style",Georgia,serif; --sans:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JBMono",Consolas,monospace;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Geist","Segoe UI",system-ui,sans-serif; --mono:"GeistMono",Consolas,monospace;
   --bay-raised:#14171c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -162,3 +162,44 @@ td .fr{color:var(--ink-dim)}
 #state code{font-family:var(--mono);font-size:18px;color:var(--ink);background:var(--glass-2);border:1px solid var(--edge);padding:3px 10px;border-radius:8px}
 
 @media (prefers-reduced-motion:reduce){body:not(.record) *{transition:none!important;animation:none!important}}
+
+/* round 3: calmer layout, lighter density, Geist + Newsreader */
+html,body{font-weight:420;letter-spacing:-.005em}
+.logo span{font-family:var(--sans);font-weight:600;font-size:24px;letter-spacing:-.03em}
+#tabs button{font-weight:500}
+#card{left:48px;top:100px;width:1824px;height:140px;padding:0 170px 0 0;display:block;background:none;border:0;box-shadow:none;border-radius:0}
+#card .brief b{display:block;font-family:var(--serif);font-weight:300;font-size:60px;line-height:1.04;letter-spacing:-.025em;max-width:1500px;-webkit-line-clamp:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:10px;margin-top:18px;flex-wrap:nowrap}
+.pill{display:inline-flex;align-items:baseline;gap:10px;padding:7px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-size:16px;white-space:nowrap}
+.pill .pl{color:var(--ink-dim)}
+.pill .pv{font-weight:550;font-variant-numeric:tabular-nums}
+.pill .pv svg.ar{width:20px;height:10px;margin:0 8px;color:var(--ink-dim);vertical-align:middle}
+.view{top:256px;height:744px}
+#run{grid-template-columns:1176px 1fr}
+#frame-head{width:1096px;height:36px}
+#frame{width:1096px;height:616px;border-radius:26px}
+#strip{margin-top:14px;gap:10px}
+.cell{width:auto;display:flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);opacity:1}
+.cell img{width:64px;height:36px;border-radius:999px;box-shadow:none}
+.cell[aria-selected="true"]{background:var(--glass-2);border-color:rgba(255,255,255,.28)}
+.cell[aria-selected="true"] img{box-shadow:none}
+.cell[aria-selected="false"]{opacity:.82}
+.cell .meta{margin:0;display:flex;align-items:center;gap:10px}
+#trace{height:744px;border-radius:26px}
+#trace-head{padding:20px 28px 12px}
+#trace-head h2{font-family:var(--sans);font-weight:600;font-size:24px;letter-spacing:-.03em}
+#trace-body{padding:6px 28px 20px}
+.ln{font-size:15.5px;line-height:1.65;grid-template-columns:76px 1fr}
+.tr.compact{cursor:pointer;padding:12px 8px;margin:0 -8px;border-radius:14px;border-bottom:0}
+.tr.compact:hover{background:var(--glass)}
+.tr.compact .tr-h{margin-bottom:6px}
+.tr.compact .out{margin-top:0}
+.tr.compact+.tr:not(.compact){margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
+.idle{font-family:var(--serif);font-weight:300;font-size:34px;letter-spacing:-.02em}
+.panel h3{font-family:var(--sans);font-weight:600;font-size:24px;letter-spacing:-.03em}
+.quote{font-family:var(--serif);font-weight:300}
+#state h2{font-weight:300;letter-spacing:-.03em}
+.stamp{letter-spacing:.06em;font-weight:650}
+#divider{opacity:0;transition:opacity .2s}
+#frame:hover #divider,#divider:focus-visible,#frame.mid #divider{opacity:1}
+#proof{top:100px;height:900px}

@@ -120,12 +120,17 @@
     /* ---- report card ---- */
     (function card() {
       var m = R.manifest, f = R.final, c = $('card'); clear(c);
-      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief }), el('small', { text: 'Route ' + m.route + (m.generated_clip_count ? ' · ' + m.generated_clip_count + ' generated clips' : ' · your footage') + (m.ablate && m.ablate.length ? ' · ablated: ' + m.ablate.join(', ') : '') + (m.mode && m.mode !== 'full' ? ' · mode ' + m.mode : '') })]));
-      var v = el('div', { 'class': 'v' }, [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow'), document.createTextNode(fmt(lastRound.score, 2))]);
-      c.appendChild(el('div', { 'class': 'stat' }, [v, el('div', { 'class': 'k', text: 'Score, v' + rounds[0].n + ' to v' + lastRound.n })]));
+      c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief })]));
+      function pill(label, value, extra) { var p = el('span', { 'class': 'pill' }, [el('span', { 'class': 'pl', text: label }), el('span', { 'class': 'pv' }, [value])]); if (extra) p.appendChild(extra); return p; }
       var sh = f.shipped_defects != null ? f.shipped_defects : lastRound.defects.length;
-      c.appendChild(el('div', { 'class': 'stat' }, [el('div', { 'class': 'v', text: String(sh) }), el('div', { 'class': 'k', text: 'Defects shipped' + (f.accepted ? ', ' + f.accepted + ' accepted' : '') })]));
-      c.appendChild(el('div', { 'class': 'stat' }, [el('div', { 'class': 'v sm', text: '$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' · ' + Math.round(m.runtime_s) + ' s' : '') }), el('div', { 'class': 'k', text: 'Cost and runtime' })]));
+      var route = 'Route ' + m.route + (m.generated_clip_count ? ', ' + m.generated_clip_count + ' generated clips' : ', your footage') + (m.ablate && m.ablate.length ? ', ablated: ' + m.ablate.join(' ') : '') + (m.mode && m.mode !== 'full' ? ', mode ' + m.mode : '');
+      var scoreV = el('span', {}, [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow', 'ic ar'), document.createTextNode(fmt(lastRound.score, 2))]);
+      c.appendChild(el('div', { 'class': 'pills' }, [
+        el('span', { 'class': 'pill' }, [el('span', { 'class': 'pv', text: route })]),
+        pill('Score', scoreV),
+        pill('Defects shipped', document.createTextNode(String(sh)), f.accepted ? el('span', { 'class': 'pl', text: f.accepted + ' accepted' }) : null),
+        pill('Cost', document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' in ' + Math.round(m.runtime_s) + ' s' : '')))
+      ]));
       var kind = f.status === 'all_pass' ? 'pass' : f.status === 'accepted_marginal' ? 'accept' : 'escalate';
       var word = { all_pass: 'All checks pass', accepted_marginal: 'Shipped with accepted defects', escalated: 'Needs human review', cap_reached: 'Cap reached, needs human review' }[f.status] || f.status;
       var nr = $('nav-right'); clear(nr); nr.appendChild(el('span', { text: word })); nr.appendChild(stamp(kind, true));
@@ -148,7 +153,7 @@
       scenes.forEach(function (sc) {
         var b = el('button', { 'class': 'cell', role: 'tab', 'aria-selected': String(sc.id === currentScene()), 'aria-label': 'Scene ' + sc.id });
         b.appendChild(el('img', { src: img(sc.thumb), alt: '' }));
-        b.appendChild(el('div', { 'class': 'meta' }, [el('span', { 'class': 'id', text: sc.id }), stamp(sceneKind(sc.id))]));
+        b.appendChild(el('span', { 'class': 'meta' }, [el('span', { 'class': 'id', text: sc.id }), stamp(sceneKind(sc.id))]));
         b.addEventListener('click', function () {
           for (var i = 0; i < traces.length; i++) if (traces[i].scene === sc.id) { go(i * 4 + 1, true); return; }
           focusScene = sc.id; render(false);
@@ -215,9 +220,11 @@
           el('span', { 'class': chipCls, text: t.decide.decision })
         ]);
         if (t.injected) head.appendChild(el('span', { 'class': 'tag', text: 'injected' }));
-        var blk = el('div', { 'class': 'tr' }, [head]);
+        var compact = i < activeTrace() && n === 4;
+        var blk = el('div', { 'class': 'tr' + (compact ? ' compact' : '') }, [head]);
+        if (compact) { blk.setAttribute('tabindex', '0'); blk.setAttribute('role', 'button'); blk.setAttribute('aria-label', 'Show round ' + t.round + ' ' + t.scene + ' ' + t.defect); (function (i) { function jump() { stopPlay(); go(i * 4 + 4, true); } blk.addEventListener('click', jump); blk.addEventListener('keydown', function (e) { if (e.key === 'Enter') jump(); }); })(i); }
         var lt = lineTexts(t);
-        for (var k = 0; k < n; k++) {
+        for (var k = 0; k < (compact ? 0 : n); k++) {
           var row = el('div', { 'class': 'ln' }, [el('span', { 'class': 'lb', text: lt[k][0] })]);
           var txt = el('span', { 'class': 'tx' });
           if (animateLast && i === activeTrace() && k === n - 1 && ANIM) {
@@ -250,6 +257,7 @@
       split = Math.max(0, Math.min(100, v));
       $('img-b').style.clipPath = 'inset(0 0 0 ' + split + '%)';
       $('divider').style.left = Math.max(1.4, Math.min(98.6, split)) + '%';
+      $('frame').classList.toggle('mid', split > 3 && split < 97);
       $('divider').setAttribute('aria-valuenow', String(Math.round(split)));
     }
     function wipeTo(target) {
@@ -301,12 +309,12 @@
       var len = path.getTotalLength();
       var lab = sv('g', {});
       var by = box.y * 1080, above = by > 190;
-      var txt1 = sv('text', { x: 24, y: 78, 'font-size': 92, 'font-weight': 400, fill: '#F1F2F4', style: 'font-family:Serif,Georgia,serif', text: big });
-      var txt2 = sv('text', { x: 24, y: 120, 'font-size': 30, fill: '#C9CFD6', style: 'font-family:Inter,Segoe UI,sans-serif', text: sub });
+      var txt1 = sv('text', { x: 24, y: 78, 'font-size': 84, 'font-weight': 600, fill: '#F1F2F4', style: 'font-family:Geist,Segoe UI,sans-serif;letter-spacing:-0.04em', text: big });
+      var txt2 = sv('text', { x: 24, y: 120, 'font-size': 30, fill: '#C9CFD6', style: 'font-family:Geist,Segoe UI,sans-serif', text: sub });
       var stm = STAMPS[kind];
       var stg = sv('g', { color: col });
       var ic = sv('use', { href: '#' + stm.icon, x: 24, y: 134, width: 34, height: 34 });
-      var st = sv('text', { x: 66, y: 161, 'font-size': 28, 'font-weight': 800, fill: col, style: 'font-family:Inter,Segoe UI,sans-serif;letter-spacing:.07em', text: stm.word });
+      var st = sv('text', { x: 66, y: 161, 'font-size': 28, 'font-weight': 800, fill: col, style: 'font-family:Geist,Segoe UI,sans-serif;letter-spacing:.07em', text: stm.word });
       stg.appendChild(ic); stg.appendChild(st);
       var rect = sv('rect', { x: 0, y: 0, width: 300, height: 184, rx: 22, fill: '#0a0a0d', 'fill-opacity': .9, stroke: col, 'stroke-width': 3 });
       lab.appendChild(rect); lab.appendChild(txt1); lab.appendChild(txt2); lab.appendChild(stg);
@@ -406,7 +414,7 @@
     /* tabs */
     function showTab(name) {
       var isProof = name === 'proof' && !!P;
-      $('run').hidden = isProof; $('proof').hidden = !isProof;
+      $('run').hidden = isProof; $('proof').hidden = !isProof; $('card').hidden = isProof;
       $('tab-run').setAttribute('aria-selected', String(!isProof)); $('tab-proof').setAttribute('aria-selected', String(isProof));
       $('bar').style.visibility = (isProof && !RECORD) ? 'hidden' : '';
       hideTip();

@@ -1,3 +1,4 @@
 # experience status log. Append-only; ONLY the experience role writes here. One line per milestone or blocker.
 # Format: [HH:MM] done / blocked / next
 [16:42] B1/B2 dashboard v0 on fixtures + B5 Proof tab v0 committed; waiting for H2 look-and-feel approval
+[16:54] round 3 redesign (Geist + Newsreader, hero + pills, compact trace, glass panels); awaiting H2 re-approval
