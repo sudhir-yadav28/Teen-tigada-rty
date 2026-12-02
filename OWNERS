@@ -1,53 +1,73 @@
-# Reelsmith path ownership. ONE owner per path; FIRST match wins; trailing / = whole folder. UNLISTED paths are rejected.
-# Enforced by scripts/check_ownership.sh (pre-commit, pre-push). Read from origin/main.
-
-# ---------------- ENGINE (Avi): Remotion scene templates, rendering, orchestrator server, stage generation ----------------
-ENGINE remotion/
-ENGINE server/
-ENGINE cache/
-ENGINE runs/demo/
-ENGINE tests/engine/
-ENGINE docs/status/engine.md
-ENGINE docs/requests/from_engine.md
-
-# ---------------- EXPERIENCE (Vinamra): the 8-stage wizard UI, grade preview, demo video ----------------
-EXPERIENCE app/
-EXPERIENCE site/
-EXPERIENCE video/
-EXPERIENCE tests/experience/
-EXPERIENCE docs/status/experience.md
-EXPERIENCE docs/requests/from_experience.md
-
-# ---------------- EVIDENCE (Sudhir): harness gates, typed patches, bounded loop, run logs, benchmark, README ----------------
-EVIDENCE harness/
-EVIDENCE bench/
-EVIDENCE runs/bench/
-EVIDENCE tests/harness/
-EVIDENCE README.md
-EVIDENCE DESCRIPTION.md
-EVIDENCE transcript.txt
-EVIDENCE LICENSE
-EVIDENCE docs/status/evidence.md
-EVIDENCE docs/requests/from_evidence.md
-
-# ---------------- HUMAN: changed only on main by the repo owner (RESHOOT_ROLE=human) ----------------
-HUMAN shared/
-HUMAN package.json
-HUMAN package-lock.json
-HUMAN tsconfig.json
-HUMAN docs/PLAN.md
-HUMAN docs/status/.gitkeep
-HUMAN docs/requests/.gitkeep
-HUMAN agents/
-HUMAN assets/
-HUMAN OWNERS
-HUMAN CLAUDE.md
-HUMAN scripts/
-HUMAN .github/
-HUMAN .gitattributes
-HUMAN .gitignore
+# Reelsmith ownership (owner decision 17:55): EVERYONE may edit and push EVERYTHING, except the files the
+# hackathon requires to stay unchanged. Folders below are who-builds-what, as a convention, not a block.
+#   Avi (engine): remotion/ server/ cache/ runs/demo/      Vinamra (experience): app/ site/ video/
+#   Sudhir (evidence): harness/ bench/ runs/bench/ README.md
+# Still enforced for everyone: no secrets, no .env, no file over 50 MB, no force-push of main.
 HUMAN RTY-BRIEF.md
 HUMAN START.md
 HUMAN .env
-HUMAN .env.example
-HUMAN footage/
+SHARED .
+SHARED _
+SHARED -
+SHARED a
+SHARED b
+SHARED c
+SHARED d
+SHARED e
+SHARED f
+SHARED g
+SHARED h
+SHARED i
+SHARED j
+SHARED k
+SHARED l
+SHARED m
+SHARED n
+SHARED o
+SHARED p
+SHARED q
+SHARED r
+SHARED s
+SHARED t
+SHARED u
+SHARED v
+SHARED w
+SHARED x
+SHARED y
+SHARED z
+SHARED A
+SHARED B
+SHARED C
+SHARED D
+SHARED E
+SHARED F
+SHARED G
+SHARED H
+SHARED I
+SHARED J
+SHARED K
+SHARED L
+SHARED M
+SHARED N
+SHARED O
+SHARED P
+SHARED Q
+SHARED R
+SHARED S
+SHARED T
+SHARED U
+SHARED V
+SHARED W
+SHARED X
+SHARED Y
+SHARED Z
+SHARED 0
+SHARED 1
+SHARED 2
+SHARED 3
+SHARED 4
+SHARED 5
+SHARED 6
+SHARED 7
+SHARED 8
+SHARED 9
