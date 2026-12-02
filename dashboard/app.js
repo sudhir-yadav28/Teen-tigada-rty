@@ -5,13 +5,17 @@
   var RECORD = Q.get('record') === '1';
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches && !RECORD;
   var ANIM = !REDUCED;
+  var CS = getComputedStyle(document.documentElement);
+  function ms(n) { return parseFloat(CS.getPropertyValue(n)) || 0; }
+  var TM = { micro: ms('--dur-micro'), short: ms('--dur-short'), long: ms('--dur-long'), ease: CS.getPropertyValue('--ease-out').trim() || 'ease-out' };
+  function pop(n, delay) { if (!ANIM || !n.animate) return; n.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'scale(1)' }], { duration: TM.short, delay: delay || 0, easing: TM.ease, fill: 'backwards' }); }
+  function swapImg(n, src) { var old = n.getAttribute('src'); if (old === src) return; n.src = src; if (ANIM && old && old.indexOf('data:') !== 0 && n.animate) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TM.short, easing: TM.ease }); }
   var RUN_DIR = Q.get('run');
   var PROOF_DIR = Q.has('proof') ? Q.get('proof') : 'runs/benchmark';
   var NS = 'http://www.w3.org/2000/svg';
   var $ = function (id) { return document.getElementById(id); };
   var scale = 1;
 
-  var COLORS = { fail: '#FF5D5D', pass: '#4FD1A1', accept: '#F2B84B', escalate: '#7AA2FF' };
   var STAMPS = {
     fail: { word: 'FAIL', icon: 'i-fail', cls: 's-fail' },
     pass: { word: 'VERIFIED', icon: 'i-pass', cls: 's-pass' },
@@ -52,10 +56,13 @@
   /* ---------- state screens ---------- */
   function showState(kind, detail) {
     ['run', 'proof'].forEach(function (v) { $(v).hidden = true; });
-    var s = $('state'); s.hidden = false; clear(s);
+    var s = $('state'); s.hidden = false; clear(s); $('tabs').hidden = true;
     $('bar').style.visibility = 'hidden';
     if (kind === 'empty') {
-      s.appendChild(el('h2', { text: 'No run loaded' }));
+      var art = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none" stroke="currentColor" role="img" aria-label="An empty film strip with a playhead at the start"> <g stroke-width="1.25" opacity=".55"> <rect x="8" y="30" width="344" height="60" rx="2"/> <g id="h"><rect x="18" y="35" width="7" height="5" rx="1"/><rect x="18" y="80" width="7" height="5" rx="1"/></g> <use href="#h" x="30"/><use href="#h" x="60"/><use href="#h" x="90"/><use href="#h" x="120"/><use href="#h" x="150"/><use href="#h" x="180"/><use href="#h" x="210"/><use href="#h" x="240"/><use href="#h" x="270"/><use href="#h" x="300"/> </g> <g stroke-width="1" stroke-dasharray="3 4" opacity=".6"><rect x="40" y="46" width="84" height="28" rx="1"/><rect x="138" y="46" width="84" height="28" rx="1"/><rect x="236" y="46" width="84" height="28" rx="1"/></g> <g stroke-width="1" opacity=".5" stroke-linecap="round"><path d="M8 108h344"/><path d="M8 104v4M48 105v3M88 105v3M128 105v3M168 105v3M208 105v3M248 105v3M288 105v3M328 105v3M352 104v4"/></g> <path d="M40 14v88" stroke-width="1.5" stroke-linecap="round" style="color:var(--color-accent)"/> <path d="M35 10h10l-5 7z" fill="currentColor" stroke="none" style="color:var(--color-accent)"/></svg>', 'image/svg+xml').documentElement;
+      art.setAttribute('class', 'empty-art'); s.appendChild(document.importNode(art, true));
+      s.appendChild(el('h2', { 'class': 'tagline', text: 'Generate. Inspect. Reshoot.' }));
+      s.appendChild(el('p', { text: 'No run is loaded yet.' }));
       s.appendChild(el('p', {}, ['Open a run folder: add ', el('code', { text: '?run=runs/demo' }), ' to the address, or run ', el('code', { text: 'python run.py replay runs/demo' }), '.']));
     } else {
       s.appendChild(el('h2', { text: 'This run could not be shown' }));
@@ -101,7 +108,7 @@
 
     if (R.fixture) { $('ribbon').hidden = false; }
     document.title = 'Reshoot: ' + R.manifest.brief;
-    if (P) $('tab-proof').hidden = false;
+    if (P) $('tab-proof').hidden = false; else $('tabs').hidden = true;
 
     /* ---- data helpers ---- */
     function roundBy(n) { for (var i = 0; i < rounds.length; i++) if (rounds[i].n === n) return rounds[i]; return rounds[Math.max(0, Math.min(n - 1, rounds.length - 1))]; }
@@ -115,6 +122,7 @@
       var th = sc && sc.thumb ? sc.thumb : null;
       return { a: a ? a.frame : th, b: b ? b.frame : th, an: roundBy(round).n, bn: lastRound.n, sa: a, sb: b };
     }
+    function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
     function readable(type) { return type.toLowerCase().replace(/_/g, ' '); }
 
     /* ---- report card ---- */
@@ -131,6 +139,12 @@
         pill('Defects shipped', document.createTextNode(String(sh)), f.accepted ? el('span', { 'class': 'pl', text: f.accepted + ' accepted' }) : null),
         pill('Cost', document.createTextNode('$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' in ' + Math.round(m.runtime_s) + ' s' : '')))
       ]));
+      var stackSrc = scenes.slice(0, 3).filter(function (sc) { return sc.thumb; });
+      if (stackSrc.length) {
+        var stack = el('div', { 'class': 'stack', 'aria-hidden': 'true' });
+        stackSrc.forEach(function (sc, i) { stack.appendChild(el('img', { src: base + sc.thumb, alt: '', 'class': 'st' + i })); });
+        c.appendChild(stack);
+      }
       var kind = f.status === 'all_pass' ? 'pass' : f.status === 'accepted_marginal' ? 'accept' : 'escalate';
       var word = { all_pass: 'All checks pass', accepted_marginal: 'Shipped with accepted defects', escalated: 'Needs human review', cap_reached: 'Cap reached, needs human review' }[f.status] || f.status;
       var nr = $('nav-right'); clear(nr); nr.appendChild(el('span', { text: word })); nr.appendChild(stamp(kind, true));
@@ -188,10 +202,10 @@
       if (t.outcome === 'accepted') return 'Not repaired. Counts as shipped.';
       if (t.outcome === 'escalated') return 'Needs human review.';
       var nd = v.new_defects && v.new_defects.length ? v.new_defects.join(', ') : 'none';
-      var sc = (v.score_before != null && v.score_after != null) ? ' · score ' + fmt(v.score_before, 2) + ' to ' + fmt(v.score_after, 2) : '';
-      return 'All scenes re-checked · target ' + (v.target_improved ? 'improved' : 'not improved') + ' · new defects: ' + nd + sc;
+      var sc = (v.score_before != null && v.score_after != null) ? '. Score ' + fmt(v.score_before, 2) + ' to ' + fmt(v.score_after, 2) + '.' : '.';
+      return 'All scenes re-checked. Target ' + (v.target_improved ? 'improved' : 'not improved') + ', new defects: ' + nd + sc;
     }
-    function decideText(t) { var d = t.decide; return d.decision + (d.rung ? ' ' + d.rung : '') + ' · ' + d.reason; }
+    function decideText(t) { var d = t.decide; return d.decision + (d.rung ? ' ' + d.rung : '') + '. ' + d.reason; }
     function lineTexts(t) {
       var d = defectFor(t);
       return [['observe', observeText(t, d)], ['decide', decideText(t)], ['act', actText(t)], ['verify', verifyText(t)]];
@@ -208,7 +222,7 @@
     /* ---- trace panel ---- */
     function renderTrace(animateLast) {
       var body = $('trace-body'); clear(body);
-      if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+      if (typeTimer) { cancelAnimationFrame(typeTimer); typeTimer = null; }
       $('trace-sub').textContent = traces.length + ' repair attempts, ' + (R.manifest.ablate && R.manifest.ablate.length ? 'ablated: ' + R.manifest.ablate.join(', ') : 'full harness');
       if (pos === 0) { body.appendChild(el('p', { 'class': 'idle', text: 'Press the right arrow to start. Each press adds one line: observe, decide, act, verify.' })); return; }
       var typedEl = null, typedText = '';
@@ -216,13 +230,13 @@
         var n = lines(i); if (n === 0) return;
         var chipCls = 'chip' + (t.decide.decision === 'accept' ? ' d-accept' : t.decide.decision === 'escalate' ? ' d-escalate' : '');
         var head = el('div', { 'class': 'tr-h' }, [
-          el('span', { 'class': 'where', text: 'round ' + t.round + ' · ' + t.scene + ' · ' + t.defect }),
+          el('span', { 'class': 'where' }, [el('span', { text: 'Round ' + t.round }), el('b', { text: t.scene }), el('span', { text: cap(readable(t.defect)) })]),
           el('span', { 'class': chipCls, text: t.decide.decision })
         ]);
         if (t.injected) head.appendChild(el('span', { 'class': 'tag', text: 'injected' }));
         var compact = i < activeTrace() && n === 4;
         var blk = el('div', { 'class': 'tr' + (compact ? ' compact' : '') }, [head]);
-        if (compact) { blk.setAttribute('tabindex', '0'); blk.setAttribute('role', 'button'); blk.setAttribute('aria-label', 'Show round ' + t.round + ' ' + t.scene + ' ' + t.defect); (function (i) { function jump() { stopPlay(); go(i * 4 + 4, true); } blk.addEventListener('click', jump); blk.addEventListener('keydown', function (e) { if (e.key === 'Enter') jump(); }); })(i); }
+        if (compact) { blk.setAttribute('tabindex', '0'); blk.setAttribute('role', 'button'); blk.setAttribute('aria-label', 'Show round ' + t.round + ' ' + t.scene + ' ' + t.defect); (function (ti2) { function jump() { stopPlay(); go(ti2 * 4 + 4, true); } blk.addEventListener('click', jump); blk.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } }); })(i); }
         var lt = lineTexts(t);
         for (var k = 0; k < (compact ? 0 : n); k++) {
           var row = el('div', { 'class': 'ln' }, [el('span', { 'class': 'lb', text: lt[k][0] })]);
@@ -236,18 +250,20 @@
         if (n === 4) {
           var kind = OUTCOME_KIND[t.outcome];
           var out = el('div', { 'class': 'out' });
-          if (kind) out.appendChild(stamp(kind));
+          if (kind) { var sn = stamp(kind); out.appendChild(sn); if (animateLast && i === activeTrace()) pop(sn, TM.short); }
           out.appendChild(el('span', { 'class': 'note', text: outcomeNote(t) }));
           blk.appendChild(out);
         }
         body.appendChild(blk);
       });
       if (typedEl) {
-        var c = 0; typedEl.ty.textContent = ''; typedEl.rs.textContent = typedText;
-        typeTimer = setInterval(function () {
-          c += 2; typedEl.ty.textContent = typedText.slice(0, c); typedEl.rs.textContent = typedText.slice(c);
-          if (c >= typedText.length) { clearInterval(typeTimer); typeTimer = null; }
-        }, 16);
+        var L = typedText.length, dur = Math.min(TM.long, L * 7), t0 = null; typedEl.ty.textContent = ''; typedEl.rs.textContent = typedText;
+        (function step(now) {
+          if (t0 == null) t0 = now;
+          var cc = Math.min(L, Math.round(L * Math.min(1, (now - t0) / dur)));
+          typedEl.ty.textContent = typedText.slice(0, cc); typedEl.rs.textContent = typedText.slice(cc);
+          typeTimer = cc < L ? requestAnimationFrame(step) : null;
+        })(performance.now());
       }
       body.scrollTop = body.scrollHeight;
     }
@@ -286,11 +302,10 @@
       var g = $('marks'); clear(g);
       if (!t || n < 1) return;
       var d = defectFor(t), box = d && d.bbox;
-      if (!box) { var st = stateOf(t.round, t.scene); box = st && st.caption_box ? st.caption_box : { x: .06, y: .06, w: .88, h: .88 }; }
+      if (!box) { var bst = stateOf(t.round, t.scene); box = bst && bst.caption_box ? bst.caption_box : { x: .06, y: .06, w: .88, h: .88 }; }
       var kind = 'fail', big, sub;
       if (n >= 4) kind = OUTCOME_KIND[t.outcome] || 'fail';
       if (kind === 'pass') { var aft = stateOf(lastRound.n, t.scene); if (aft && aft.caption_box) box = aft.caption_box; }
-      var col = COLORS[kind];
       if (d && n < 4 || (d && kind === 'fail')) {
         if (d.type === 'LOW_CONTRAST') { big = fmt(d.measured) + ':1'; sub = 'needs ' + fmt(d.threshold) + ':1'; }
         else if (d.type === 'MARGIN_CLIP') { big = pct(d.measured) + ' margin'; sub = 'needs ' + pct(d.threshold); }
@@ -304,19 +319,19 @@
       } else if (kind === 'accept') { big = d ? fmt(d.measured) + ':1' : 'Accepted'; sub = d ? 'marginal, needs ' + fmt(d.threshold) + ':1' : 'marginal'; }
       else { big = 'Review'; sub = readable(t.defect); }
 
-      var path = sv('path', { d: ringPath(box, t.scene + t.defect + t.round), fill: 'none', stroke: col, 'stroke-width': '7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.95', style: 'transition:stroke .4s' });
+      var path = sv('path', { d: ringPath(box, t.scene + t.defect + t.round), 'class': 'mk-ring k-' + kind });
       g.appendChild(path);
       var len = path.getTotalLength();
       var lab = sv('g', {});
       var by = box.y * 1080, above = by > 190;
-      var txt1 = sv('text', { x: 24, y: 78, 'font-size': 84, 'font-weight': 600, fill: '#F1F2F4', style: 'font-family:Geist,Segoe UI,sans-serif;letter-spacing:-0.04em', text: big });
-      var txt2 = sv('text', { x: 24, y: 120, 'font-size': 30, fill: '#C9CFD6', style: 'font-family:Geist,Segoe UI,sans-serif', text: sub });
+      var txt1 = sv('text', { x: 24, y: 78, 'class': 'mk-big', text: big });
+      var txt2 = sv('text', { x: 24, y: 120, 'class': 'mk-sub', text: sub });
       var stm = STAMPS[kind];
-      var stg = sv('g', { color: col });
-      var ic = sv('use', { href: '#' + stm.icon, x: 24, y: 134, width: 34, height: 34 });
-      var st = sv('text', { x: 66, y: 161, 'font-size': 28, 'font-weight': 800, fill: col, style: 'font-family:Geist,Segoe UI,sans-serif;letter-spacing:.07em', text: stm.word });
+      var stg = sv('g', { 'class': 'mk-pop c-' + kind });
+      var ic = kind === 'pass' ? sv('path', { d: 'M30 152 L41 163 L60 140', 'class': 'mk-tick k-pass' }) : sv('use', { href: '#' + stm.icon, x: 24, y: 134, width: 34, height: 34 });
+      var st = sv('text', { x: 70, y: 161, 'class': 'mk-word', text: stm.word });
       stg.appendChild(ic); stg.appendChild(st);
-      var rect = sv('rect', { x: 0, y: 0, width: 300, height: 184, rx: 22, fill: '#0a0a0d', 'fill-opacity': .9, stroke: col, 'stroke-width': 3 });
+      var rect = sv('rect', { x: 0, y: 0, width: 300, height: 184, rx: 22, 'class': 'mk-box k-' + kind });
       lab.appendChild(rect); lab.appendChild(txt1); lab.appendChild(txt2); lab.appendChild(stg);
       g.appendChild(lab);
       var bb = txt1.getBBox(), w = Math.max(bb.width, txt2.getBBox().width, 220) + 48;
@@ -327,26 +342,36 @@
       lab.setAttribute('transform', 'translate(' + lx.toFixed(0) + ',' + ly.toFixed(0) + ')');
 
       if (animate && ANIM) {
-        path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
-        var sweep = 900, delay = Math.max(0, box.x * sweep);
-        var head = sv('rect', { x: 0, y: 0, width: 6, height: 1080, fill: '#E8EAED', opacity: '.85' });
-        g.appendChild(head);
-        head.animate([{ transform: 'translateX(0px)', opacity: .9 }, { transform: 'translateX(1920px)', opacity: .0 }], { duration: sweep, easing: 'linear', fill: 'forwards' });
-        path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 650, delay: delay, easing: 'ease-out', fill: 'forwards' });
-        lab.animate([{ opacity: 0 }, { opacity: 0, offset: .01 }, { opacity: 1 }], { duration: 400, delay: delay + 500, fill: 'backwards' });
-        setTimeout(function () { path.style.strokeDasharray = ''; path.style.strokeDashoffset = ''; if (head.parentNode) head.parentNode.removeChild(head); }, delay + 1200);
+        if (n === 1) {
+          var sweep = 600, delay = Math.max(0, box.x * sweep);
+          path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+          var head = sv('rect', { x: 0, y: 0, width: 6, height: 1080, 'class': 'mk-head' }); g.appendChild(head);
+          head.animate([{ transform: 'translateX(0px)', opacity: .9 }, { transform: 'translateX(1920px)', opacity: 0 }], { duration: sweep, easing: 'linear' }).onfinish = function () { if (head.parentNode) head.parentNode.removeChild(head); };
+          var ra = path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: TM.long, delay: delay, easing: TM.ease, fill: 'backwards' });
+          ra.onfinish = function () { path.style.strokeDasharray = ''; path.style.strokeDashoffset = ''; };
+          lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TM.short, delay: delay + TM.long - TM.micro, easing: TM.ease, fill: 'backwards' });
+          pop(stg, delay + TM.long);
+        } else {
+          path.animate([{ opacity: .3 }, { opacity: 1 }], { duration: TM.short, easing: TM.ease });
+          lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TM.short, easing: TM.ease, fill: 'backwards' });
+          pop(stg, TM.micro);
+          if (kind === 'pass') {
+            var tl = ic.getTotalLength(); ic.style.strokeDasharray = tl;
+            ic.animate([{ strokeDashoffset: tl }, { strokeDashoffset: 0 }], { duration: TM.short, delay: TM.short, easing: TM.ease, fill: 'backwards' }).onfinish = function () { ic.style.strokeDasharray = ''; };
+          }
+        }
       }
     }
 
     /* ---- timeline ruler ---- */
     (function buildTicks() {
       var t = $('ticks'); clear(t);
-      for (var i = 0; i < N; i++) {
+      for (var n = 0; n < N; n++) {
         (function (i) {
           var b = el('button', { 'class': 'tk' + (i % 4 === 0 ? ' major' : '') + (i % 4 === 3 ? ' end' : ''), 'aria-label': 'Go to line ' + (i + 1) }, [el('i')]);
           b.addEventListener('click', function () { stopPlay(); go(i + 1, true); });
           t.appendChild(b);
-        })(i);
+        })(n);
       }
     })();
     function renderTicks() {
@@ -364,37 +389,37 @@
       var round = t ? t.round : rounds[0].n;
       var fr = framesFor(sid, round);
       var sc = sceneById(sid);
-      var cap = fr.sa && fr.sa.caption;
+      var capText = fr.sa && fr.sa.caption;
       $('scene-title').innerHTML = ''; $('scene-title').appendChild(document.createTextNode('Scene ' + sid)); if (sc) $('scene-title').appendChild(el('span', { text: sc.script_line }));
-      $('img-a').src = img(fr.a); $('img-b').src = img(fr.b);
+      swapImg($('img-a'), img(fr.a)); swapImg($('img-b'), img(fr.b));
       var same = !fr.b || fr.a === fr.b;
       $('frame').classList.toggle('nosplit', same);
       $('lab-a').textContent = 'v' + fr.an + ' before'; $('lab-b').textContent = same ? '' : 'v' + fr.bn + ' after';
-      $('frame').setAttribute('aria-label', 'Scene ' + sid + (cap ? ', caption: ' + cap : ''));
+      $('frame').setAttribute('aria-label', 'Scene ' + sid + (capText ? ', caption: ' + capText : ''));
       var healed = false;
       traces.forEach(function (x, i) { if (x.scene === sid && x.outcome === 'committed' && lines(i) === 4 && i <= (ti < 0 ? -1 : ti)) healed = true; });
       var target = (!same && healed) ? 0 : 100;
       var justHealed = healed && forward && ti >= 0 && lines(ti) === 4 && traces[ti].outcome === 'committed';
       if (justHealed && ANIM) { setSplit(100); wipeTo(target); } else if (!(wipeAnim)) setSplit(target);
-      drawMarks(t, t ? lines(ti) : 0, forward && t && (lines(ti) === 1));
+      drawMarks(t, t ? lines(ti) : 0, forward && t && (lines(ti) === 1 || lines(ti) === 4));
       renderStrip();
       renderTicks();
       renderTrace(forward);
       $('pos').textContent = 'line ' + pos + ' of ' + N;
       $('b-back').disabled = pos <= 0; $('b-next').disabled = pos >= N;
-      $('b-play').textContent = playTimer ? 'Pause' : 'Play';
+      $('b-play').lastChild.textContent = playTimer ? 'Pause' : 'Play';
     }
     function go(p, jump) {
       p = Math.max(0, Math.min(N, p)); var fwd = !jump && p === pos + 1;
       if (jump) { if (wipeAnim) { cancelAnimationFrame(wipeAnim); wipeAnim = null; } }
       pos = p; render(fwd);
     }
-    function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; $('b-play').textContent = 'Play'; } }
+    function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; $('b-play').lastChild.textContent = 'Play'; } }
     function togglePlay() {
       if (playTimer) { stopPlay(); return; }
       if (pos >= N) go(0, true);
       playTimer = setInterval(function () { if (pos >= N) { stopPlay(); return; } go(pos + 1); }, 1700);
-      $('b-play').textContent = 'Pause';
+      $('b-play').lastChild.textContent = 'Pause';
     }
 
     $('b-next').addEventListener('click', function () { stopPlay(); go(pos + 1); });
@@ -404,9 +429,10 @@
     /* split dragging and keyboard on the slider */
     var drag = false;
     function splitFromEvent(e) { var r = $('frame').getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width * 100); }
-    $('divider').addEventListener('pointerdown', function (e) { drag = true; e.target.setPointerCapture && $('divider').setPointerCapture(e.pointerId); });
-    $('frame').addEventListener('pointermove', function (e) { if (drag) splitFromEvent(e); });
+    $('divider').addEventListener('pointerdown', function (e) { e.preventDefault(); drag = true; });
+    window.addEventListener('pointermove', function (e) { if (drag) splitFromEvent(e); });
     window.addEventListener('pointerup', function () { drag = false; });
+    window.addEventListener('pointercancel', function () { drag = false; });
     $('divider').addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.stopPropagation(); e.preventDefault(); setSplit(split + (e.key === 'ArrowLeft' ? -5 : 5)); }
     });
@@ -418,6 +444,7 @@
       $('tab-run').setAttribute('aria-selected', String(!isProof)); $('tab-proof').setAttribute('aria-selected', String(isProof));
       $('bar').style.visibility = (isProof && !RECORD) ? 'hidden' : '';
       hideTip();
+      try { var u = new URL(location.href); if (isProof) u.searchParams.set('tab', 'proof'); else u.searchParams.delete('tab'); history.replaceState(null, '', u); } catch (ignored) { /* file:// may refuse */ }
     }
     $('tab-run').addEventListener('click', function () { showTab('run'); });
     $('tab-proof').addEventListener('click', function () { showTab('proof'); });
@@ -439,6 +466,7 @@
     setSplit(100);
     go(0, true);
     if (Q.get('step')) go(parseInt(Q.get('step'), 10) || 0, true);
+    if (Q.get('tab') === 'proof') showTab('proof');
     window.__reshoot = { go: go, N: N };
   }
 
@@ -449,7 +477,6 @@
     var root = $('proof'); clear(root);
     var left = el('div', { 'class': 'left' }), right = el('div', { 'class': 'col charts' });
     root.appendChild(left); root.appendChild(right);
-    if (P.fixture) left.appendChild(el('p', { 'class': 'sub', text: 'Fixture proof: placeholder numbers, not results.' }));
 
     function panel(title, sub, onToggle) {
       var p = el('section', { 'class': 'panel' });
@@ -498,10 +525,9 @@
       (P.survey.quotes || []).slice(0, 2).forEach(function (q) { sv0.body.appendChild(el('p', { 'class': 'quote', text: '"' + q.text + '" (' + q.who + ')' })); });
       left.appendChild(sv0.p);
     }
-    left.appendChild(el('p', { 'class': 'sub', text: 'Computed ' + P.generated_at + ' on ' + (P.source.machine || 'unknown machine') + ' with the ' + P.source.engine + ' engine. Clips: ' + P.source.n_clips.dev + ' dev, ' + P.source.n_clips.test + ' test.' + (P.thresholds_frozen ? ' Thresholds frozen.' : ' Thresholds not frozen yet.') }));
+    left.appendChild(el('p', { 'class': 'note', text: (P.fixture ? 'Placeholder numbers, not results. ' : '') + P.source.engine + ' engine, ' + P.source.n_clips.dev + ' dev and ' + P.source.n_clips.test + ' test clips' + (P.thresholds_frozen ? ', thresholds frozen.' : ', thresholds not frozen.') }));
 
     /* severity chart */
-    var DET_COL = ['#338ced', '#e76624', '#00a888', '#9887ef'];
     var dets = []; (P.severity || []).forEach(function (r) { if (dets.indexOf(r.detector) < 0) dets.push(r.detector); });
     var levels = []; (P.severity || []).forEach(function (r) { if (levels.indexOf(r.severity) < 0) levels.push(r.severity); }); levels.sort();
     var sev = panel('Severity curve', 'Share of injected faults caught, by how strong the fault is.', function (m) { drawSev(m); });
@@ -515,30 +541,30 @@
         dets.forEach(function (d) { var r = el('tr', {}, [el('td', { text: d })]); levels.forEach(function (l) { var s = sevRow(d, l); r.appendChild(el('td', { 'class': 'n', text: s ? pct(s.share_caught) + ' (' + s.caught + '/' + s.n + ')' : 'n/a' })); }); t.appendChild(r); });
         b.appendChild(t); return;
       }
-      var lg = el('div', { 'class': 'legend' }); dets.forEach(function (d, i) { lg.appendChild(el('span', {}, [el('i', { style: 'background:' + DET_COL[i % 4] }), d])); }); b.appendChild(lg);
+      var lg = el('div', { 'class': 'legend' }); dets.forEach(function (d, i) { lg.appendChild(el('span', {}, [el('i', { 'class': 'bg' + (i % 4 + 1) }), d])); }); b.appendChild(lg);
       var W = 940, H = 270, L = 56, Rr = 170, T = 14, B = 40, pw = W - L - Rr, ph = H - T - B;
       var s = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Severity curve: share of faults caught per detector' });
       var xs = function (l) { return L + (levels.length === 1 ? pw / 2 : (levels.indexOf(l)) / (levels.length - 1) * pw); }, ys = function (v) { return T + (1 - v) * ph; };
       [0, .25, .5, .75, 1].forEach(function (v) {
-        s.appendChild(sv('line', { x1: L, x2: L + pw, y1: ys(v), y2: ys(v), stroke: '#2A313B', 'stroke-width': 1 }));
+        s.appendChild(sv('line', { x1: L, x2: L + pw, y1: ys(v), y2: ys(v), 'class': 'grid-line' }));
         s.appendChild(sv('text', { x: L - 10, y: ys(v) + 5, 'text-anchor': 'end', 'class': 'dim mono', text: pct(v) }));
       });
       levels.forEach(function (l) { s.appendChild(sv('text', { x: xs(l), y: H - 12, 'text-anchor': 'middle', 'class': 'dim', text: 'Severity ' + l })); });
       var labelYs = [];
       dets.forEach(function (d, i) {
         var pts = levels.map(function (l) { var r = sevRow(d, l); return r && r.share_caught != null ? [xs(l), ys(r.share_caught), r] : null; }).filter(Boolean);
-        if (!pts.length) return; var col = DET_COL[i % 4];
-        s.appendChild(sv('path', { d: 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'), fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
-        pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 5, fill: col, stroke: '#14171c', 'stroke-width': 2 })); });
+        if (!pts.length) return; var n4 = i % 4 + 1;
+        s.appendChild(sv('path', { d: 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'), fill: 'none', 'class': 'sv' + n4, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+        pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 5, 'class': 'pt fv' + n4 })); });
         var lp = pts[pts.length - 1];
         var ly = lp[1] + 5; for (var q = 0; q < 12; q++) { var clash = labelYs.some(function (v) { return Math.abs(v - ly) < 22; }); if (!clash) break; ly += 22; }
         labelYs.push(ly);
         s.appendChild(sv('text', { x: lp[0] + 14, y: ly, text: d }));
       });
-      var cross = sv('line', { y1: T, y2: T + ph, stroke: '#9AA3AE', 'stroke-width': 1, opacity: 0, 'stroke-dasharray': '3 3' }); s.appendChild(cross);
+      var cross = sv('line', { y1: T, y2: T + ph, 'class': 'cross', opacity: 0 }); s.appendChild(cross);
       levels.forEach(function (l, li) {
         var x0 = li === 0 ? L - 20 : (xs(levels[li - 1]) + xs(l)) / 2, x1 = li === levels.length - 1 ? L + pw + 20 : (xs(l) + xs(levels[li + 1])) / 2;
-        var hit = sv('rect', { x: x0, y: T, width: x1 - x0, height: ph, fill: 'transparent', tabindex: 0 });
+        var hit = sv('rect', { x: x0, y: T, width: x1 - x0, height: ph, fill: 'transparent', tabindex: 0, 'aria-label': 'Severity ' + l });
         var txt = 'Severity ' + l + '\n' + dets.map(function (d) { var r = sevRow(d, l); return d + ': ' + (r ? pct(r.share_caught) + ', ' + r.caught + ' of ' + r.n : 'n/a'); }).join('\n');
         hit.addEventListener('pointermove', function (e) { cross.setAttribute('x1', xs(l)); cross.setAttribute('x2', xs(l)); cross.setAttribute('opacity', 1); showTip(e, txt); });
         hit.addEventListener('pointerleave', function () { cross.setAttribute('opacity', 0); hideTip(); });
@@ -566,25 +592,25 @@
       var max = Math.max.apply(null, arms.map(function (a) { return a.shipped_defects; }).concat([1]));
       var s = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Defects shipped per arm' });
       arms.forEach(function (a, i) {
-        var y = T + i * rowH, emph = a.arm === 'C1' || a.arm === 'C2', col = emph ? '#338ced' : '#7C8794';
+        var y = T + i * rowH, emph = a.arm === 'C1' || a.arm === 'C2', fcls = emph ? 'fv1' : 'bar-base';
         var w = a.shipped_defects / max * pw, wa = a.accepted_defects / max * pw;
         s.appendChild(sv('text', { x: 0, y: y + 26, 'font-weight': emph ? 700 : 400, text: a.arm + ' ' + a.label }));
-        s.appendChild(sv('text', { x: 0, y: y + 48, 'class': 'dim', text: 'n = ' + a.n_runs + ' runs · wrongly changed ' + a.wrongly_changed }));
+        s.appendChild(sv('text', { x: 0, y: y + 48, 'class': 'dim', text: 'n = ' + a.n_runs + ' runs, wrongly changed ' + a.wrongly_changed }));
         var g = sv('g', {});
-        if (w - wa > 0) g.appendChild(sv('path', { d: 'M' + L + ' ' + (y + 8) + 'H' + (L + w - wa - (wa > 0 ? 2 : 0)) + 'V' + (y + 40) + 'H' + L + 'Z', fill: col }));
-        if (wa > 0) g.appendChild(sv('rect', { x: L + w - wa, y: y + 8, width: wa, height: 32, fill: 'url(#hatch)', stroke: '#F2B84B', 'stroke-width': 1 }));
-        if (w === 0) g.appendChild(sv('rect', { x: L, y: y + 8, width: 3, height: 32, fill: col }));
+        if (w - wa > 0) g.appendChild(sv('path', { d: 'M' + L + ' ' + (y + 8) + 'H' + (L + w - wa - (wa > 0 ? 2 : 0)) + 'V' + (y + 40) + 'H' + L + 'Z', 'class': fcls }));
+        if (wa > 0) g.appendChild(sv('rect', { x: L + w - wa, y: y + 8, width: wa, height: 32, 'class': 'accepted-bar' }));
+        if (w === 0) g.appendChild(sv('rect', { x: L, y: y + 8, width: 3, height: 32, 'class': fcls }));
         s.appendChild(g);
-        s.appendChild(sv('text', { x: L + Math.max(w, 3) + 12, y: y + 31, 'font-size': 22, 'font-weight': 700, 'class': 'mono', text: String(a.shipped_defects) }));
+        s.appendChild(sv('text', { x: L + Math.max(w, 3) + 12, y: y + 31, 'font-size': 22, 'font-weight': 700, 'class': 'dim', text: String(a.shipped_defects) }));
         var tip = a.arm + ' ' + a.label + '\nshipped ' + a.shipped_defects + ' (accepted ' + a.accepted_defects + ')\nn = ' + a.n_runs + ' runs\nwrongly changed ' + a.wrongly_changed + '\nrepairs: ' + a.repairs_attempted + ' tried, ' + a.repairs_committed + ' kept, ' + a.repairs_rolled_back + ' rolled back, ' + a.escalated + ' escalated';
-        var hit = sv('rect', { x: 0, y: y, width: W, height: rowH - 4, fill: 'transparent', tabindex: 0 });
+        var hit = sv('rect', { x: 0, y: y, width: W, height: rowH - 4, fill: 'transparent', tabindex: 0, 'aria-label': tip.replace(/\n/g, '. ') });
         hit.addEventListener('pointermove', function (e) { showTip(e, tip); }); hit.addEventListener('pointerleave', hideTip);
         s.appendChild(hit);
       });
       var c1 = arms.filter(function (a) { return a.arm === 'C1'; })[0], c2 = arms.filter(function (a) { return a.arm === 'C2'; })[0];
       if (c1 && c2) s.appendChild(sv('text', { x: 0, y: H - 6, 'class': 'dim', text: 'Same harness, verification on or off: C1 shipped ' + c1.shipped_defects + ', C2 shipped ' + c2.shipped_defects + '.' }));
       b.appendChild(s);
-      b.insertBefore(el('div', { 'class': 'legend' }, [el('span', {}, [el('i', { style: 'background:#338ced' }), 'Ablation pair (C1, C2)']), el('span', {}, [el('i', { style: 'background:#7C8794' }), 'Baselines (A, B)']), el('span', {}, [el('i', { style: 'background:repeating-linear-gradient(45deg,#F2B84B 0 3px,#14171c 3px 8px)' }), 'Accepted, still shipped'])]), s);
+      b.insertBefore(el('div', { 'class': 'legend' }, [el('span', {}, [el('i', { 'class': 'bg1' }), 'Ablation pair (C1, C2)']), el('span', {}, [el('i', { 'class': 'bg-base' }), 'Baselines (A, B)']), el('span', {}, [el('i', { 'class': 'bg-hatch' }), 'Accepted, still shipped'])]), s);
     }
     drawArms('chart');
   }
