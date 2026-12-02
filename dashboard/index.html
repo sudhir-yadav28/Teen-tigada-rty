@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reshoot: replay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fail" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-pass" viewBox="0 0 20 20"><path d="M4 10.5l4.2 4.2L16 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-accept" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></symbol>
+    <symbol id="i-escalate" viewBox="0 0 20 20"><path d="M6 11V5.6a1.2 1.2 0 0 1 2.4 0V9m0-4.8V3.6a1.2 1.2 0 0 1 2.4 0V9m0-4.2a1.2 1.2 0 0 1 2.4 0V9.5m0-3a1.2 1.2 0 0 1 2.4 0V12c0 3.2-2 5.2-5 5.2h-.6c-2 0-3.2-1-4.6-3.4L3.6 11.4a1.2 1.2 0 0 1 2-1.3L6 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 28 14"><path d="M1 7h24M19 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1A1F26"/><rect width="3.5" height="8" fill="#F2B84B"/></pattern>
+  </defs>
+</svg>
+
+<div id="viewport">
+  <div id="stage" aria-live="off">
+    <header id="card"></header>
+
+    <main id="run" class="view">
+      <section id="bench" aria-label="Filmstrip">
+        <div id="frame-head">
+          <div id="scene-title"></div>
+          <div id="ver-labels"><span id="lab-a"></span><span id="lab-b"></span></div>
+        </div>
+        <div id="frame" role="img" aria-label="Scene frame, before and after">
+          <img id="img-a" alt="">
+          <img id="img-b" alt="">
+          <svg id="marks" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="divider" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span></span></div>
+        </div>
+        <div id="strip" role="tablist" aria-label="Scenes"></div>
+      </section>
+      <aside id="trace" aria-label="Harness trace">
+        <div id="trace-head"><h2>Harness trace</h2><p id="trace-sub"></p></div>
+        <div id="trace-body" tabindex="0"></div>
+      </aside>
+    </main>
+
+    <main id="proof" class="view" hidden></main>
+
+    <section id="state" class="view" hidden></section>
+
+    <footer id="bar">
+      <div id="tabs" role="tablist">
+        <button role="tab" id="tab-run" aria-selected="true">Run</button>
+        <button role="tab" id="tab-proof" aria-selected="false" hidden>Proof</button>
+      </div>
+      <div id="ctrl">
+        <button id="b-back">Back</button>
+        <button id="b-next">Next line</button>
+        <button id="b-play">Play</button>
+        <span id="pos"></span>
+      </div>
+      <div id="hints">Right arrow next, left back, space play, 1 and 2 switch tabs</div>
+    </footer>
+    <div id="tip" role="status" hidden></div>
+    <div id="ribbon" hidden>FIXTURE</div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
