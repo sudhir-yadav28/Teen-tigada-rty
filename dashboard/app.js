@@ -120,7 +120,6 @@
     /* ---- report card ---- */
     (function card() {
       var m = R.manifest, f = R.final, c = $('card'); clear(c);
-      c.appendChild(el('div', { 'class': 'brand', text: 'Reshoot' }));
       c.appendChild(el('div', { 'class': 'brief' }, [el('b', { text: m.brief }), el('small', { text: 'Route ' + m.route + (m.generated_clip_count ? ' · ' + m.generated_clip_count + ' generated clips' : ' · your footage') + (m.ablate && m.ablate.length ? ' · ablated: ' + m.ablate.join(', ') : '') + (m.mode && m.mode !== 'full' ? ' · mode ' + m.mode : '') })]));
       var v = el('div', { 'class': 'v' }, [document.createTextNode(fmt(rounds[0].score, 2)), icon('i-arrow'), document.createTextNode(fmt(lastRound.score, 2))]);
       c.appendChild(el('div', { 'class': 'stat' }, [v, el('div', { 'class': 'k', text: 'Score, v' + rounds[0].n + ' to v' + lastRound.n })]));
@@ -129,7 +128,7 @@
       c.appendChild(el('div', { 'class': 'stat' }, [el('div', { 'class': 'v sm', text: '$' + (m.total_cost_usd || 0).toFixed(2) + (m.runtime_s != null ? ' · ' + Math.round(m.runtime_s) + ' s' : '') }), el('div', { 'class': 'k', text: 'Cost and runtime' })]));
       var kind = f.status === 'all_pass' ? 'pass' : f.status === 'accepted_marginal' ? 'accept' : 'escalate';
       var word = { all_pass: 'All checks pass', accepted_marginal: 'Shipped with accepted defects', escalated: 'Needs human review', cap_reached: 'Cap reached, needs human review' }[f.status] || f.status;
-      c.appendChild(el('div', { 'class': 'stat' }, [stamp(kind, true), el('div', { 'class': 'k', text: word })]));
+      var nr = $('nav-right'); clear(nr); nr.appendChild(el('span', { text: word })); nr.appendChild(stamp(kind, true));
     })();
 
     /* ---- filmstrip ---- */
@@ -302,21 +301,21 @@
       var len = path.getTotalLength();
       var lab = sv('g', {});
       var by = box.y * 1080, above = by > 190;
-      var txt1 = sv('text', { x: 24, y: 70, 'font-size': 76, 'font-weight': 700, fill: '#E8EAED', style: 'font-family:Bricolage,Segoe UI,sans-serif;letter-spacing:-0.02em', text: big });
-      var txt2 = sv('text', { x: 24, y: 112, 'font-size': 30, fill: '#C9CFD6', style: 'font-family:Bricolage,Segoe UI,sans-serif', text: sub });
+      var txt1 = sv('text', { x: 24, y: 78, 'font-size': 92, 'font-weight': 400, fill: '#F1F2F4', style: 'font-family:Serif,Georgia,serif', text: big });
+      var txt2 = sv('text', { x: 24, y: 120, 'font-size': 30, fill: '#C9CFD6', style: 'font-family:Inter,Segoe UI,sans-serif', text: sub });
       var stm = STAMPS[kind];
       var stg = sv('g', { color: col });
-      var ic = sv('use', { href: '#' + stm.icon, x: 24, y: 126, width: 34, height: 34 });
-      var st = sv('text', { x: 66, y: 153, 'font-size': 28, 'font-weight': 800, fill: col, style: 'font-family:Bricolage,Segoe UI,sans-serif;letter-spacing:.06em', text: stm.word });
+      var ic = sv('use', { href: '#' + stm.icon, x: 24, y: 134, width: 34, height: 34 });
+      var st = sv('text', { x: 66, y: 161, 'font-size': 28, 'font-weight': 800, fill: col, style: 'font-family:Inter,Segoe UI,sans-serif;letter-spacing:.07em', text: stm.word });
       stg.appendChild(ic); stg.appendChild(st);
-      var rect = sv('rect', { x: 0, y: 0, width: 300, height: 176, rx: 8, fill: '#121519', 'fill-opacity': .92, stroke: col, 'stroke-width': 3 });
+      var rect = sv('rect', { x: 0, y: 0, width: 300, height: 184, rx: 22, fill: '#0a0a0d', 'fill-opacity': .9, stroke: col, 'stroke-width': 3 });
       lab.appendChild(rect); lab.appendChild(txt1); lab.appendChild(txt2); lab.appendChild(stg);
       g.appendChild(lab);
       var bb = txt1.getBBox(), w = Math.max(bb.width, txt2.getBBox().width, 220) + 48;
       rect.setAttribute('width', w);
       var lx = Math.max(24, Math.min(box.x * 1920, 1920 - w - 24));
-      var ly = above ? by - 26 - 176 - 14 : (box.y + box.h) * 1080 + 40;
-      ly = Math.max(16, Math.min(ly, 1080 - 176 - 16));
+      var ly = above ? by - 26 - 184 - 14 : (box.y + box.h) * 1080 + 40;
+      ly = Math.max(16, Math.min(ly, 1080 - 184 - 16));
       lab.setAttribute('transform', 'translate(' + lx.toFixed(0) + ',' + ly.toFixed(0) + ')');
 
       if (animate && ANIM) {
@@ -328,6 +327,26 @@
         path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 650, delay: delay, easing: 'ease-out', fill: 'forwards' });
         lab.animate([{ opacity: 0 }, { opacity: 0, offset: .01 }, { opacity: 1 }], { duration: 400, delay: delay + 500, fill: 'backwards' });
         setTimeout(function () { path.style.strokeDasharray = ''; path.style.strokeDashoffset = ''; if (head.parentNode) head.parentNode.removeChild(head); }, delay + 1200);
+      }
+    }
+
+    /* ---- timeline ruler ---- */
+    (function buildTicks() {
+      var t = $('ticks'); clear(t);
+      for (var i = 0; i < N; i++) {
+        (function (i) {
+          var b = el('button', { 'class': 'tk' + (i % 4 === 0 ? ' major' : '') + (i % 4 === 3 ? ' end' : ''), 'aria-label': 'Go to line ' + (i + 1) }, [el('i')]);
+          b.addEventListener('click', function () { stopPlay(); go(i + 1, true); });
+          t.appendChild(b);
+        })(i);
+      }
+    })();
+    function renderTicks() {
+      var ks = $('ticks').children;
+      for (var i = 0; i < ks.length; i++) {
+        var on = i < pos, cur = i === pos - 1, cls = 'tk' + (i % 4 === 0 ? ' major' : '') + (i % 4 === 3 ? ' end' : '') + (on ? ' on' : '') + (cur ? ' cur' : '');
+        if (on && i % 4 === 3) { var k = OUTCOME_KIND[traces[Math.floor(i / 4)].outcome]; if (k) cls += ' k-' + k; }
+        ks[i].className = cls;
       }
     }
 
@@ -351,6 +370,7 @@
       if (justHealed && ANIM) { setSplit(100); wipeTo(target); } else if (!(wipeAnim)) setSplit(target);
       drawMarks(t, t ? lines(ti) : 0, forward && t && (lines(ti) === 1));
       renderStrip();
+      renderTicks();
       renderTrace(forward);
       $('pos').textContent = 'line ' + pos + ' of ' + N;
       $('b-back').disabled = pos <= 0; $('b-next').disabled = pos >= N;
@@ -388,7 +408,7 @@
       var isProof = name === 'proof' && !!P;
       $('run').hidden = isProof; $('proof').hidden = !isProof;
       $('tab-run').setAttribute('aria-selected', String(!isProof)); $('tab-proof').setAttribute('aria-selected', String(isProof));
-      $('ctrl').style.visibility = isProof ? 'hidden' : 'visible';
+      $('bar').style.visibility = (isProof && !RECORD) ? 'hidden' : '';
       hideTip();
     }
     $('tab-run').addEventListener('click', function () { showTab('run'); });
@@ -501,7 +521,7 @@
         var pts = levels.map(function (l) { var r = sevRow(d, l); return r && r.share_caught != null ? [xs(l), ys(r.share_caught), r] : null; }).filter(Boolean);
         if (!pts.length) return; var col = DET_COL[i % 4];
         s.appendChild(sv('path', { d: 'M' + pts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'), fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
-        pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 5, fill: col, stroke: '#1A1F26', 'stroke-width': 2 })); });
+        pts.forEach(function (p) { s.appendChild(sv('circle', { cx: p[0], cy: p[1], r: 5, fill: col, stroke: '#14171c', 'stroke-width': 2 })); });
         var lp = pts[pts.length - 1];
         var ly = lp[1] + 5; for (var q = 0; q < 12; q++) { var clash = labelYs.some(function (v) { return Math.abs(v - ly) < 22; }); if (!clash) break; ly += 22; }
         labelYs.push(ly);
@@ -556,7 +576,7 @@
       var c1 = arms.filter(function (a) { return a.arm === 'C1'; })[0], c2 = arms.filter(function (a) { return a.arm === 'C2'; })[0];
       if (c1 && c2) s.appendChild(sv('text', { x: 0, y: H - 6, 'class': 'dim', text: 'Same harness, verification on or off: C1 shipped ' + c1.shipped_defects + ', C2 shipped ' + c2.shipped_defects + '.' }));
       b.appendChild(s);
-      b.insertBefore(el('div', { 'class': 'legend' }, [el('span', {}, [el('i', { style: 'background:#338ced' }), 'Ablation pair (C1, C2)']), el('span', {}, [el('i', { style: 'background:#7C8794' }), 'Baselines (A, B)']), el('span', {}, [el('i', { style: 'background:repeating-linear-gradient(45deg,#F2B84B 0 3px,#1A1F26 3px 8px)' }), 'Accepted, still shipped'])]), s);
+      b.insertBefore(el('div', { 'class': 'legend' }, [el('span', {}, [el('i', { style: 'background:#338ced' }), 'Ablation pair (C1, C2)']), el('span', {}, [el('i', { style: 'background:#7C8794' }), 'Baselines (A, B)']), el('span', {}, [el('i', { style: 'background:repeating-linear-gradient(45deg,#F2B84B 0 3px,#14171c 3px 8px)' }), 'Accepted, still shipped'])]), s);
     }
     drawArms('chart');
   }
