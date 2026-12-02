@@ -1,0 +1,3105 @@
+{
+  "generated_at": "2026-12-02T11:30:29+00:00",
+  "seed": 7,
+  "footage_source": "footage",
+  "footage_dir": "runs/_work/footage",
+  "height_px": 360,
+  "severity_levels": {
+    "low_contrast_bright": {
+      "1": 3.6,
+      "2": 2.2,
+      "3": 1.3
+    },
+    "caption_near_edge": {
+      "1": 0.035,
+      "2": 0.02,
+      "3": 0.005
+    },
+    "too_many_words": {
+      "1": 4.0,
+      "2": 5.5,
+      "3": 8.0
+    },
+    "black_frames": {
+      "1": 0.3,
+      "2": 0.6,
+      "3": 1.2
+    },
+    "frozen_segment": {
+      "1": 0.5,
+      "2": 1.0,
+      "3": 2.0
+    }
+  },
+  "faults": {
+    "low_contrast_bright": "LOW_CONTRAST",
+    "caption_near_edge": "MARGIN_CLIP",
+    "too_many_words": "TEXT_TOO_LONG",
+    "black_frames": "DEAD_FRAME",
+    "frozen_segment": "DEAD_FRAME"
+  },
+  "clips": [
+    {
+      "name": "antarctic_traverse_1",
+      "split": "test",
+      "source": "runs/_work/footage/antarctic_traverse_1.mp4",
+      "clean": "runs/faults/clean/antarctic_traverse_1.mp4",
+      "sha256": "2e0f5e9e4b35c7ba",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.002
+    },
+    {
+      "name": "antarctic_traverse_2",
+      "split": "dev",
+      "source": "runs/_work/footage/antarctic_traverse_2.mp4",
+      "clean": "runs/faults/clean/antarctic_traverse_2.mp4",
+      "sha256": "f523730b696cd9b0",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.663
+    },
+    {
+      "name": "capstone_rocket",
+      "split": "test",
+      "source": "runs/_work/footage/capstone_rocket.mp4",
+      "clean": "runs/faults/clean/capstone_rocket.mp4",
+      "sha256": "ec383055b361fdc6",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.012
+    },
+    {
+      "name": "drone_sunrise",
+      "split": "dev",
+      "source": "runs/_work/footage/drone_sunrise.mp4",
+      "clean": "runs/faults/clean/drone_sunrise.mp4",
+      "sha256": "f3df5ec39374e9ff",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.015
+    },
+    {
+      "name": "earth_4k",
+      "split": "dev",
+      "source": "runs/_work/footage/earth_4k.mp4",
+      "clean": "runs/faults/clean/earth_4k.mp4",
+      "sha256": "3789be667e2c00a8",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.226
+    },
+    {
+      "name": "iss_views",
+      "split": "test",
+      "source": "runs/_work/footage/iss_views.mp4",
+      "clean": "runs/faults/clean/iss_views.mp4",
+      "sha256": "77cfb7478a9cb39c",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.134
+    },
+    {
+      "name": "moon_timelapse",
+      "split": "test",
+      "source": "runs/_work/footage/moon_timelapse.mp4",
+      "clean": "runs/faults/clean/moon_timelapse.mp4",
+      "sha256": "39030afb98032ff8",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.002
+    },
+    {
+      "name": "sunrise_pad",
+      "split": "dev",
+      "source": "runs/_work/footage/sunrise_pad.mp4",
+      "clean": "runs/faults/clean/sunrise_pad.mp4",
+      "sha256": "dca5235d8a542c7c",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.001
+    },
+    {
+      "name": "white_sands_landing",
+      "split": "dev",
+      "source": "runs/_work/footage/white_sands_landing.mp4",
+      "clean": "runs/faults/clean/white_sands_landing.mp4",
+      "sha256": "dd8864dcd0d5dd98",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.0
+    },
+    {
+      "name": "white_sands_parachute",
+      "split": "test",
+      "source": "runs/_work/footage/white_sands_parachute.mp4",
+      "clean": "runs/faults/clean/white_sands_parachute.mp4",
+      "sha256": "a3f296fcf9e80c76",
+      "n_frames": 150,
+      "fps": 30.0,
+      "bright_share": 0.428
+    }
+  ],
+  "cases": [
+    {
+      "id": "antarctic_traverse_1__clean__s0",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__clean__s0/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__low_contrast_bright__s1",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 132.73
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__low_contrast_bright__s2",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 178.27
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__low_contrast_bright__s3",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 236.23
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__caption_near_edge__s1",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__caption_near_edge__s2",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__caption_near_edge__s3",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__too_many_words__s1",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__too_many_words__s2",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__too_many_words__s3",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__black_frames__s1",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__black_frames__s2",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__black_frames__s3",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__frozen_segment__s1",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__frozen_segment__s2",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "antarctic_traverse_1__frozen_segment__s3",
+      "clip": "antarctic_traverse_1",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/antarctic_traverse_1__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/test/antarctic_traverse_1__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__clean__s0",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__clean__s0/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__low_contrast_bright__s1",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 124.64
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__low_contrast_bright__s2",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 170.24
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__low_contrast_bright__s3",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 227.36
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__caption_near_edge__s1",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__caption_near_edge__s2",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__caption_near_edge__s3",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__too_many_words__s1",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__too_many_words__s2",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__too_many_words__s3",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__black_frames__s1",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__black_frames__s2",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__black_frames__s3",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__frozen_segment__s1",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__frozen_segment__s2",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "antarctic_traverse_2__frozen_segment__s3",
+      "clip": "antarctic_traverse_2",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/dev/antarctic_traverse_2__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "capstone_rocket__clean__s0",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__clean__s0/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "capstone_rocket__low_contrast_bright__s1",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 132.68
+      }
+    },
+    {
+      "id": "capstone_rocket__low_contrast_bright__s2",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 178.14
+      }
+    },
+    {
+      "id": "capstone_rocket__low_contrast_bright__s3",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 236.23
+      }
+    },
+    {
+      "id": "capstone_rocket__caption_near_edge__s1",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "capstone_rocket__caption_near_edge__s2",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "capstone_rocket__caption_near_edge__s3",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "capstone_rocket__too_many_words__s1",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "capstone_rocket__too_many_words__s2",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "capstone_rocket__too_many_words__s3",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "capstone_rocket__black_frames__s1",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "capstone_rocket__black_frames__s2",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "capstone_rocket__black_frames__s3",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "capstone_rocket__frozen_segment__s1",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "capstone_rocket__frozen_segment__s2",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "capstone_rocket__frozen_segment__s3",
+      "clip": "capstone_rocket",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/capstone_rocket__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/test/capstone_rocket__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "drone_sunrise__clean__s0",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__clean__s0/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "drone_sunrise__low_contrast_bright__s1",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 128.09
+      }
+    },
+    {
+      "id": "drone_sunrise__low_contrast_bright__s2",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 173.27
+      }
+    },
+    {
+      "id": "drone_sunrise__low_contrast_bright__s3",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 231.18
+      }
+    },
+    {
+      "id": "drone_sunrise__caption_near_edge__s1",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "drone_sunrise__caption_near_edge__s2",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "drone_sunrise__caption_near_edge__s3",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "drone_sunrise__too_many_words__s1",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "drone_sunrise__too_many_words__s2",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "drone_sunrise__too_many_words__s3",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "drone_sunrise__black_frames__s1",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "drone_sunrise__black_frames__s2",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "drone_sunrise__black_frames__s3",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "drone_sunrise__frozen_segment__s1",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "drone_sunrise__frozen_segment__s2",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "drone_sunrise__frozen_segment__s3",
+      "clip": "drone_sunrise",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/drone_sunrise__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/dev/drone_sunrise__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "earth_4k__clean__s0",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__clean__s0/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "earth_4k__low_contrast_bright__s1",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 133.32
+      }
+    },
+    {
+      "id": "earth_4k__low_contrast_bright__s2",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 178.77
+      }
+    },
+    {
+      "id": "earth_4k__low_contrast_bright__s3",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 236.41
+      }
+    },
+    {
+      "id": "earth_4k__caption_near_edge__s1",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "earth_4k__caption_near_edge__s2",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "earth_4k__caption_near_edge__s3",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "earth_4k__too_many_words__s1",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "earth_4k__too_many_words__s2",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "earth_4k__too_many_words__s3",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "earth_4k__black_frames__s1",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "earth_4k__black_frames__s2",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "earth_4k__black_frames__s3",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "earth_4k__frozen_segment__s1",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "earth_4k__frozen_segment__s2",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "earth_4k__frozen_segment__s3",
+      "clip": "earth_4k",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/earth_4k__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/dev/earth_4k__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "iss_views__clean__s0",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__clean__s0/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "iss_views__low_contrast_bright__s1",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 133.18
+      }
+    },
+    {
+      "id": "iss_views__low_contrast_bright__s2",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 178.68
+      }
+    },
+    {
+      "id": "iss_views__low_contrast_bright__s3",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 236.67
+      }
+    },
+    {
+      "id": "iss_views__caption_near_edge__s1",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "iss_views__caption_near_edge__s2",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "iss_views__caption_near_edge__s3",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "iss_views__too_many_words__s1",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "iss_views__too_many_words__s2",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "iss_views__too_many_words__s3",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "iss_views__black_frames__s1",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "iss_views__black_frames__s2",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "iss_views__black_frames__s3",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "iss_views__frozen_segment__s1",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "iss_views__frozen_segment__s2",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "iss_views__frozen_segment__s3",
+      "clip": "iss_views",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/iss_views__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/test/iss_views__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "moon_timelapse__clean__s0",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__clean__s0/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "moon_timelapse__low_contrast_bright__s1",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 151.91
+      }
+    },
+    {
+      "id": "moon_timelapse__low_contrast_bright__s2",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 197.38
+      }
+    },
+    {
+      "id": "moon_timelapse__low_contrast_bright__s3",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 255.0
+      }
+    },
+    {
+      "id": "moon_timelapse__caption_near_edge__s1",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "moon_timelapse__caption_near_edge__s2",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "moon_timelapse__caption_near_edge__s3",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "right"
+      }
+    },
+    {
+      "id": "moon_timelapse__too_many_words__s1",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "moon_timelapse__too_many_words__s2",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "moon_timelapse__too_many_words__s3",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "moon_timelapse__black_frames__s1",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "moon_timelapse__black_frames__s2",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "moon_timelapse__black_frames__s3",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "moon_timelapse__frozen_segment__s1",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "moon_timelapse__frozen_segment__s2",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "moon_timelapse__frozen_segment__s3",
+      "clip": "moon_timelapse",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/moon_timelapse__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/test/moon_timelapse__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "sunrise_pad__clean__s0",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__clean__s0/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "sunrise_pad__low_contrast_bright__s1",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 151.84
+      }
+    },
+    {
+      "id": "sunrise_pad__low_contrast_bright__s2",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 197.32
+      }
+    },
+    {
+      "id": "sunrise_pad__low_contrast_bright__s3",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 254.5
+      }
+    },
+    {
+      "id": "sunrise_pad__caption_near_edge__s1",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "sunrise_pad__caption_near_edge__s2",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "sunrise_pad__caption_near_edge__s3",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "top"
+      }
+    },
+    {
+      "id": "sunrise_pad__too_many_words__s1",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "sunrise_pad__too_many_words__s2",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "sunrise_pad__too_many_words__s3",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "sunrise_pad__black_frames__s1",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "sunrise_pad__black_frames__s2",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "sunrise_pad__black_frames__s3",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "sunrise_pad__frozen_segment__s1",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "sunrise_pad__frozen_segment__s2",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "sunrise_pad__frozen_segment__s3",
+      "clip": "sunrise_pad",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/sunrise_pad__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/dev/sunrise_pad__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "white_sands_landing__clean__s0",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__clean__s0/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "white_sands_landing__low_contrast_bright__s1",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 139.41
+      }
+    },
+    {
+      "id": "white_sands_landing__low_contrast_bright__s2",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 184.86
+      }
+    },
+    {
+      "id": "white_sands_landing__low_contrast_bright__s3",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 242.64
+      }
+    },
+    {
+      "id": "white_sands_landing__caption_near_edge__s1",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "white_sands_landing__caption_near_edge__s2",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "white_sands_landing__caption_near_edge__s3",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "bottom"
+      }
+    },
+    {
+      "id": "white_sands_landing__too_many_words__s1",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "white_sands_landing__too_many_words__s2",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "white_sands_landing__too_many_words__s3",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "white_sands_landing__black_frames__s1",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "white_sands_landing__black_frames__s2",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "white_sands_landing__black_frames__s3",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "white_sands_landing__frozen_segment__s1",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "white_sands_landing__frozen_segment__s2",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "white_sands_landing__frozen_segment__s3",
+      "clip": "white_sands_landing",
+      "split": "dev",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/dev/white_sands_landing__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/dev/white_sands_landing__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    },
+    {
+      "id": "white_sands_parachute__clean__s0",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "clean",
+      "severity": 0,
+      "expected": [],
+      "injected": false,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__clean__s0/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__clean__s0/storyboard.json",
+      "params": {
+        "level_value": null
+      }
+    },
+    {
+      "id": "white_sands_parachute__low_contrast_bright__s1",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 1,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__low_contrast_bright__s1/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__low_contrast_bright__s1/storyboard.json",
+      "params": {
+        "level_value": 3.6,
+        "patch_grey": 126.58
+      }
+    },
+    {
+      "id": "white_sands_parachute__low_contrast_bright__s2",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 2,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__low_contrast_bright__s2/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__low_contrast_bright__s2/storyboard.json",
+      "params": {
+        "level_value": 2.2,
+        "patch_grey": 171.22
+      }
+    },
+    {
+      "id": "white_sands_parachute__low_contrast_bright__s3",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "low_contrast_bright",
+      "severity": 3,
+      "expected": [
+        "LOW_CONTRAST"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__low_contrast_bright__s3/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__low_contrast_bright__s3/storyboard.json",
+      "params": {
+        "level_value": 1.3,
+        "patch_grey": 229.23
+      }
+    },
+    {
+      "id": "white_sands_parachute__caption_near_edge__s1",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 1,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__caption_near_edge__s1/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__caption_near_edge__s1/storyboard.json",
+      "params": {
+        "level_value": 0.035,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "white_sands_parachute__caption_near_edge__s2",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 2,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__caption_near_edge__s2/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__caption_near_edge__s2/storyboard.json",
+      "params": {
+        "level_value": 0.02,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "white_sands_parachute__caption_near_edge__s3",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "caption_near_edge",
+      "severity": 3,
+      "expected": [
+        "MARGIN_CLIP"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__caption_near_edge__s3/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__caption_near_edge__s3/storyboard.json",
+      "params": {
+        "level_value": 0.005,
+        "edge": "left"
+      }
+    },
+    {
+      "id": "white_sands_parachute__too_many_words__s1",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 1,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__too_many_words__s1/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__too_many_words__s1/storyboard.json",
+      "params": {
+        "level_value": 4.0,
+        "n_words": 20
+      }
+    },
+    {
+      "id": "white_sands_parachute__too_many_words__s2",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 2,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__too_many_words__s2/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__too_many_words__s2/storyboard.json",
+      "params": {
+        "level_value": 5.5,
+        "n_words": 28
+      }
+    },
+    {
+      "id": "white_sands_parachute__too_many_words__s3",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "too_many_words",
+      "severity": 3,
+      "expected": [
+        "TEXT_TOO_LONG"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__too_many_words__s3/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__too_many_words__s3/storyboard.json",
+      "params": {
+        "level_value": 8.0,
+        "n_words": 40
+      }
+    },
+    {
+      "id": "white_sands_parachute__black_frames__s1",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__black_frames__s1/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__black_frames__s1/storyboard.json",
+      "params": {
+        "level_value": 0.3,
+        "start_frame": 70,
+        "n_frames": 9
+      }
+    },
+    {
+      "id": "white_sands_parachute__black_frames__s2",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__black_frames__s2/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__black_frames__s2/storyboard.json",
+      "params": {
+        "level_value": 0.6,
+        "start_frame": 66,
+        "n_frames": 18
+      }
+    },
+    {
+      "id": "white_sands_parachute__black_frames__s3",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "black_frames",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__black_frames__s3/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__black_frames__s3/storyboard.json",
+      "params": {
+        "level_value": 1.2,
+        "start_frame": 57,
+        "n_frames": 36
+      }
+    },
+    {
+      "id": "white_sands_parachute__frozen_segment__s1",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 1,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__frozen_segment__s1/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__frozen_segment__s1/storyboard.json",
+      "params": {
+        "level_value": 0.5,
+        "start_frame": 67,
+        "n_frames": 15
+      }
+    },
+    {
+      "id": "white_sands_parachute__frozen_segment__s2",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 2,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__frozen_segment__s2/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__frozen_segment__s2/storyboard.json",
+      "params": {
+        "level_value": 1.0,
+        "start_frame": 60,
+        "n_frames": 30
+      }
+    },
+    {
+      "id": "white_sands_parachute__frozen_segment__s3",
+      "clip": "white_sands_parachute",
+      "split": "test",
+      "fault": "frozen_segment",
+      "severity": 3,
+      "expected": [
+        "DEAD_FRAME"
+      ],
+      "injected": true,
+      "synthetic": false,
+      "video": "runs/faults/test/white_sands_parachute__frozen_segment__s3/video.mp4",
+      "storyboard": "runs/faults/test/white_sands_parachute__frozen_segment__s3/storyboard.json",
+      "params": {
+        "level_value": 2.0,
+        "start_frame": 45,
+        "n_frames": 60
+      }
+    }
+  ],
+  "interaction_cases": [
+    {
+      "id": "case_scrim_crushes_blacks",
+      "kind": "scrim_crushes_blacks",
+      "injected": true,
+      "brief": "A short launch teaser for a small product, three scenes",
+      "footage": [
+        "runs/faults/cases/scrim_crushes_blacks/plate_s1.mp4",
+        "runs/faults/clean/antarctic_traverse_2.mp4",
+        "runs/faults/clean/capstone_rocket.mp4"
+      ],
+      "config_overlay": {
+        "inject": [
+          {
+            "scene": "s1",
+            "first_rung": "set_scrim"
+          }
+        ],
+        "stub_scene_edits": {
+          "s1": {
+            "_crush": true
+          }
+        }
+      },
+      "why": "forced first rung on scene s1 so the regression guard is exercised on purpose; the plate was edited on purpose (labelled injected)",
+      "run": "runs/faults/cases/scrim_crushes_blacks/run"
+    },
+    {
+      "id": "case_caption_move_clips_margin",
+      "kind": "caption_move_clips_margin",
+      "injected": true,
+      "brief": "A short launch teaser for a small product, three scenes",
+      "footage": [
+        "runs/faults/cases/caption_move_clips_margin/plate_s1.mp4",
+        "runs/faults/clean/antarctic_traverse_2.mp4",
+        "runs/faults/clean/capstone_rocket.mp4"
+      ],
+      "config_overlay": {
+        "inject": [
+          {
+            "scene": "s1",
+            "first_rung": "shift_caption"
+          }
+        ],
+        "stub_scene_edits": {}
+      },
+      "why": "forced first rung on scene s1 so the regression guard is exercised on purpose; the plate was edited on purpose (labelled injected)",
+      "run": "runs/faults/cases/caption_move_clips_margin/run"
+    }
+  ]
+}

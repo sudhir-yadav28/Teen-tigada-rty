@@ -1,0 +1,95 @@
+{
+  "source": "https://images.nasa.gov",
+  "clips": [
+    {
+      "name": "sunrise_pad",
+      "nasa_id": "KSC-20221114-MH-JBP01-Artemis_I_Sunrise_Helo_Shots-WON_3318261",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20221114-MH-JBP01-Artemis_I_Sunrise_Helo_Shots-WON_3318261/KSC-20221114-MH-JBP01-Artemis_I_Sunrise_Helo_Shots-WON_3318261~small.mp4",
+      "start_s": 20,
+      "seconds": 6,
+      "sha256": "dca5235d8a542c7c",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "drone_sunrise",
+      "nasa_id": "KSC-20201205-MH-SPX01-0001-SpaceX_CRS21_Sunset_Sunrise-3264817",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20201205-MH-SPX01-0001-SpaceX_CRS21_Sunset_Sunrise-3264817/KSC-20201205-MH-SPX01-0001-SpaceX_CRS21_Sunset_Sunrise-3264817~small.mp4",
+      "start_s": 30,
+      "seconds": 6,
+      "sha256": "f3df5ec39374e9ff",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "moon_timelapse",
+      "nasa_id": "KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703/KSC-20260201-MH-JBS01-0001-Artemis_II_Full_Moon_Sunrise_Timelapse-M18703~small.mp4",
+      "start_s": 15,
+      "seconds": 6,
+      "sha256": "39030afb98032ff8",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "earth_4k",
+      "nasa_id": "jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+      "source_url": "https://images-assets.nasa.gov/video/jsc2022m000172_Earth_in_4K_Expedition_65_Edition/jsc2022m000172_Earth_in_4K_Expedition_65_Edition~small.mp4",
+      "start_s": 40,
+      "seconds": 6,
+      "sha256": "3789be667e2c00a8",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "iss_views",
+      "nasa_id": "NHQ_2019_0626_Earth Views from the ISS",
+      "source_url": "https://images-assets.nasa.gov/video/NHQ_2019_0626_Earth Views from the ISS/NHQ_2019_0626_Earth Views from the ISS~small.mp4",
+      "start_s": 30,
+      "seconds": 6,
+      "sha256": "77cfb7478a9cb39c",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "antarctic_traverse_1",
+      "nasa_id": "GSFC_20180330_ICESat2_m12905_Traverse_Selects_1",
+      "source_url": "https://images-assets.nasa.gov/video/GSFC_20180330_ICESat2_m12905_Traverse_Selects_1/GSFC_20180330_ICESat2_m12905_Traverse_Selects_1~small.mp4",
+      "start_s": 20,
+      "seconds": 6,
+      "sha256": "2e0f5e9e4b35c7ba",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "antarctic_traverse_2",
+      "nasa_id": "GSFC_20180330_ICESat2_m12905_Traverse_Selects_2",
+      "source_url": "https://images-assets.nasa.gov/video/GSFC_20180330_ICESat2_m12905_Traverse_Selects_2/GSFC_20180330_ICESat2_m12905_Traverse_Selects_2~small.mp4",
+      "start_s": 20,
+      "seconds": 6,
+      "sha256": "f523730b696cd9b0",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "white_sands_landing",
+      "nasa_id": "KSC-20220525-MH-MTD01-0001-Boeing_OFT_2_Landing-3305747",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20220525-MH-MTD01-0001-Boeing_OFT_2_Landing-3305747/KSC-20220525-MH-MTD01-0001-Boeing_OFT_2_Landing-3305747~small.mp4",
+      "start_s": 30,
+      "seconds": 6,
+      "sha256": "dd8864dcd0d5dd98",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "white_sands_parachute",
+      "nasa_id": "KSC-20200919-MH-BOE01-0001-Boeing_CST_100_Starliner_Parachute_Test_White_Sands-3264866",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20200919-MH-BOE01-0001-Boeing_CST_100_Starliner_Parachute_Test_White_Sands-3264866/KSC-20200919-MH-BOE01-0001-Boeing_CST_100_Starliner_Parachute_Test_White_Sands-3264866~small.mp4",
+      "start_s": 30,
+      "seconds": 6,
+      "sha256": "a3f296fcf9e80c76",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    },
+    {
+      "name": "capstone_rocket",
+      "nasa_id": "KSC-20220628-VP-MMS01-0001-RocketLab_Capstone_Live_Launch_Coverage_ROCKET_VIEWS_ONLY-3306978",
+      "source_url": "https://images-assets.nasa.gov/video/KSC-20220628-VP-MMS01-0001-RocketLab_Capstone_Live_Launch_Coverage_ROCKET_VIEWS_ONLY-3306978/KSC-20220628-VP-MMS01-0001-RocketLab_Capstone_Live_Launch_Coverage_ROCKET_VIEWS_ONLY-3306978~small.mp4",
+      "start_s": 60,
+      "seconds": 6,
+      "sha256": "ec383055b361fdc6",
+      "licence": "NASA media, public domain in the US; no endorsement implied"
+    }
+  ]
+}

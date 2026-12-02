@@ -1,0 +1,23 @@
+{
+  "brief": "fault injection case",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "id": "s1",
+      "duration_s": 5.0,
+      "script_line": "your product with a clear",
+      "source": "footage",
+      "clip": "runs/faults/dev/antarctic_traverse_2__low_contrast_bright__s1/plate.mp4",
+      "caption": {
+        "x": 0.1,
+        "y": 0.74,
+        "w": 0.8,
+        "h": 0.16,
+        "color": "#FFFFFF",
+        "scrim": 0.0,
+        "text": "your product with a clear",
+        "font_px": 22
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "brief": "fault injection case",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "id": "s1",
+      "duration_s": 5.0,
+      "script_line": "that shows what it does",
+      "source": "footage",
+      "clip": "runs/faults/dev/white_sands_landing__black_frames__s1/plate.mp4",
+      "caption": {
+        "x": 0.1,
+        "y": 0.74,
+        "w": 0.8,
+        "h": 0.16,
+        "color": "#FFFFFF",
+        "scrim": 0.6,
+        "text": "that shows what it does",
+        "font_px": 22
+      }
+    }
+  ]
+}

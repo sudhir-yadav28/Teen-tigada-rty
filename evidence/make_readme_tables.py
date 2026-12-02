@@ -132,8 +132,7 @@ def t_survey(_p):
     return "\n".join(rows).rstrip()
 
 
-TABLES = {"detectors": t_detectors, "severity": t_severity, "arms": t_arms, "cases": t_cases, "demo": t_demo,
-          "survey": t_survey}
+TABLES = {"detectors": t_detectors, "severity": t_severity, "arms": t_arms, "cases": t_cases, "demo": t_demo}
 
 
 def render(text: str) -> str:

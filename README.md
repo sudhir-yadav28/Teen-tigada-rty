@@ -13,7 +13,7 @@
 | Rubric | Where the proof is |
 |---|---|
 | **Working product** | [Live replay](#working-product) · `runs/demo/` · `python run.py replay runs/demo` |
-| **Problem insight** | [Problem insight](#problem-insight) · `runs/survey/` |
+| **Problem insight** | [Problem insight](#problem-insight) · arm A in `runs/benchmark/` |
 | **Depth of execution** | [Depth: measured results](#depth-of-execution) · `runs/faults/` · `runs/benchmark/` · `tests/` |
 
 ---
@@ -87,7 +87,7 @@ Accepted defects count as shipped. "Good scenes changed" counts scenes with no v
 _Not measured yet: no real result in `runs/benchmark/proof.json`. This slot fills itself when `python benchmark.py --engine real` has run._
 <!-- /TABLE:cases -->
 
-Re-run everything: `python inject_faults.py --all` then `python benchmark.py --engine real` (dev), and after thresholds are frozen `python benchmark.py --engine real --frozen` (the test split is scored once).
+Footage: 10 single-shot segments (6 s each) of public-domain NASA video, bright (snow, sky, Earth from orbit) and dark (night launch pads), listed with source URL and cut point in `runs/faults/footage_sources.json`. Re-run everything: `python evidence/fetch_footage.py`, `python inject_faults.py --all --footage runs/_work/footage`, then `python benchmark.py --engine real` (dev), and after thresholds are frozen `python benchmark.py --engine real --frozen` (the test split is scored once).
 
 ## How we checked it for bias
 
@@ -98,7 +98,7 @@ Reshoot scores **videos, never people**. `tests/evidence/test_no_person_attribut
 
 Run it: `python -m pytest -q tests/evidence/test_no_person_attributes.py`. It runs against the real engine when it is present, otherwise against the stub.
 
-**Other ethics guardrails:** no scraping and no personal data; survey quotes are used only with the person's permission, word for word; the agent asks a human before anything that spends money or publishes; injected faults are labelled everywhere; when unsure, the harness escalates instead of exporting a false pass.
+**Other ethics guardrails:** no scraping and no personal data (benchmark footage is public-domain NASA video, sources in `runs/faults/footage_sources.json`); the agent asks a human before anything that spends money or publishes; injected faults are labelled everywhere; when unsure, the harness escalates instead of exporting a false pass.
 
 ## How to run it
 
@@ -107,7 +107,8 @@ bash scripts/bootstrap.sh            # makes .venv, installs requirements, Playw
 source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 python run.py replay runs/demo       # keyless replay in the dashboard
 python -m pytest -q                  # all tests
-python inject_faults.py --all        # rebuild labelled faults from footage/
+python evidence/fetch_footage.py     # re-fetch the 10 public-domain NASA clip segments (runs/_work/footage)
+python inject_faults.py --all --footage runs/_work/footage   # rebuild the labelled faults
 python benchmark.py --engine real    # detectors, severity, arms, cases -> runs/benchmark/proof.json
 ```
 A live run needs an LLM key in `.env` (see `.env.example`): `python run.py "<brief>" --footage a.mp4 b.mp4 c.mp4`.
@@ -138,7 +139,7 @@ Reshoot is different in its narrow focus: it publishes re-runnable detector accu
 
 ## Libraries and models used
 
-Python, NumPy, OpenCV (decode), Pillow (captions, with the bundled DejaVu font), ffmpeg/libx264 (encode), jsonschema, PyYAML, pytest, Playwright (dashboard checks), the Anthropic SDK for the storyboard LLM (model ids are recorded in each run's `manifest.models`).
+Footage: NASA Image and Video Library (public domain, no endorsement implied). Python, NumPy, OpenCV (decode), Pillow (captions, with the bundled DejaVu font), ffmpeg/libx264 (encode), jsonschema, PyYAML, pytest, Playwright (dashboard checks), the Anthropic SDK for the storyboard LLM (model ids are recorded in each run's `manifest.models`).
 
 ## Disclosure
 
