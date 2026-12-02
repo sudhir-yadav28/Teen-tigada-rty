@@ -44,3 +44,6 @@ runs/_work/
 dist/
 out/
 *.tsbuildinfo
+
+# local AI coach answer cache (per-user story text)
+cache/coach/

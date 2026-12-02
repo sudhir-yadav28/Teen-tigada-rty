@@ -1,0 +1,17 @@
+{
+  "_note": "Starting values from the Reelsmith plan (sections 4 and 7). Tune on dev runs only. One file, no thresholds hidden in code.",
+  "contrast": { "min_normal": 4.5, "min_large": 3.0, "large_text_px": 24, "percentile": 95, "frames_per_scene": 5 },
+  "margin": { "frac": 0.05 },
+  "words": { "max_per_second": 3.0 },
+  "hook": { "max_words": 12, "first_text_max_s": 1.0 },
+  "beat": { "max_drift_ms": 80 },
+  "grade": { "crushed_luma": 16, "blown_luma": 239, "max_clipped_share": 0.05 },
+  "dead": { "black_min_s": 0.2, "black_pix_th": 0.10, "freeze_min_s": 0.2, "freeze_noise_db": -60 },
+  "text_fit": { "avg_char_width_em": 0.55, "line_height_em": 1.25 },
+  "patch": { "scrim_steps": [0.35, 0.55, 0.75], "flip_colors": ["#000000", "#FFFFFF"], "shift_step": 0.02,
+             "shrink_factor": 0.88, "min_font_px": 16, "max_tries": 3, "regress_eps": 0.02,
+             "grade_soften_step": 0.15, "grade_lift_step": 0.08 },
+  "allowed_fonts": ["Inter", "DM Sans", "Poppins", "Montserrat", "Space Grotesk", "Playfair Display", "Bebas Neue"],
+  "genres": ["startup-story", "travel", "education", "tech-explainer", "fashion", "food", "motivation", "gaming", "music", "documentary"],
+  "platform": { "caption_max_chars": 2200, "hashtag_max": 30, "hashtag_note": "check current platform limits before the demo" }
+}
